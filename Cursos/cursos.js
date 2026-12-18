@@ -1,2 +1,2 @@
 // Copia de cursos.json para las páginas abiertas como fichero. GENERADO por herramientas/cursos/actualizar_cursos.jl: no editar a mano.
-window.LIBRO_CURSOS = {"libro": "How a codex is made", "cursos": []};
+window.LIBRO_CURSOS = {"libro": "How a codex is made", "cursos": [{"id": "authors-workshop", "titulo": "Workshop: write your first codex", "corto": "WORKSHOP", "titulacion": "An EXAMPLE course, to see what one looks like", "institucion": "This codex", "periodo": "one afternoon", "estado": "example", "profesores": null, "descripcion": null, "pagina": "Cursos/authors-workshop/index.html", "unidades": 7, "secciones_quitadas": 1}]};

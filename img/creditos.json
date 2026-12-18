@@ -343,5 +343,33 @@
   ],
   "alt": "Figura [fig-del-texto]: Del texto al mapa: las secciones salen de los capítulos; un modelo propone sus conceptos, sección a sección; el autor los acepta en Revisiones, y de ese registro salen el mapa, los itinerarios y sus cursos, las respuestas del asistente y los enlaces a otros códices.",
   "existe": true
+ },
+ "Temas/Courses/img/curso.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Courses/index.html"
+  ],
+  "existe": true
+ },
+ "Temas/Courses/img/panel_cursos.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Courses/index.html"
+  ],
+  "existe": true
  }
 }

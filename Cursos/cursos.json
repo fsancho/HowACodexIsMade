@@ -1,4 +1,19 @@
 {
  "libro": "How a codex is made",
- "cursos": []
+ "cursos": [
+  {
+   "id": "authors-workshop",
+   "titulo": "Workshop: write your first codex",
+   "corto": "WORKSHOP",
+   "titulacion": "An EXAMPLE course, to see what one looks like",
+   "institucion": "This codex",
+   "periodo": "one afternoon",
+   "estado": "example",
+   "profesores": null,
+   "descripcion": null,
+   "pagina": "Cursos/authors-workshop/index.html",
+   "unidades": 7,
+   "secciones_quitadas": 1
+  }
+ ]
 }

@@ -719,8 +719,50 @@
    "ancla": null,
    "titulo": "Courses",
    "nivel": 1,
-   "cuerpo": "<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Cursos_de_un_Codice/index.html: keep them in step -->\n<!-- CLAUDE: translate this chapter from Codicarium/Temas/Cursos_de_un_Codice/index.html -->\n\n!!!note: This chapter is still being translated\n    Meanwhile, you can read it in Spanish, in the tutorial *Cómo se hace un códice*: [Cursos de un Codice](https://codicarium.eu/tutorial/Temas/Cursos_de_un_Codice/index.html).",
-   "huella": "d8bb255a14c4"
+   "cuerpo": "<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Cursos_de_un_Codice/index.html: keep them in step -->\n<!-- CLAUDE: redo the screenshots (img/panel_cursos.png, img/curso.png) with the English panel and the English example course -->\n\nA codex is a shared resource: its chapters, its code, its exercise scripts and its map can serve several subjects at once. Each subject that uses it is a **course**: a route through the codex, with its chapters, in its order, grouped the way the teacher gives them, without the sections that are not included, and with its practical information. The codex does not change by having courses; all it knows about them is what its `Cursos/` folder says.\n\nThis codex has an example course, the [Workshop: write your first codex](../../Cursos/authors-workshop/index.html), which you can use to see each thing.",
+   "huella": "39e1b600a2ef"
+  },
+  {
+   "ancla": "course",
+   "titulo": "A course",
+   "nivel": 2,
+   "cuerpo": "Internally, a course is a folder, `Cursos/<id>/`, with two files:\n\n* `curso.json`: its details and its path;\n* `index.html`: its page, a [markdeep](https://casual-effects.com/markdeep/) page like any other, with information tabs (aims, organisation, assessment…) and, above them, the path, which draws itself.\n\nIt is created on the **Courses** page of the panel, with «＋ New course», which writes both: the path brings in the WHOLE codex, part by part, and you remove the chapters that are not included. Then, on the same page, you fill in:\n\n* **Details**: the title and its abbreviation (the one shown in the top bar, like `WORKSHOP`), the degree, the institution, the period, the teachers, a description and the **status** (`en curso`, «running», `terminado`, «finished», `en preparación`, «in preparation»…). The courses `en curso` appear on the front page, under the codex's title.\n* **Path**: groups with their title (and a note, if you like), each with its chapters; they are reordered with ↑ and ↓. «Group like the parts of the codex» starts again with the groups of the contents.\n* **Recommended paths**: paths from the map's catalogue that the course suggests; the course page links them under its path.\n\n![Figure [fig-panel-cursos]: The Courses page of the panel, with the example course: its details and, below, its path in three groups. On the right, the chapters that are not included; in «Reading a codex», the label «without 1 of 15 sections».](img/panel_cursos.png)\n\nWhen you save, the panel checks it (the chapters exist, none is repeated, the removed sections exist) and brings the codex's register of courses up to date. The example course, in its `curso.json`:\n\n~~~~none\n{\n \"id\": \"authors-workshop\",\n \"titulo\": \"Workshop: write your first codex\",\n \"corto\": \"WORKSHOP\",\n \"estado\": \"example\",\n \"itinerario\": [\n  {\"titulo\": \"Before you start\", \"unidades\": [\"reading_a_codex\", \"running_the_code\"],\n   \"nota\": \"What the reader sees: so you know what you are doing.\"},\n  {\"titulo\": \"Writing\", \"unidades\": [\"creating_a_codex\", \"writing_a_chapter\", \"runnable_code\"]},\n  {\"titulo\": \"Maintaining and publishing\", \"unidades\": [\"panel_and_maintenance\", \"publishing\"]}\n ],\n \"sin\": {\"reading_a_codex\": [\"inside_chapter/example_of_advanced_section\"]}\n}\n~~~~\n\nThe chapters are named by their unit identifier (the one of the concept map and of `libro.json`), which does not change when the contents are reordered. The field names are in Spanish, as in every file of the system: they are the same in a codex in any language.",
+   "huella": "3c1c3cbf1866"
+  },
+  {
+   "ancla": "what_student_sees",
+   "titulo": "What the student sees",
+   "nivel": 2,
+   "cuerpo": "* On the **course page**, its path: the cards of its chapters, grouped as the course says, and what it removes from each one.\n* When moving on to the codex from there, the top bar offers to go **back to the course** while you browse the codex in that tab.\n* The **previous and next** links of each chapter follow the order of the path (with the label «… path»), not that of the codex; the ends lead to the course page.\n* The sections the course removes are shown **dimmed**, with the notice «Not part of …», in the text and in the page's contents. They are still there: a student who wants to can read them.\n* If the codex offers [annotations with Hypothesis](../Reading_a_Codex/index.html#annotations_with_other_readers) and the course has its **Hypothesis group** (its invitation link, in the panel), the annotations open in that group: the subject's own, which only its members see.\n\n![Figure [fig-curso]: The page of the example course: its path, with the cards of its chapters in their groups («Without: …», what it removes), and its information in tabs.](img/curso.png)\n\nTry it: go into the [workshop](../../Cursos/authors-workshop/index.html), open «Reading a codex» from its path and look for the example advanced section.",
+   "huella": "cdf2496a7ef6"
+  },
+  {
+   "ancla": "removing_sections",
+   "titulo": "Removing sections",
+   "nivel": 2,
+   "cuerpo": "A course can remove sections (`##`) or subsections (`###`) from its chapters: that is the `sin` («without») field, with the anchors of the sections. Removing a section removes its subsections; to remove a whole chapter, you take it out of the path. In the panel, each chapter of the path has a button with its sections, to tick them:\n\n* «**Remove the advanced ones**» (in one chapter) and «**Remove everything advanced from the whole path**» tick at once the sections the author marked as advanced (`{advanced}` in their title): what can be skipped on a first reading.\n* The panel **warns** if a section that is included needs a concept (a `necesario`, «necessary», requirement of the concept map) that is only explained in a removed section: the student would come across something nobody has told them.\n* If a removed section changes its title, and with it its anchor, the map corrects it when it recognises it and, if not, warns.",
+   "huella": "5e98018c8de0"
+  },
+  {
+   "ancla": "versions",
+   "titulo": "Versions",
+   "nivel": 2,
+   "cuerpo": "The codex is alive: courses always link its current version. At the end of each academic year it is a good idea to mark the state of the codex with a [git](https://git-scm.com) tag (`edition-2026-27`), so you can recover what was studied that year.",
+   "huella": "7e010b634384"
+  },
+  {
+   "ancla": "courses_outside_codex",
+   "titulo": "Courses outside the codex",
+   "nivel": 2,
+   "cuerpo": "A codex's data are in plain sight as public JSON files, next to its website: `libro.json` (the manifest: its chapters, its resources), `Mapa/conceptos.json`, `Cursos/cursos.json` and each course's `curso.json`. So another page (a subject's virtual campus, or the library of codices, which shows the courses of each one) can read them without asking anyone for anything.",
+   "huella": "9679afedd21f"
+  },
+  {
+   "ancla": "references",
+   "titulo": "References",
+   "nivel": 2,
+   "cuerpo": "<div class=\"referencias\" data-lecturas=\"\"></div>",
+   "huella": "07eb1baf4ba5"
   }
  ],
  "References_and_Images/index.html": [

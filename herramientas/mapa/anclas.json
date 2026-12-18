@@ -518,6 +518,36 @@
    "nivel": 1,
    "texto": "Courses",
    "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "A course",
+   "ancla": "course"
+  },
+  {
+   "nivel": 2,
+   "texto": "What the student sees",
+   "ancla": "what_student_sees"
+  },
+  {
+   "nivel": 2,
+   "texto": "Removing sections",
+   "ancla": "removing_sections"
+  },
+  {
+   "nivel": 2,
+   "texto": "Versions",
+   "ancla": "versions"
+  },
+  {
+   "nivel": 2,
+   "texto": "Courses outside the codex",
+   "ancla": "courses_outside_codex"
+  },
+  {
+   "nivel": 2,
+   "texto": "References",
+   "ancla": "references"
   }
  ],
  "References_and_Images/index.html": [
