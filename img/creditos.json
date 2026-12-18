@@ -1,1 +1,77 @@
-{}
+{
+ "Temas/Reading_a_Codex/img/mapa.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Reading_a_Codex/index.html"
+  ],
+  "alt": "Figura [fig-mapa]: El mapa de este códice, enfocado en «Media aritmética»: encima, lo que necesita (la suma); debajo, lo que la necesita (la mediana, con flecha discontinua: solo es recomendable). A la derecha, su ficha: dónde se explica, sus requisitos con su porqué y el código que la implementa.",
+  "existe": true
+ },
+ "Temas/Reading_a_Codex/img/portada.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Reading_a_Codex/index.html"
+  ],
+  "alt": "Figura [fig-portada]: La portada de este códice: el título, el autor y el principio del contenido, con las tres partes y una tarjeta por capítulo.",
+  "existe": true
+ },
+ "Temas/Reading_a_Codex/img/asistente.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Reading_a_Codex/index.html"
+  ],
+  "alt": "Figura [fig-asistente]: «Pregunta al libro», sin modelo de lenguaje: lo que encuentra en el códice (los conceptos, las secciones donde se habla de ello), cada resultado con su enlace, y arriba «Copiar para un chat».",
+  "existe": true
+ },
+ "Temas/Reading_a_Codex/img/mapa_itinerario.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Reading_a_Codex/index.html"
+  ],
+  "alt": "Figura [fig-mapa-itinerario]: El itinerario de «Mediana», en el mapa: sus requisitos (también los recomendables) en orden de estudio, cada uno completo o en resumen, y los botones para verlo como curso o como grafo, guardarlo o compartirlo.",
+  "existe": true
+ },
+ "Temas/Reading_a_Codex/img/recorridos.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Own figure (a diagram of the ways of reading a codex), translated from the Spanish example codex.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Reading_a_Codex/index.html"
+  ],
+  "alt": "Figura [fig-recorridos]: Cinco formas de recorrer un mismo códice (aquí, cuatro capítulos de tres secciones): en orden; un curso, que deja fuera un capítulo y una sección avanzada; un itinerario hacia un objetivo, con sus requisitos completos o en resumen; el mapa, de un concepto hacia lo que necesita; y el asistente, de una pregunta a las secciones que la responden.",
+  "existe": true
+ }
+}

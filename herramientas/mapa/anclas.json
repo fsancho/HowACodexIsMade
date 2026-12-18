@@ -1,0 +1,219 @@
+{
+ "Reading_a_Codex/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Reading a codex",
+   "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "The front page and the contents",
+   "ancla": "front_page_and_contents"
+  },
+  {
+   "nivel": 2,
+   "texto": "Inside a chapter",
+   "ancla": "inside_chapter"
+  },
+  {
+   "nivel": 3,
+   "texto": "The page's contents",
+   "ancla": "inside_chapter/pages_contents"
+  },
+  {
+   "nivel": 3,
+   "texto": "An example of an advanced section",
+   "ancla": "inside_chapter/example_of_advanced_section"
+  },
+  {
+   "nivel": 3,
+   "texto": "Named blocks",
+   "ancla": "inside_chapter/named_blocks"
+  },
+  {
+   "nivel": 3,
+   "texto": "Margin notes",
+   "ancla": "inside_chapter/margin_notes"
+  },
+  {
+   "nivel": 3,
+   "texto": "Tabs",
+   "ancla": "inside_chapter/tabs"
+  },
+  {
+   "nivel": 3,
+   "texto": "Formulas, figures and embedded pages",
+   "ancla": "inside_chapter/formulas_figures_and_embedded_pages"
+  },
+  {
+   "nivel": 3,
+   "texto": "The code help",
+   "ancla": "inside_chapter/code_help"
+  },
+  {
+   "nivel": 2,
+   "texto": "The references",
+   "ancla": "references"
+  },
+  {
+   "nivel": 2,
+   "texto": "The concept map",
+   "ancla": "concept_map"
+  },
+  {
+   "nivel": 3,
+   "texto": "The pop-up glossary",
+   "ancla": "concept_map/popup_glossary"
+  },
+  {
+   "nivel": 2,
+   "texto": "Paths and courses",
+   "ancla": "paths_and_courses"
+  },
+  {
+   "nivel": 2,
+   "texto": "Self-assessment",
+   "ancla": "selfassessment"
+  },
+  {
+   "nivel": 2,
+   "texto": "Review",
+   "ancla": "review"
+  },
+  {
+   "nivel": 2,
+   "texto": "Your progress",
+   "ancla": "your_progress"
+  },
+  {
+   "nivel": 2,
+   "texto": "My notes",
+   "ancla": "my_notes"
+  },
+  {
+   "nivel": 2,
+   "texto": "Annotations with other readers",
+   "ancla": "annotations_with_other_readers"
+  },
+  {
+   "nivel": 2,
+   "texto": "My notebook",
+   "ancla": "my_notebook"
+  },
+  {
+   "nivel": 2,
+   "texto": "The assistant",
+   "ancla": "assistant"
+  },
+  {
+   "nivel": 2,
+   "texto": "References",
+   "ancla": "references"
+  }
+ ],
+ "Running_the_Code/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Running the code",
+   "ancla": null
+  }
+ ],
+ "Creating_a_Codex/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Creating a codex",
+   "ancla": null
+  }
+ ],
+ "Writing_a_Chapter/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Writing a chapter",
+   "ancla": null
+  }
+ ],
+ "Runnable_Code/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Runnable code",
+   "ancla": null
+  }
+ ],
+ "Libraries_and_Exercises/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Libraries and exercises",
+   "ancla": null
+  }
+ ],
+ "Concept_Map/index.html": [
+  {
+   "nivel": 1,
+   "texto": "The concept map and paths",
+   "ancla": null
+  }
+ ],
+ "Courses/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Courses",
+   "ancla": null
+  }
+ ],
+ "References_and_Images/index.html": [
+  {
+   "nivel": 1,
+   "texto": "References and images",
+   "ancla": null
+  }
+ ],
+ "Language_Models/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Language models",
+   "ancla": null
+  }
+ ],
+ "Panel_and_Maintenance/index.html": [
+  {
+   "nivel": 1,
+   "texto": "The panel and maintenance",
+   "ancla": null
+  }
+ ],
+ "Publishing/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Publishing",
+   "ancla": null
+  }
+ ],
+ "Languages/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Languages",
+   "ancla": null
+  }
+ ],
+ "A_Library_of_Codices/index.html": [
+  {
+   "nivel": 1,
+   "texto": "A library of codices",
+   "ancla": null
+  }
+ ],
+ "Showcase/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Showcase",
+   "ancla": null
+  }
+ ],
+ "Where_Everything_Is/index.html": [
+  {
+   "nivel": 1,
+   "texto": "Where everything is",
+   "ancla": null
+  }
+ ]
+}

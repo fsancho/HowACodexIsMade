@@ -2,8 +2,122 @@
  "descripcion": "The codex's INDEX: parts and chapters, in order. The “Contents” section of the front page is generated from here (herramientas/indice/indice.jl; in the panel, page “Contents”).",
  "partes": [
   {
-   "titulo": "Chapters",
-   "capitulos": []
+   "titulo": "Part I · For the reader",
+   "capitulos": [
+    {
+     "carpeta": "Reading_a_Codex",
+     "titulo": "Reading a codex",
+     "descripcion": "The front page, the index and navigation; notes, tabs and citations; the concept map, paths and courses; the assistant",
+     "numerado": true
+    },
+    {
+     "carpeta": "Running_the_Code",
+     "titulo": "Running the code",
+     "descripcion": "Runnable blocks from the reader’s side: run, edit, reset; without a server and with one; the exercises",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Part II · For the author",
+   "capitulos": [
+    {
+     "carpeta": "Creating_a_Codex",
+     "titulo": "Creating a codex",
+     "descripcion": "The Scriptorium, a new codex, libro.toml, what belongs to the system and what to the codex, and how the system is brought up to date",
+     "numerado": true
+    },
+    {
+     "carpeta": "Writing_a_Chapter",
+     "titulo": "Writing a chapter",
+     "descripcion": "Markdeep and what the system adds: numbered blocks, notes, tabs, embedded pages, interactive widgets, citations, figures and pitfalls",
+     "numerado": true
+    },
+    {
+     "carpeta": "Runnable_Code",
+     "titulo": "Runnable code",
+     "descripcion": "Blocks that run in the page: modes, languages (Julia, Python, JavaScript), saved results, figures, the live canvas and three.js, and the languages together: the blackboard and julia()",
+     "numerado": true
+    },
+    {
+     "carpeta": "Libraries_and_Exercises",
+     "titulo": "Libraries and exercises",
+     "descripcion": "The codex’s code: libraries, exercises and projects; docstrings and the pop-up help; name clashes",
+     "numerado": true
+    },
+    {
+     "carpeta": "Concept_Map",
+     "titulo": "The concept map and paths",
+     "descripcion": "Concepts, appearances and prerequisites; proposing them with a model and accepting them; paths",
+     "numerado": true
+    },
+    {
+     "carpeta": "Courses",
+     "titulo": "Courses",
+     "descripcion": "A course is a path over the codex for a subject: which chapters, which sections, in which order",
+     "numerado": true
+    },
+    {
+     "carpeta": "References_and_Images",
+     "titulo": "References and images",
+     "descripcion": "The register of references and how they are verified; the register of image credits",
+     "numerado": true
+    },
+    {
+     "carpeta": "Language_Models",
+     "titulo": "Language models",
+     "descripcion": "What a model proposes and the author reviews: concepts, summaries, questions, slides, widgets, translations",
+     "numerado": true
+    },
+    {
+     "carpeta": "Panel_and_Maintenance",
+     "titulo": "The panel and maintenance",
+     "descripcion": "The codex as a chain of pieces, what is out of date and how it is brought up to date; the review tray",
+     "numerado": true
+    },
+    {
+     "carpeta": "Publishing",
+     "titulo": "Publishing",
+     "descripcion": "The website, the exercise package, the PDF and EPUB, and a codex library",
+     "numerado": true
+    },
+    {
+     "carpeta": "Languages",
+     "titulo": "Languages",
+     "descripcion": "A codex in another language, and the author’s language",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Part III · For the librarian",
+   "capitulos": [
+    {
+     "carpeta": "A_Library_of_Codices",
+     "titulo": "A library of codices",
+     "descripcion": "A website with the cards of several codices, their shared concepts and the index rerum",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Appendices",
+   "capitulos": [
+    {
+     "carpeta": "Showcase",
+     "titulo": "Showcase",
+     "descripcion": "Everything a page can carry, one after another",
+     "numerado": true,
+     "letra": "A"
+    },
+    {
+     "carpeta": "Where_Everything_Is",
+     "titulo": "Where everything is",
+     "descripcion": "The files of a codex and what each one is for",
+     "numerado": true,
+     "letra": "B"
+    }
+   ]
   }
  ]
 }
