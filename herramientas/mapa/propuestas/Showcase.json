@@ -1,0 +1,106 @@
+{
+ "pagina": "Showcase/index.html",
+ "unidad": "showcase",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Showcase",
+   "huella": "2627930a73c7",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "text": {
+   "titulo": "Text",
+   "huella": "fbd5a28dbbf5",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "text/lists_and_tables": {
+   "titulo": "Lists and tables",
+   "huella": "90a60073b3a7",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "blocks": {
+   "titulo": "Blocks",
+   "huella": "04607051efa7",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "code": {
+   "titulo": "Code",
+   "huella": "60f1e40e9acc",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "figures_and_diagrams": {
+   "titulo": "Figures and diagrams",
+   "huella": "9b0d293a8edd",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "tabs": {
+   "titulo": "Tabs",
+   "huella": "8f7709613c82",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "margin_notes": {
+   "titulo": "Margin notes",
+   "huella": "ef501195c059",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "advanced_section": {
+   "titulo": "An advanced section",
+   "huella": "599e100193fe",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "citations": {
+   "titulo": "Citations",
+   "huella": "e7ede9c59e98",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

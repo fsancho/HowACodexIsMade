@@ -1,0 +1,85 @@
+{
+ "pagina": "Languages/index.html",
+ "unidad": "languages",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Languages",
+   "huella": "be4dd43cff28",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "languages.two_languages"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "codexs_language": {
+   "titulo": "The codex's language",
+   "huella": "d098bd928cb0",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "languages.codex_language",
+    "languages.lang_attribute",
+    "languages.template_in_its_language"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "writing_in_codexs_language": {
+   "titulo": "Writing in the codex's language",
+   "huella": "26c96316a518",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "languages.english_syntax"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "language_models_in_codexs_language": {
+   "titulo": "Language models, in the codex's language",
+   "huella": "d800bd5548c3",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "languages.models_in_codex_language"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "authors_language": {
+   "titulo": "The author's language",
+   "huella": "84438d14c5b5",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "languages.author_language",
+    "languages.codice_idioma_autor"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "translating_system": {
+   "titulo": "Translating the system",
+   "huella": "f4b3e3c5ce60",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "languages.spanish_text_as_key",
+    "languages.translation_catalogue",
+    "languages.translations_piece",
+    "languages.proposed_translations",
+    "languages.new_language"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

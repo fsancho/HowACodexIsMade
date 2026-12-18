@@ -26,6 +26,94 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "_introduccion": {
+   "titulo": "Libraries and exercises",
+   "huella": "bed9b9d3a716",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "library/principles": {
+   "titulo": "The principles",
+   "huella": "9a3c108d7387",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "libraries_and_exercises.code_principles",
+    "libraries_and_exercises.listings_and_usage_examples"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "function_that_uses_another/libraries_that_load_others": {
+   "titulo": "Libraries that load others",
+   "huella": "b42b6510fdb0",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "libraries_and_exercises.library_loading_another",
+    "libraries_and_exercises.entry_file",
+    "libraries_and_exercises.copied_library"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "docstrings_and_popup_help": {
+   "titulo": "Docstrings and pop-up help",
+   "huella": "f6eb2b9a117c",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "libraries_and_exercises.docstring",
+    "libraries_and_exercises.popup_help_index"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "exercise_scripts": {
+   "titulo": "Exercise scripts",
+   "huella": "c9089df2951a",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "libraries_and_exercises.exercise_script",
+    "libraries_and_exercises.run_all_exercise_scripts"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "name_clashes": {
+   "titulo": "Name clashes",
+   "huella": "8bd6c65d4dbe",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "libraries_and_exercises.name_clash",
+    "libraries_and_exercises.resolving_clash"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "fingerprints": {
+   "titulo": "Fingerprints",
+   "huella": "d8602c4fa7e9",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "libraries_and_exercises.code_fingerprint"
+   ],
+   "conceptos": [],
+   "apariciones": []
   }
  }
 }

@@ -1,0 +1,97 @@
+{
+ "pagina": "Language_Models/index.html",
+ "unidad": "language_models",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Language models",
+   "huella": "4cb9b03e11bb",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "language_models.model_proposes_author_reviews"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "configuration": {
+   "titulo": "The configuration",
+   "huella": "83e7a69cb1d4",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "language_models.llm_toml",
+    "language_models.model_profile",
+    "language_models.model_per_task"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "what_it_proposes": {
+   "titulo": "What it proposes",
+   "huella": "0b1379e6d25e",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "language_models.question_checking",
+    "language_models.author_mode",
+    "language_models.uses_of_functions_and_concepts"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "what_it_proposes/how_they_work": {
+   "titulo": "How they work",
+   "huella": "253f07ba395c",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "language_models.proof_against_interruptions",
+    "language_models.stale_proposal",
+    "language_models.request_notebook"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "reviewing": {
+   "titulo": "Reviewing",
+   "huella": "173f4eb5795d",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "language_models.review_queue"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "readers_assistant": {
+   "titulo": "The reader's assistant",
+   "huella": "0feb58f05531",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "language_models.assistant_index"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "blocks_with_model": {
+   "titulo": "Blocks with a model",
+   "huella": "1765cab2883c",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "language_models.recorded_model",
+    "language_models.record_answers"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

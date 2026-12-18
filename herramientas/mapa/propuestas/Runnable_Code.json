@@ -1,0 +1,293 @@
+{
+ "pagina": "Runnable_Code/index.html",
+ "unidad": "runnable_code",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Runnable code",
+   "huella": "27a93eef5e78",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "runnable_block": {
+   "titulo": "A runnable block",
+   "huella": "d7e53d7691db",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "runnable_block/no_cascading_updates": {
+   "titulo": "No cascading updates",
+   "huella": "6c6a0a8a8022",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "runnable_block/modes": {
+   "titulo": "The modes",
+   "huella": "ed59f0292ea0",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.console_mode",
+    "runnable_code.interactive_mode"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "languages": {
+   "titulo": "The languages",
+   "huella": "cf024b523b3d",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.language_and_runner"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "languages/julia": {
+   "titulo": "Julia",
+   "huella": "a5b47ec05d99",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.julia_blocks"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "languages/python": {
+   "titulo": "Python",
+   "huella": "af31c9364e15",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "languages/javascript": {
+   "titulo": "JavaScript",
+   "huella": "7e4e0033b1fc",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.javascript_in_browser",
+    "runnable_code.javascript_figure"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "languages/same_example_in_several_languages": {
+   "titulo": "The same example in several languages",
+   "huella": "4a18d0f404a4",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.multilanguage_codex"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "saved_results": {
+   "titulo": "Saved results",
+   "huella": "c7077b6a0607",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.saving_results",
+    "runnable_code.block_criteria"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "selfchecking_exercises": {
+   "titulo": "Self-checking exercises",
+   "huella": "e98d634773ca",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "live_canvas": {
+   "titulo": "The live canvas",
+   "huella": "6b38ccf2006d",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.block_in_braces"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "live_canvas/animating": {
+   "titulo": "Animating",
+   "huella": "1e743c959a48",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.canvas_animation"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "live_canvas/mouse_and_keyboard": {
+   "titulo": "The mouse and the keyboard",
+   "huella": "7ebbcbb27270",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.canvas_events"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "live_canvas/in_3d_with_threejs": {
+   "titulo": "In 3D, with three.js",
+   "huella": "9bb18264103c",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.threejs_on_canvas"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "languages_together": {
+   "titulo": "The languages together",
+   "huella": "60d64f5c221d",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "languages_together/board_share_and_shared": {
+   "titulo": "The board: share and shared",
+   "huella": "70e72febbc31",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.board",
+    "runnable_code.lorenz_attractor"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "languages_together/surface": {
+   "titulo": "A surface",
+   "huella": "715d74f5f42c",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "languages_together/python_and_javascript": {
+   "titulo": "Python and JavaScript",
+   "huella": "b5b1c95f9edf",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "from_javascript_and_python_to_julia": {
+   "titulo": "From JavaScript (and Python) to Julia",
+   "huella": "b7c2bc91070e",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.julia_from_javascript",
+    "runnable_code.canvas_controls"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "from_javascript_and_python_to_julia/attractor_with_sliders": {
+   "titulo": "The attractor, with sliders",
+   "huella": "86f20a0b057a",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "from_javascript_and_python_to_julia/fit_with_mouse": {
+   "titulo": "A fit with the mouse",
+   "huella": "7b3f15449f84",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.least_squares_fit"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "from_javascript_and_python_to_julia/from_python": {
+   "titulo": "From Python",
+   "huella": "86c1e3367a6a",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.julia_from_python"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "from_javascript_and_python_to_julia/how_data_travels": {
+   "titulo": "How the data travels",
+   "huella": "531719a6e64e",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.data_travel"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "what_does_not_fit_in_browser": {
+   "titulo": "What does not fit in the browser",
+   "huella": "cf9147436539",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "runnable_code.browser_limits"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

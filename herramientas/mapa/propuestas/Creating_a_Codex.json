@@ -1,0 +1,99 @@
+{
+ "pagina": "Creating_a_Codex/index.html",
+ "unidad": "creating_a_codex",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Creating a codex",
+   "huella": "3ec971d699e1",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "creating_a_codex.system",
+    "creating_a_codex.plain_text_files",
+    "creating_a_codex.assembly_in_browser"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "scriptorium": {
+   "titulo": "The Scriptorium",
+   "huella": "d909ed52201d",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "creating_a_codex.scriptorium",
+    "creating_a_codex.maintenance_tab",
+    "creating_a_codex.codex_panel"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "new_codex": {
+   "titulo": "A new codex",
+   "huella": "1372703c432c",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "creating_a_codex.new_codex",
+    "creating_a_codex.folder_structure"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "settings": {
+   "titulo": "The settings",
+   "huella": "958b220a139d",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "creating_a_codex.libro_toml",
+    "creating_a_codex.apply_settings"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "settings/look_of_its_own": {
+   "titulo": "A look of its own",
+   "huella": "ac7dd42976b5",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "creating_a_codex.own_look"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "system_and_content": {
+   "titulo": "System and content",
+   "huella": "beae593b76a3",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "creating_a_codex.system_and_content",
+    "creating_a_codex.customise_without_touching_system",
+    "creating_a_codex.update_system",
+    "creating_a_codex.return_fix_to_system"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "companion_servers": {
+   "titulo": "Companion servers",
+   "huella": "d850cdd744ec",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "creating_a_codex.companion_server"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

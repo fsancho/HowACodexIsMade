@@ -1,0 +1,79 @@
+{
+ "pagina": "Where_Everything_Is/index.html",
+ "unidad": "where_everything_is",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Where everything is",
+   "huella": "423083752218",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "what_author_writes": {
+   "titulo": "What the author writes",
+   "huella": "d860ce58bd65",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "what_model_proposes_and_author_reviews": {
+   "titulo": "What a model proposes and the author reviews",
+   "huella": "7c1506c5693f",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "what_is_derived_automatically": {
+   "titulo": "What is derived automatically",
+   "huella": "de95d26e95ab",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "system": {
+   "titulo": "The system",
+   "huella": "283d6874e756",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "each_persons_own": {
+   "titulo": "Each person's own",
+   "huella": "6b76f11524fe",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "documents": {
+   "titulo": "The documents",
+   "huella": "b05c328ea5be",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "where_everything_is.conventions_and_claude_md",
+    "where_everything_is.system_on_existing_book"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

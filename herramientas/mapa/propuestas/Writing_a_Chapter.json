@@ -1,0 +1,174 @@
+{
+ "pagina": "Writing_a_Chapter/index.html",
+ "unidad": "writing_a_chapter",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Writing a chapter",
+   "huella": "ac4591d79826",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "writing_a_chapter.markdeep"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "page": {
+   "titulo": "The page",
+   "huella": "1c7963b7945d",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "writing_a_chapter.chapter_page",
+    "writing_a_chapter.contents_page"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "page/where_to_write": {
+   "titulo": "Where to write",
+   "huella": "1a3df00ad46c",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "writing_a_chapter.write_page"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "blocks": {
+   "titulo": "Blocks",
+   "huella": "1d9fba4178f9",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "writing_a_chapter.numbered_block",
+    "writing_a_chapter.block_citation",
+    "writing_a_chapter.folded_block"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "margin_notes_and_tabs/margin_notes": {
+   "titulo": "Margin notes",
+   "huella": "331518c510bd",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "margin_notes_and_tabs/tabs": {
+   "titulo": "Tabs",
+   "huella": "4dd219c7eb8d",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "writing_a_chapter.tabs"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "code": {
+   "titulo": "Code",
+   "huella": "4bd80f8d5fbf",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "writing_a_chapter.live_fence"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "embedded_pages": {
+   "titulo": "Embedded pages",
+   "huella": "691e2c901329",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "interactive_widgets": {
+   "titulo": "Interactive widgets",
+   "huella": "9f633d2b90a0",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "writing_a_chapter.interactive_widget"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "citations_and_references": {
+   "titulo": "Citations and references",
+   "huella": "d3d7b7e6d3df",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "writing_a_chapter.bibliographic_citation"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "figures_and_diagrams": {
+   "titulo": "Figures and diagrams",
+   "huella": "69e4fd4f1b34",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "writing_a_chapter.reproducible_figure",
+    "writing_a_chapter.character_diagram"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "presentations": {
+   "titulo": "Presentations",
+   "huella": "30fa84ea790f",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "writing_a_chapter.presentation"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "rules_of_text": {
+   "titulo": "Rules of the text",
+   "huella": "51ec34cd13b0",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "writing_a_chapter.forward_dependencies"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "known_pitfalls": {
+   "titulo": "Known pitfalls",
+   "huella": "66763a1e386e",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "writing_a_chapter.markdeep_pitfalls"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

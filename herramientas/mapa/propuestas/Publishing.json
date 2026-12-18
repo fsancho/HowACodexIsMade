@@ -1,0 +1,120 @@
+{
+ "pagina": "Publishing/index.html",
+ "unidad": "publishing",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Publishing",
+   "huella": "cb11bdde16bd",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publishing.publishing_codex"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "before_publishing": {
+   "titulo": "Before publishing",
+   "huella": "a78f2b386122",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publishing.checklist"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "saving_to_repository": {
+   "titulo": "Saving to the repository",
+   "huella": "86e19c4d2951",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publishing.remote_repository"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "website": {
+   "titulo": "The website",
+   "huella": "71ad91b2ff37",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publishing.publicar_folder",
+    "publishing.github_pages",
+    "publishing.static_website"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "exercise_package": {
+   "titulo": "The exercise package",
+   "huella": "c51be382a99e",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publishing.preparing_package",
+    "publishing.package_date",
+    "publishing.testing_package"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "exercise_package/codex_on_usb_stick": {
+   "titulo": "The codex on a USB stick",
+   "huella": "d5e2bfc37b84",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publishing.codex_on_usb"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "codex_as_pdf_and_epub": {
+   "titulo": "The codex as PDF and EPUB",
+   "huella": "a4313fce97de",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publishing.pdf_and_epub"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "in_library_of_codices": {
+   "titulo": "In a library of codices",
+   "huella": "ac15febf90a9",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publishing.library_of_codices",
+    "publishing.codex_card",
+    "publishing.library_request"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "citing_codex": {
+   "titulo": "Citing the codex",
+   "huella": "dae2d8cbc8a3",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "publishing.citing_codex"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

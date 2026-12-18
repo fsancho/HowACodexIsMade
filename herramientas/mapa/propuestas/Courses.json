@@ -1,0 +1,82 @@
+{
+ "pagina": "Courses/index.html",
+ "unidad": "courses",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Courses",
+   "huella": "21fa09ff13a6",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "course": {
+   "titulo": "A course",
+   "huella": "063d4f2c9e54",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "courses.course_folder",
+    "courses.course_details",
+    "courses.course_path",
+    "courses.recommended_paths",
+    "courses.courses_page"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "what_student_sees": {
+   "titulo": "What the student sees",
+   "huella": "cdf2496a7ef6",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "courses.course_navigation"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "removing_sections": {
+   "titulo": "Removing sections",
+   "huella": "5e98018c8de0",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "courses.removed_sections",
+    "courses.remove_advanced",
+    "courses.removed_prerequisite_warning"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "versions": {
+   "titulo": "Versions",
+   "huella": "7e010b634384",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "courses.codex_edition"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "courses_outside_codex": {
+   "titulo": "Courses outside the codex",
+   "huella": "9679afedd21f",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "courses.public_data"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

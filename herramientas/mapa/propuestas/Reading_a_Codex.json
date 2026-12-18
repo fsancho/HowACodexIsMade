@@ -1,0 +1,249 @@
+{
+ "pagina": "Reading_a_Codex/index.html",
+ "unidad": "reading_a_codex",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Reading a codex",
+   "huella": "01c3ea835eb8",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.codex"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "front_page_and_contents": {
+   "titulo": "The front page and the contents",
+   "huella": "019831c6765c",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.front_page_and_contents"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "inside_chapter/pages_contents": {
+   "titulo": "The page's contents",
+   "huella": "62f4eb3a98de",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.advanced_section"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "inside_chapter/example_of_advanced_section": {
+   "titulo": "An example of an advanced section",
+   "huella": "711393698fcb",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "inside_chapter/named_blocks": {
+   "titulo": "Named blocks",
+   "huella": "fbf36286c8c2",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.named_block",
+    "reading_a_codex.forward_dependency_warning"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "inside_chapter/margin_notes": {
+   "titulo": "Margin notes",
+   "huella": "1ae091e60180",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.margin_note"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "inside_chapter/tabs": {
+   "titulo": "Tabs",
+   "huella": "d0c218708a72",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.synced_tabs"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "inside_chapter/formulas_figures_and_embedded_pages": {
+   "titulo": "Formulas, figures and embedded pages",
+   "huella": "2589cc284fc9",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.embedded_page"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "inside_chapter/code_help": {
+   "titulo": "The code help",
+   "huella": "6b1356830264",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.code_help"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "references": {
+   "titulo": "The references",
+   "huella": "0a61e7c0ba6b",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.verified_references"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "concept_map": {
+   "titulo": "The concept map",
+   "huella": "7fccb3696664",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.concept_and_prerequisite",
+    "reading_a_codex.concept_map"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "concept_map/popup_glossary": {
+   "titulo": "The pop-up glossary",
+   "huella": "052a87c4ecc7",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.popup_glossary"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "paths_and_courses": {
+   "titulo": "Paths and courses",
+   "huella": "b7689bc44793",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.path",
+    "reading_a_codex.course"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "selfassessment": {
+   "titulo": "Self-assessment",
+   "huella": "2558274b6ee9",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.self_assessment"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "review": {
+   "titulo": "Review",
+   "huella": "7f6718aa6f7b",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.spaced_review"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "your_progress": {
+   "titulo": "Your progress",
+   "huella": "1ea61f952842",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.your_progress"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "my_notes": {
+   "titulo": "My notes",
+   "huella": "16f226609852",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.my_notes"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "annotations_with_other_readers": {
+   "titulo": "Annotations with other readers",
+   "huella": "7155cba2225e",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.hypothesis_annotations"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "my_notebook": {
+   "titulo": "My notebook",
+   "huella": "c283a0aadd78",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.my_notebook"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "assistant": {
+   "titulo": "The assistant",
+   "huella": "687e405a9009",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "reading_a_codex.ask_the_book",
+    "reading_a_codex.assistant_with_model",
+    "reading_a_codex.book_to_chat"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "pagina": "References_and_Images/index.html",
+ "unidad": "references_and_images",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "References and images",
+   "huella": "d9d1687e0775",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "bibliography": {
+   "titulo": "The bibliography",
+   "huella": "867a55e48ee2",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "references_and_images.reference_register",
+    "references_and_images.reference_key",
+    "references_and_images.reference_note",
+    "references_and_images.open_access_version"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "bibliography/references_page_of_panel": {
+   "titulo": "The References page of the panel",
+   "huella": "55c989501774",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "references_and_images.references_page"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "bibliography/verifying": {
+   "titulo": "Verifying",
+   "huella": "9965857d0210",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "references_and_images.verify_references",
+    "references_and_images.reference_from_memory"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "bibliography/references_in_map": {
+   "titulo": "References in the map",
+   "huella": "290ff0d998c7",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "references_and_images.concept_sources"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "images": {
+   "titulo": "Images",
+   "huella": "f34f2d320c82",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "references_and_images.credits_register"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "images/how_image_comes_in": {
+   "titulo": "How an image comes in",
+   "huella": "7bf93ce49508",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "references_and_images.image_button",
+    "references_and_images.image_inventory",
+    "references_and_images.classify_images"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "images/visible_credits": {
+   "titulo": "The visible credits",
+   "huella": "d74a7c642bd9",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "references_and_images.visible_credits"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "images/better_your_own_figures": {
+   "titulo": "Better, your own figures",
+   "huella": "c287816d3fd3",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

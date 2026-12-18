@@ -1,0 +1,76 @@
+{
+ "pagina": "A_Library_of_Codices/index.html",
+ "unidad": "a_library_of_codices",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "A library of codices",
+   "huella": "fcdfaeaa9b45",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "a_library_of_codices.librarian"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "what_library_is": {
+   "titulo": "What a library is",
+   "huella": "6168d8e025ec",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "a_library_of_codices.library_portal",
+    "a_library_of_codices.index_rerum",
+    "a_library_of_codices.library_engine"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "how_codex_gets_in": {
+   "titulo": "How a codex gets in",
+   "huella": "127ffb3eac14",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "how_codex_gets_in/codex_in_several_libraries": {
+   "titulo": "A codex in several libraries",
+   "huella": "1a9eb7870c60",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "a_library_of_codices.codex_in_several_libraries"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "shared_concepts": {
+   "titulo": "Shared concepts",
+   "huella": "41fea4a5874c",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "setting_up_another_library": {
+   "titulo": "Setting up another library",
+   "huella": "e98d05824b06",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "a_library_of_codices.setting_up_library"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

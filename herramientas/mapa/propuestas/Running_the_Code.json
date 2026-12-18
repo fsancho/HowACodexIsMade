@@ -1,0 +1,133 @@
+{
+ "pagina": "Running_the_Code/index.html",
+ "unidad": "running_the_code",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "Running the code",
+   "huella": "e67fdc2ca734",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "buttons_of_block": {
+   "titulo": "The buttons of a block",
+   "huella": "0a7a169c4bb2",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "running_the_code.runnable_block"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "buttons_of_block/pages_session": {
+   "titulo": "The page's session",
+   "huella": "51e84d592592",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "running_the_code.page_session",
+    "running_the_code.no_cascading_update",
+    "running_the_code.session_per_language"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "buttons_of_block/modes": {
+   "titulo": "The modes",
+   "huella": "b291cfe2797f",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "running_the_code.block_modes"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "without_installing_anything": {
+   "titulo": "Without installing anything",
+   "huella": "2821cd558286",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "running_the_code.running_in_browser",
+    "running_the_code.pyodide",
+    "running_the_code.live_canvas",
+    "running_the_code.saved_result"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "codex_server": {
+   "titulo": "The codex server",
+   "huella": "c78f9fcf7de3",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "running_the_code.codex_server",
+    "running_the_code.exercise_package",
+    "running_the_code.server_ports",
+    "running_the_code.mis_practicas_folder"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "codex_server/your_language_model": {
+   "titulo": "Your language model",
+   "huella": "fac17bad8a8b",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "running_the_code.reader_language_model"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "when_something_fails": {
+   "titulo": "When something fails",
+   "huella": "5a0ed5677b50",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "running_the_code.block_errors",
+    "running_the_code.why_does_it_fail"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "selfchecking_exercises": {
+   "titulo": "Self-checking exercises",
+   "huella": "4de7a0b66cb9",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "running_the_code.self_checking_exercise"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "exercise_scripts": {
+   "titulo": "The exercise scripts",
+   "huella": "d7d8b8b9a329",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "running_the_code.exercise_scripts"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "pagina": "Concept_Map/index.html",
+ "unidad": "concept_map",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "The concept map and paths",
+   "huella": "b88701738208",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "concepts_and_prerequisites": {
+   "titulo": "Concepts and prerequisites",
+   "huella": "d56d064184c8",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "concept_map.concept",
+    "concept_map.appearance",
+    "concept_map.prerequisite",
+    "concept_map.prerequisite_strength",
+    "concept_map.concept_register",
+    "concept_map.unit"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "concepts_and_prerequisites/maintaining_it": {
+   "titulo": "Maintaining it",
+   "huella": "1b11f70cecb6",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "concept_map.update_map"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "proposing_and_accepting": {
+   "titulo": "Proposing and accepting",
+   "huella": "6249625f2895",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "concept_map.propose_concepts",
+    "concept_map.accept_concepts",
+    "concept_map.section_text_fingerprint"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "paths": {
+   "titulo": "Paths",
+   "huella": "70eaaec685ae",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "concept_map.path_computation",
+    "concept_map.path_catalogue",
+    "concept_map.concept_summary",
+    "concept_map.glue_text"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "shared_concepts": {
+   "titulo": "Shared concepts",
+   "huella": "5e370fa85fbc",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "concept_map.shared_concepts"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

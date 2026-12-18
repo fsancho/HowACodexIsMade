@@ -1,0 +1,85 @@
+{
+ "pagina": "Panel_and_Maintenance/index.html",
+ "unidad": "panel_and_maintenance",
+ "secciones": {
+  "_introduccion": {
+   "titulo": "The panel and maintenance",
+   "huella": "9f4ca9beeefa",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "status": {
+   "titulo": "Status",
+   "huella": "59cec850b257",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "panel_and_maintenance.piece",
+    "panel_and_maintenance.chain_of_pieces",
+    "panel_and_maintenance.piece_status"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "bringing_up_to_date": {
+   "titulo": "Bringing up to date",
+   "huella": "5bc4354b58d1",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "panel_and_maintenance.bring_up_to_date",
+    "panel_and_maintenance.what_is_redone",
+    "panel_and_maintenance.end_of_session_check"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "pages_of_panel": {
+   "titulo": "The pages of the panel",
+   "huella": "50f083ad3152",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "panel_and_maintenance.panel_pages"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "tasks": {
+   "titulo": "The tasks",
+   "huella": "4412a257646a",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "panel_and_maintenance.task",
+    "panel_and_maintenance.codex_tasks_and_pieces"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "saving_and_backups": {
+   "titulo": "Saving and backups",
+   "huella": "b8f9fb593e0c",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 15:23",
+   "modelo": "importado (mapa ya existente)",
+   "definidos": [
+    "panel_and_maintenance.git_as_backup",
+    "panel_and_maintenance.save_to_repository",
+    "panel_and_maintenance.secret_search",
+    "panel_and_maintenance.save_version_history",
+    "panel_and_maintenance.safe_register_writing"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}
