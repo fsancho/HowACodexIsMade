@@ -607,6 +607,41 @@
    "nivel": 1,
    "texto": "Language models",
    "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "The configuration",
+   "ancla": "configuration"
+  },
+  {
+   "nivel": 2,
+   "texto": "What it proposes",
+   "ancla": "what_it_proposes"
+  },
+  {
+   "nivel": 3,
+   "texto": "How they work",
+   "ancla": "what_it_proposes/how_they_work"
+  },
+  {
+   "nivel": 2,
+   "texto": "Reviewing",
+   "ancla": "reviewing"
+  },
+  {
+   "nivel": 2,
+   "texto": "The reader's assistant",
+   "ancla": "readers_assistant"
+  },
+  {
+   "nivel": 2,
+   "texto": "Blocks with a model",
+   "ancla": "blocks_with_model"
+  },
+  {
+   "nivel": 2,
+   "texto": "References",
+   "ancla": "references"
   }
  ],
  "Panel_and_Maintenance/index.html": [

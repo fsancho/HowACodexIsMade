@@ -2,7 +2,101 @@
 # Language models
 
 <!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Modelos_de_Lenguaje/index.html: keep them in step -->
-<!-- CLAUDE: translate this chapter from Codicarium/Temas/Modelos_de_Lenguaje/index.html -->
+<!-- CLAUDE: redo the screenshots (img/panel_modelos.png, img/panel_revisiones.png) with the English panel and this codex -->
 
-!!!note: This chapter is still being translated
-    Meanwhile, you can read it in Spanish, in the tutorial *Cómo se hace un códice*: [Modelos de Lenguaje](https://codicarium.eu/tutorial/Temas/Modelos_de_Lenguaje/index.html).
+A language model helps in two places of a codex:
+
+* The AUTHOR, by proposing what comes out of the text and can be laborious to do by hand: the concepts of the map, the self-assessment questions, the summaries, the glue texts of the paths.
+* And the READER, in the assistant.
+
+The rule is the same in both: **a model proposes, and the author reviews**. Nothing a model writes is published without the author having seen it, and what the reader sees is labelled as what it is.
+
+It is all optional: a codex without a model works in full; there is just more work by hand.
+
+## The configuration
+
+Each person uses THEIR model, and sets it up in their **`llm.toml`** file: the address of the service, the key and the model. Any service with the [OpenAI](https://platform.openai.com/docs/api-reference) API will do: [Ollama](https://ollama.com) on your own computer (free and without a key), the model server of a university or a company, or a commercial service. The file has **profiles**, one per service, and says which one is used:
+
+~~~~none
+perfil = "ollama_local"
+
+[ollama_local]
+url = "http://127.0.0.1:11434/v1"
+clave = ""
+modelo = "qwen2.5:7b"
+modelo_embeddings = "nomic-embed-text"
+tiempo_limite = 300
+~~~~
+
+(The names are the system's, in Spanish: `perfil` is the profile, `clave` the key, `modelo` the model and `tiempo_limite` the time limit, in seconds.)
+
+!!!att: The key is yours
+    `llm.toml` never goes to [git](https://git-scm.com), nor to the website, nor to the package of exercise scripts: the system leaves it out, and does not show it (the Settings page of the panel says whether the key is set and how many characters it has, never what it is).
+
+The author edits it on the **Settings** page of the panel; the reader, on the page «The assistant's language model» of the codex's server, which the assistant links to. There is a template, `llm.toml.ejemplo`, at the root of the codex.
+
+In `libro.toml`, the `[modelos]` section can choose a different model for each task (`generar`, to generate; `juez`, the judge; `pegamento`, the glue texts; `asistente`, the assistant); left empty, the one in `llm.toml`. And `[asistente]` says how the codex introduces itself to the assistant's model.
+
+![Figure [fig-modelos]: The `[modelos]` section of `libro.toml`, on the Settings page of the panel: left empty, every task uses the model in `llm.toml`.](img/panel_modelos.png)
+
+## What it proposes
+
+| What | What for | Reviewed in |
+|---|---|---|
+| Concepts of the map | the map, the paths, the assistant | Review · Proposed concepts |
+| Self-assessment questions | «Got it?», at the end of the sections | Self-assessment |
+| Summaries of the concepts | the «Before you go on» boxes of the paths | Paths |
+| Glue texts | the introduction, the transitions and the closing of a path's course | Paths |
+| Slides of a chapter | its presentation: short points, the chapter's blocks brought in (not copied) and the speaker notes | Review · Proposed slides (and they go to `presentacion.html`) |
+| Uses of functions and concepts | so the assistant finds «the shortest path in a maze» even if the codex says «A*» | (not published: it goes to the assistant's index) |
+
+How the concepts and the paths are made was told in [The concept map and paths](../Concept_Map/index.html). The **self-assessment questions** come from the text of each section (two or three: multiple choice, numerical and «what does this code return?») and are CHECKED before the author sees them:
+
+* the numerical ones and the code ones are RUN with the chapter's library; if the result is not what they say, the model gets one chance to correct them and, if they are still wrong, they are marked as failed;
+* the multiple-choice ones are answered by ANOTHER model without seeing the solution; if it picks another option, or sees two defensible ones, they are left as doubtful.
+
+On the chapter's page, with `?autor` in the address (**author mode**), you see all of them, with their status; without it, only the reviewed ones.
+
+### How they work
+
+* **Proof against interruptions**: each section is saved when it is done, and a new run carries on where it was. A long process can be cut off and relaunched.
+* **With the fingerprint of the text**: each proposal keeps that of the text it comes from. If the chapter changes, the panel warns about what has become stale, and only that is redone.
+* **Without an API, if need be**: the tools can write the requests into a NOTEBOOK, which a person or a model in a chat answers, and then read its answers. This way you can use a model you cannot reach through its API.
+
+The tasks with a model are in the panel like the others, marked «(LLM)». «Bring up to date» does not launch them by itself: it lists them, and they are done when you tick it.
+
+![Figure [fig-ciclo]: The cycle of what a model proposes: it comes from the text of a section (with its fingerprint), it is checked if possible, the author reviews it and only then is it published. If the text changes, what was proposed becomes stale and only that is redone.](img/ciclo_revision.svg)
+
+## Reviewing
+
+The **Review** page of the panel gathers in one queue everything that is waiting for the author, from all the registers: proposed concepts, questions, summaries, glue texts, and also the references and images not yet reviewed. For each item: read it, «**✓ Reviewed**», «**Remove**» (if it can be removed) or «**Edit →**», which opens its usual editor at that item. The last action can be undone.
+
+![Figure [fig-revisiones]: The Review page of the panel: what is waiting for the author, by type (in this codex, nothing).](img/panel_revisiones.png)
+
+!!!note: What to look at
+    1. In the concepts, above all the requirements.
+    2. In the questions, that the right answer really is right and that the wrong ones are plausible mistakes.
+    3. In the summaries and the glue texts, that they say nothing the codex does not say.
+
+## The reader's assistant
+
+The assistant («Ask the book», which is used as told in [Reading a codex](../Reading_a_Codex/index.html#assistant)) first searches WITHOUT a model, in an index of the codex that is rebuilt by itself: the concepts of the map with their summaries and their requirements, the text of the sections, the functions of the libraries and the statements of the exercises (without their solutions). With the reader's model, it writes an answer ONLY from the fragments it found, and cites them. For the concepts the question names, it also sends the model their card and their requirements according to the map, with their reason: so it can say what you need to know first.
+
+## Blocks with a model
+
+A codex about language models needs runnable blocks that talk to one. But a model's answers are not reproducible, and not all readers have the same one. That is why those blocks use **`ModeloGrabado`** («recorded model»), from the system's model client (`Julia/Servidor/llm/LLM.jl`):
+
+~~~~none
+# (with the client loaded: Julia/Servidor/llm/LLM.jl, or a library of the codex that includes it)
+model = ModeloGrabado("greetings")
+pedir(model, "Summarise in one sentence what a codex is.")
+~~~~
+
+`ModeloGrabado` saves each request with its answer (in the exercise scripts folder, `modelos/llm/greetings.json`) and REPLAYS it afterwards without a model server, always the same. A request that has not been recorded is asked live to the reader's model, if they have one.
+
+* To record, the author runs the blocks with `CODICE_LLM_GRABAR=1` (or ticks «record the new LLM responses» in the task that regenerates the page's outputs).
+* Any change in the text of a prompt is another request: it has to be recorded again.
+
+## References
+
+<div class="referencias" data-lecturas=""></div>
