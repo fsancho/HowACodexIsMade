@@ -869,6 +869,41 @@
    "nivel": 1,
    "texto": "Where everything is",
    "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "What the author writes",
+   "ancla": "what_author_writes"
+  },
+  {
+   "nivel": 2,
+   "texto": "What a model proposes and the author reviews",
+   "ancla": "what_model_proposes_and_author_reviews"
+  },
+  {
+   "nivel": 2,
+   "texto": "What is derived automatically",
+   "ancla": "what_is_derived_automatically"
+  },
+  {
+   "nivel": 2,
+   "texto": "The system",
+   "ancla": "system"
+  },
+  {
+   "nivel": 2,
+   "texto": "Each person's own",
+   "ancla": "each_persons_own"
+  },
+  {
+   "nivel": 2,
+   "texto": "The documents",
+   "ancla": "documents"
+  },
+  {
+   "nivel": 2,
+   "texto": "References",
+   "ancla": "references"
   }
  ]
 }

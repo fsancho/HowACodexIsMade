@@ -581,5 +581,19 @@
    "Temas/Showcase/index.html"
   ],
   "existe": true
+ },
+ "Temas/Where_Everything_Is/img/codice_por_capas.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Translated from the Spanish tutorial's figure.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Where_Everything_Is/index.html"
+  ],
+  "existe": true
  }
 }

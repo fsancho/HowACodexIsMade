@@ -2,7 +2,101 @@
 # Where everything is
 
 <!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Donde_Esta_Cada_Cosa/index.html: keep them in step -->
-<!-- CLAUDE: translate this chapter from Codicarium/Temas/Donde_Esta_Cada_Cosa/index.html -->
 
-!!!note: This chapter is still being translated
-    Meanwhile, you can read it in Spanish, in the tutorial *Cómo se hace un códice*: [Donde Esta Cada Cosa](https://codicarium.eu/tutorial/Temas/Donde_Esta_Cada_Cosa/index.html).
+The folders and files of a codex, what each one is and what it is edited with. It is a cheat sheet: what the chapters of the author's part explain, ordered by where it lives. The other cheat sheet, the one on how each thing is written in a page, is the [Showcase](../Showcase/index.html).
+
+The names of the folders and files are the system's, in Spanish, the same in a codex in any language: `Temas` are the chapters, `Librerias` the libraries, `Practicas` the exercise scripts, `Proyectos` the projects, `Mapa` the map, `Cursos` the courses, `Bibliografia` the bibliography, `herramientas` the tools, `descargas` the downloads and `publicar` what is published.
+
+![Figure [fig-capas]: The codex in layers: what the author writes; what is derived from it («⟳ Bring up to date»); what a language model proposes, which goes back to the author for review; and what is published. Below, the system, which comes from its own repository, and each person's own things, which never leave their computer. The colours are those of the panel's Status page.](img/codice_por_capas.svg)
+
+## What the author writes
+
+| What | Where | Edited in |
+|---|---|---|
+| The codex's settings | `libro.toml` | panel, Settings |
+| The front page | `index.html` (its «Contents» is generated from the index) | by hand, except the contents |
+| The index: parts and chapters, in order | `Temas/indice.json` | panel, Contents |
+| The chapters | `Temas/<Chapter>/index.html`, with their images in `img/` | panel, Write; or [VS Code](https://code.visualstudio.com) |
+| The libraries | `Julia/Librerias/` (or whatever `[codigo] librerias` says) | VS Code |
+| The exercise scripts | `Julia/Practicas/<Chapter>/` | VS Code |
+| The projects | `Julia/Proyectos/` | VS Code |
+| The concept map | `Mapa/conceptos.json` | panel, Review (what a model proposes); or by hand |
+| The catalogue of paths | `Mapa/itinerarios.json` | panel, Paths |
+| The courses | `Cursos/<id>/curso.json` and its `index.html` | panel, Courses |
+| The references | `Bibliografia/referencias.json` | panel, References |
+| The image credits | `img/creditos.json` | panel, Images |
+| The pages' own styles and scripts | `md/libro/` | VS Code |
+| What the codex adds to the panel | `herramientas/panel/piezas_libro.json` and `tareas_libro.json` | by hand |
+| The codex's own tools | `herramientas/libro/` | VS Code |
+
+## What a model proposes and the author reviews
+
+| What | Where |
+|---|---|
+| The concept proposals (unpublished) | `herramientas/mapa/propuestas/<Chapter>.json` |
+| The self-assessment questions (all of them) | `herramientas/asistente/preguntas/<Chapter>.json` |
+| The reviewed questions, the ones that are published | `Temas/<Chapter>/index.preguntas.js` |
+| The summaries of the concepts | `Mapa/resumenes.json` |
+| The glue texts of the paths | `Mapa/pegamentos.json` |
+| The uses of functions and concepts, for the assistant | `herramientas/asistente/usos.json` |
+| The recorded answers of the blocks with a model | `modelos/llm/`, in the exercise scripts folder |
+
+## What is derived automatically
+
+They are never edited by hand: «Bring up to date» redoes them.
+
+| What | Where |
+|---|---|
+| The saved outputs of the blocks | `Temas/<Chapter>/index.salidas.js` |
+| The sections and their anchors | `Mapa/secciones.json`, `herramientas/mapa/anclas.json` |
+| The copies for the pages (which cannot read a [JSON](https://www.json.org/json-en.html) file when opened as files) | `Mapa/conceptos.js`, `Mapa/itinerarios.js`, `Bibliografia/referencias.js`, `img/creditos.js`, `Cursos/cursos.js`, `Cursos/<id>/curso.js` |
+| The sources of each concept | `Mapa/fuentes.js` |
+| The tooltip help | `md/ayuda_julia.js` |
+| The assistant's index | `md/asistente_indice.js` |
+| The codex's manifest (its card) | `libro.json` |
+| The register of courses | `Cursos/cursos.json` |
+| The visible credits | `LICENCIA.md` (between its marks) |
+| The verification of the references | `Bibliografia/verificacion.json` |
+| The codex's data line in the pages | `md/tema.js` (`var LIBRO`) |
+| The exercise package | `descargas/` (does not go to [git](https://git-scm.com)) |
+| What is published | `publicar/` (does not go to git) |
+
+## The system
+
+What `sistema.toml` lists: it is not edited in the codex; it comes from the system's repository and is brought up to date from there ([Creating a codex](../Creating_a_Codex/index.html#system_and_content)).
+
+| What | Where |
+|---|---|
+| The style and scripts of the pages | `md/` (except `md/libro/`) |
+| The server that runs the blocks, and the model client | `Julia/Servidor/` |
+| The engine of the map and of the paths' courses | `Mapa/index.html`, `Mapa/mapa.js`, `Mapa/curso.html`… |
+| The panel and the tools | `herramientas/` (except `herramientas/libro/` and what belongs to the codex) |
+| The generator of the exercise package | `empaquetar.jl` |
+| The list of what is system | `sistema.toml` |
+
+## Each person's own
+
+Outside git, it is never published or copied:
+
+| What | Where |
+|---|---|
+| Your language model and its key | `llm.toml`, at the codex's root (or in `mis_practicas/`, in the package) |
+| Your list of codices in the Scriptorium | `~/.libros-vivos/` |
+| The reader's work with the package | `mis_practicas/` |
+
+## The documents
+
+| What | Where |
+|---|---|
+| The system's conventions (how pages and code are written) | `herramientas/CONVENCIONES.md`, and its English translation, `herramientas/CONVENTIONS.md` |
+| What belongs to the codex, for whoever works on it with Claude Code (it imports the conventions) | `CLAUDE.md` |
+| The commands of each tool | `herramientas/README.md` |
+| How a [LaTeX](https://www.latex-project.org) book is brought into a codex | `herramientas/importar/DE_LATEX_A_CODICE.md` |
+| The codex's first steps | `LEEME.md` |
+
+!!!note: Do you already have a book written?
+    If its chapters already exist elsewhere, the system is put into that same folder without touching what is there: `nuevo_libro.jl <folder> --titulo "…" --autor "…" --carpeta-existente --sin-ejemplos`. The index comes out with the chapters it finds in `Temas/` (they are ordered afterwards on the Contents page) and, with `--ignorar "Folder"`, git does not see the folders that do not belong to the codex. If the book is in LaTeX, better the Scriptorium's guided path ([Creating a codex](../Creating_a_Codex/index.html#new_codex)).
+
+## References
+
+<div class="referencias" data-lecturas=""></div>
