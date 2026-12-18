@@ -807,6 +807,61 @@
    "nivel": 1,
    "texto": "Showcase",
    "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "Text",
+   "ancla": "text"
+  },
+  {
+   "nivel": 3,
+   "texto": "Lists and tables",
+   "ancla": "text/lists_and_tables"
+  },
+  {
+   "nivel": 2,
+   "texto": "Formulas",
+   "ancla": "formulas"
+  },
+  {
+   "nivel": 2,
+   "texto": "Blocks",
+   "ancla": "blocks"
+  },
+  {
+   "nivel": 2,
+   "texto": "Code",
+   "ancla": "code"
+  },
+  {
+   "nivel": 2,
+   "texto": "Figures and diagrams",
+   "ancla": "figures_and_diagrams"
+  },
+  {
+   "nivel": 2,
+   "texto": "Tabs",
+   "ancla": "tabs"
+  },
+  {
+   "nivel": 2,
+   "texto": "Margin notes",
+   "ancla": "margin_notes"
+  },
+  {
+   "nivel": 2,
+   "texto": "An advanced section",
+   "ancla": "advanced_section"
+  },
+  {
+   "nivel": 2,
+   "texto": "Citations",
+   "ancla": "citations"
+  },
+  {
+   "nivel": 2,
+   "texto": "References",
+   "ancla": "references"
   }
  ],
  "Where_Everything_Is/index.html": [

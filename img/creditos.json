@@ -567,5 +567,19 @@
    "Temas/A_Library_of_Codices/index.html"
   ],
   "existe": true
+ },
+ "Temas/Showcase/img/triangular.svg": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Temas/Showcase/img/figuras.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Generated with the chapter's script.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Showcase/index.html"
+  ],
+  "existe": true
  }
 }
