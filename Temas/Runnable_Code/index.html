@@ -97,14 +97,14 @@ The language is the **first word of the fence**. Each one has its session (the b
 | Language | Fence | Where it runs | Without a server (on the published website) |
 |---|---|---|---|
 | Julia | `~~~~ Julia live` | in the **codex server**, which the reader starts on their computer | the saved result is shown |
-| Python | `~~~~ Python live` | in the **browser**, with [Pyodide](https://pyodide.org) | it runs just the same |
+| Python | `~~~~ Python live` | in the **browser**, with [Pyodide](https://pyodide.org); or, if the reader has [uv](https://docs.astral.sh/uv/), on the **codex server**, with every package | the saved result is shown, and it runs just the same (with Pyodide) |
 | JavaScript | `~~~~ JS live` | in the **browser**, in a separate thread (a *web worker*) | it runs just the same |
 
 A block in a language the codex cannot run is shown with its code, its saved result if it has one, and a warning.
 
 ### Julia
 
-Julia is the main language of the codices by the author of this system, and the only one that needs the **codex server**: the reader starts it on their computer (`julia Julia/Servidor/arrancar.jl`, or from the exercise package) and the pages find it by themselves. The `include`s of a block are looked for in the codex's library folder (the one in `[codigo] librerias` in `libro.toml`, which the page declares in its first line), and the functions of the libraries carry their **pop-up help**: hover over `lorenz` in the Julia block of «The board», further down.
+Julia is the main language of the codices by the author of this system, and the only one that always needs the **codex server**: the reader starts it on their computer (`julia Julia/Servidor/arrancar.jl`, or from the exercise package) and the pages find it by themselves. The `include`s of a block are looked for in the codex's library folder (the one in `[codigo] librerias` in `libro.toml`, which the page declares in its first line), and the functions of the libraries carry their **pop-up help**: hover over `lorenz` in the Julia block of «The board», further down.
 
 What a block prints (`println`, `@show`), its value and its figures (Plots ones, as the value or with `display`) are shown under it:
 
@@ -125,7 +125,7 @@ rolls = rand(1:6, 1000)
 
 ### Python
 
-Python runs in the reader's browser with Pyodide, Python compiled to [WebAssembly](https://webassembly.org): there is nothing to install, and it also works on the published website. It is like a Jupyter notebook: the value of the last expression (its `repr`; a `;` silences it), what `print` writes, the [matplotlib](https://matplotlib.org) figures left open (without `plt.show()`) and `await` at the top level. The first time it takes a few seconds (it downloads Python and the packages); after that, nothing.
+By default, Python runs in the reader's browser with Pyodide, Python compiled to [WebAssembly](https://webassembly.org): there is nothing to install, and it also works on the published website. It is like a Jupyter notebook: the value of the last expression (its `repr`; a `;` silences it), what `print` writes, the [matplotlib](https://matplotlib.org) figures left open (without `plt.show()`) and `await` at the top level. The first time it takes a few seconds (it downloads Python and the packages); after that, nothing.
 
 ~~~~ Python live
 import numpy as np
@@ -139,7 +139,16 @@ plt.legend()
 f"{len(x)} points"
 ~~~~
 
-**Packages** are loaded by themselves when imported: those Pyodide brings ([numpy](https://numpy.org), [pandas](https://pandas.pydata.org), [scipy](https://scipy.org), [scikit-learn](https://scikit-learn.org), [statsmodels](https://www.statsmodels.org), [networkx](https://networkx.org), matplotlib…) and the [PyPI](https://pypi.org) packages written only in Python. The codex's libraries (`[codigo.python] librerias`) are imported just like that, `import x`. Packages with native code that have no WebAssembly version do not work: [PyTorch](https://pytorch.org), [TensorFlow](https://www.tensorflow.org), [numba](https://numba.pydata.org), [cvxpy](https://www.cvxpy.org), … (an additional solution working with its own server, as with Julia, may be built in the future).
+**Packages** are loaded by themselves when imported: those Pyodide brings ([numpy](https://numpy.org), [pandas](https://pandas.pydata.org), [scipy](https://scipy.org), [scikit-learn](https://scikit-learn.org), [statsmodels](https://www.statsmodels.org), [networkx](https://networkx.org), matplotlib…) and the [PyPI](https://pypi.org) packages written only in Python. The codex's libraries (`[codigo.python] librerias`) are imported just like that, `import x`. Packages with native code that have no WebAssembly version do not work: [PyTorch](https://pytorch.org), [TensorFlow](https://www.tensorflow.org), [numba](https://numba.pydata.org), [cvxpy](https://www.cvxpy.org), [dowhy](https://www.pywhy.org/dowhy/)…
+
+For those, the **codex server**. If the codex declares its packages in `libro.toml` («Settings» page, «Python code» section) and the computer has [uv](https://docs.astral.sh/uv/) (a program that installs Python and its packages), the server launches a **Python kernel** next to it, with real Python, and the Python blocks go to it: ANY package works, and the first time uv downloads them (a few minutes; afterwards, seconds). Everything else is the same, with the same session per page:
+
+~~~~ none
+[codigo.python]
+paquetes = ["numpy", "matplotlib"]      # those its blocks use (and python = "3.12", the version)
+~~~~
+
+And not only for the reader: `guardar_resultados.jl` also runs the Python blocks with that kernel, so their **saved results** reach the published website (those of this chapter, for instance). There they are shown under each block, and «▶ Run» recomputes them with Pyodide, if their packages work in the browser.
 
 ### JavaScript
 
@@ -698,7 +707,7 @@ The other way round, the variables of `julia(code, variables)` (from JavaScript 
 
 Python and JavaScript in the browser cover a lot, but not everything:
 
-- Python packages with native code that have no WebAssembly version (PyTorch, TensorFlow, numba, cvxpy…) cannot be installed in Pyodide; a codex that needs them will have to run Python on its server (planned, not yet done);
+- Python packages with native code that have no WebAssembly version (PyTorch, TensorFlow, numba, cvxpy…) cannot be installed in Pyodide: with them, Python runs on the codex server (with uv, as seen in [Python](#the_languages/python)), and the published website shows their saved results;
 - JavaScript has no `npm` nor access to the reader's files: only what is loaded from the web;
 - `julia(…)` needs the codex server, which only exists on the reader's computer.
 
