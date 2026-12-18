@@ -1,11 +1,11 @@
 <meta charset="utf-8" lang="en"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # Libraries and exercises
 
-<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Librerias_y_Practicas/index.html: keep them in step. Its library, Julia/Librerias/Example.jl, translates Ejemplo.jl, and its exercise script, Julia/Practicas/Libraries_and_Exercises/Examples.jl, Ejemplos.jl -->
+<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Librerias_y_Practicas/index.html: keep them in step. Its library, Julia/Librerias/Example.jl, translates Ejemplo.jl, and its exercise script, Julia/Practicas/Libraries_and_Exercises/Examples.jl, Ejemplos.jl; likewise Python/Librerias/example.py and Javascript/Librerias/example.js, and their exercise scripts -->
 
 The code of a codex does not live only in its pages. What is used in several places goes in its **libraries**: code files loaded by the blocks of the pages and by the **exercise scripts** the reader works with on their computer.
 
-This chapter tells how they are organised, with this codex's example library, `Example.jl`, and what the system does with them: the pop-up help, the exercise scripts, the name clashes and what is redone when they change. Bear in mind that it only explains how [Julia](https://julialang.org) is organised.
+This chapter tells how they are organised, with this codex's example library, `Example.jl`, and what the system does with them: the pop-up help, the exercise scripts, the name clashes and what is redone when they change. It tells it with [Julia](https://julialang.org), this codex's main language; at the end, in [Python and JavaScript libraries](#python_and_javascript_libraries), how it is in those two languages.
 
 ## A library
 
@@ -131,6 +131,33 @@ sum_up_to(n) == n * (n + 1) ÷ 2
 * `@which` and company need `using InteractiveUtils` outside the console.
 
 After touching a library, the task «**Run all exercise scripts**» checks that they still work. The exercise scripts reach the reader in the **exercise package**, with the libraries and the server (we will see it in [Publishing](../Publishing/index.html)).
+
+## Python and JavaScript libraries
+
+A codex with blocks in other languages (those of [Runnable code](../Runnable_Code/index.html)) can also have its libraries and its exercise scripts in them, in the folders of `[codigo.python]` and `[codigo.javascript]` in `libro.toml` (if they are not given, `Python/Librerias`, `Python/Practicas`, `Javascript/Librerias`…). This codex has `example.py` and `example.js`, with the same two functions as `Example.jl`.
+
+A Python block loads its library with `import`, like any module:
+
+~~~~ Python live
+import example
+from example import arithmetic_mean
+
+example.sum_up_to(10), arithmetic_mean([2.0, 4.0, 9.0])
+~~~~
+
+and a JavaScript one, with `load` and the file's name:
+
+~~~~ JS live
+load("example.js");
+
+[sumUpTo(10), arithmeticMean([2, 4, 9])]
+~~~~
+
+Everything about the Julia ones also holds for them:
+
+* **The pop-up help** comes from their docstrings (in Python, each function's; if its first line is the signature, `sum_up_to(n) -> int`, it is shown as such) and, in JavaScript, from the JSDoc comment (`/** … */`, with its `@param` and `@returns`) right before each function. They do not need to be run: the help task reads them. In each block, only the names of the libraries of its language are marked.
+* **The fingerprints**: the panel follows their `import` (also those of a package, `from .part import x`) and their `load`, and the fingerprint does not count comments or docstrings.
+* **The exercise scripts**: in Python, files with `# %%` cells (VS Code runs them one by one, like the Julia ones), which add the libraries' folder to `sys.path`; in JavaScript, Node scripts that load them with `require` (that is why `example.js` ends by exporting its functions if there is a `module`). The task «Run all exercise scripts» runs them too, the Python ones with [uv](https://docs.astral.sh/uv/) and the packages of `[codigo.python]`, and the exercise package carries them.
 
 ## Name clashes
 
