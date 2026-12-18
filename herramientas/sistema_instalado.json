@@ -1,7 +1,7 @@
 {
  "descripcion": "Los ficheros del SISTEMA tal como los recibió este libro (los escribe nuevo_libro.jl y actualizar_sistema.jl): así se sabe qué ha cambiado el autor y qué el sistema. No editar.",
- "origen_commit": "d4ccdf2",
- "fecha": "2026-12-18T20:57",
+ "origen_commit": "d617023",
+ "fecha": "2026-12-18T21:50",
  "ficheros": {
   ".claude/skills/codice-figuras-y-piezas/SKILL.en.md": "9dee895dc9ec78aea5e1",
   ".claude/skills/codice-figuras-y-piezas/SKILL.md": "02bc2f29a42449ccc141",
@@ -241,7 +241,7 @@
   "md/glosario.js": "a2615a6345f7457fc396",
   "md/idioma.js": "4b991584ceb3883b0047",
   "md/idiomas/asistente_en.js": "711b56736bb8255981dc",
-  "md/idiomas/en.js": "1406738ff7973a6e7b24",
+  "md/idiomas/en.js": "a27ddfa2ddb7ff217fd3",
   "md/incrustados.js": "b138c61dc54883d3da67",
   "md/index.css": "8688f0317b88a2e396dc",
   "md/julia-1.svg": "a5dd4200029f8cc6b9c5",
@@ -270,7 +270,7 @@
   "md/plotly.min.js": "6d21266ce1bd7d9e5ab4",
   "md/presentacion.css": "4a5e88270db327ed2a1c",
   "md/presentacion.js": "54e87597649d0cab999f",
-  "md/referencias.js": "2f14a2212ccb86a30528",
+  "md/referencias.js": "fbc756b4e58b6c3b4309",
   "md/repaso.css": "4ecce2f14ecb3557faab",
   "md/repaso.js": "fca17024a33c567651fe",
   "md/servidor.js": "4acda3d450e849e9317c",
