@@ -1,7 +1,7 @@
 {
  "descripcion": "Los ficheros del SISTEMA tal como los recibió este libro (los escribe nuevo_libro.jl y actualizar_sistema.jl): así se sabe qué ha cambiado el autor y qué el sistema. No editar.",
- "origen_commit": "251a6a6",
- "fecha": "2026-12-18T16:49",
+ "origen_commit": "a526186",
+ "fecha": "2026-12-18T17:06",
  "ficheros": {
   ".claude/skills/codice-figuras-y-piezas/SKILL.en.md": "9dee895dc9ec78aea5e1",
   ".claude/skills/codice-figuras-y-piezas/SKILL.md": "02bc2f29a42449ccc141",
@@ -201,7 +201,7 @@
   "herramientas/publicacion/github_pages.jl": "fc686a4e7ac14ae3c323",
   "herramientas/publicacion/portal.jl": "860c0ba17ccb2a7f665c",
   "herramientas/publicacion/probar_paquete.jl": "34d82795e91e9c725f89",
-  "herramientas/publicacion/publicar.jl": "3afb87f23cd7b99ccdd1",
+  "herramientas/publicacion/publicar.jl": "e5b6c26567a870342ace",
   "herramientas/repositorio/repositorio.jl": "32f6a47d6711b9601cce",
   "herramientas/tutorial/primeros_pasos.jl": "4116ef8b4d42839721e0",
   "herramientas/usb/preparar_usb.jl": "dcdf57addcb3e2c60468",
