@@ -668,8 +668,50 @@
    "ancla": null,
    "titulo": "The concept map and paths",
    "nivel": 1,
-   "cuerpo": "<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Mapa_de_Conceptos/index.html: keep them in step -->\n<!-- CLAUDE: translate this chapter from Codicarium/Temas/Mapa_de_Conceptos/index.html -->\n\n!!!note: This chapter is still being translated\n    Meanwhile, you can read it in Spanish, in the tutorial *Cómo se hace un códice*: [Mapa de Conceptos](https://codicarium.eu/tutorial/Temas/Mapa_de_Conceptos/index.html).",
-   "huella": "57a9166536d3"
+   "cuerpo": "<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Mapa_de_Conceptos/index.html: keep them in step -->\n<!-- CLAUDE: redo the screenshots (panel_itinerarios, itinerario) with the panel in English and this codex's path «The minimum to compute a mean» -->\n\nThe concept map says WHAT the codex explains and WHAT each thing needs. With it, the reader asks «what do I need to understand this?» and the codex answers with a path: what has to be studied first, in order.\n\nHow it is used was told in [Reading a codex](../Reading_a_Codex/index.html#concept_map); this chapter tells how it is made and maintained.",
+   "huella": "8aaf5650d1de"
+  },
+  {
+   "ancla": "concepts_and_prerequisites",
+   "titulo": "Concepts and prerequisites",
+   "nivel": 2,
+   "cuerpo": "A **concept** is a named idea that the codex EXPLAINS: a definition, an algorithm, a theorem, a model, a technique, a classic problem or example, a tool. Each one is defined in ONE section, the one that explains it.\n\n* If another section presents it again (uses it, gives it as an example, extends it a little), that is an **appearance** of the concept, with its role, not a new concept. If it really extends it, they are two concepts, joined by a prerequisite.\n* A **prerequisite** of a concept is another one that has to be known first in order to understand it. Only the DIRECT ones: if A needs B and B needs C, A does not list C (the map already knows it). Each prerequisite carries its **strength**, `necesario` (necessary: without it, it cannot be understood) or `recomendable` (recommended: it helps), and its **why**, in one sentence.\n* A prerequisite cannot be in a LATER chapter, except in a section marked with `!!!advanced: ⏭ Requires the chapter on…` (the [rules of the text](../Writing_a_Chapter/index.html#rules_of_text)). A preview («we will see it in…») is not a prerequisite.\n\nAmong this codex's concepts, [Libraries and exercises](../Libraries_and_Exercises/index.html) defines three simple ones: the sum of the first numbers, the arithmetic mean, which needs it, and the median, for which the mean is recommended. In `Mapa/conceptos.json`, the mean looks like this:\n\n~~~~none\n{\n \"id\": \"libraries_and_exercises.mean\",\n \"nombre\": \"Arithmetic mean\",\n \"tipo\": \"definicion\",\n \"unidad\": \"libraries_and_exercises\",\n \"descripcion\": \"The sum of some numbers divided by how many there are; in the library, arithmetic_mean.\",\n \"alias\": [\"mean\"],\n \"codigo\": [\"arithmetic_mean\"],\n \"definido_en\": {\"unidad\": \"libraries_and_exercises\", \"seccion\": \"A function that uses another\", \"ancla\": \"…\"},\n \"aparece_en\": [],\n \"requisitos\": [\n  {\"id\": \"libraries_and_exercises.sum\", \"fuerza\": \"necesario\",\n   \"por_que\": \"The mean is defined as a sum divided by the number of terms.\"}\n ]\n}\n~~~~\n\n(The register's keys and its fixed values, such as `definicion` or `necesario`, are the system's and stay in Spanish in any codex; the names, descriptions and whys, in the codex's language.)\n\nThe map's **units** (the chapters) and their numbers come from the codex's index, and the **anchors** of the sections, from the pages once drawn: a concept's identifier carries no numbers, and does not change when the chapters are reordered.\n\nOn the [map](../../Mapa/index.html) you can see them: click on the mean and you will see its prerequisite, with its why, and the section where it is explained.",
+   "huella": "d56d064184c8"
+  },
+  {
+   "ancla": "concepts_and_prerequisites/maintaining_it",
+   "titulo": "Maintaining it",
+   "nivel": 3,
+   "cuerpo": "The task «**Update the map**» (in «Bring up to date», by itself, when the chapters change) reads the sections and their anchors (with [Chrome](https://www.google.com/chrome/); without it, «Validate the map», with the anchors already known) and VALIDATES it: prerequisites that do not exist or are repeated, cycles and forward dependencies. If a section is renamed, it detects it when the name is similar and corrects it; otherwise, it warns.\n\n| Change | What to do |\n|---|---|\n| Retouching the text of a chapter | Nothing |\n| Renaming or moving sections | Update the map («Bring up to date» does it) |\n| A new section or chapter | Propose its concepts, accept them and update the map |\n| Reordering the chapters | Update the map and review the warnings about forward dependencies |",
+   "huella": "1b11f70cecb6"
+  },
+  {
+   "ancla": "proposing_and_accepting",
+   "titulo": "Proposing and accepting",
+   "nivel": 2,
+   "cuerpo": "![Figure [fig-del-texto]: From the text to the map: the sections come from the chapters; a model proposes their concepts, section by section; the author accepts them in Review, and from that register come the map, the paths and their courses, the assistant's answers and the links to other codices.](img/del_texto_al_mapa.svg)\n\nA map can be made by hand, in the JSON. But the usual thing is for a language model to PROPOSE it and for the author to ACCEPT it, section by section:\n\n1. The task «**Propose a chapter's concepts**» sends the model, section by section, its text, the concepts that already exist (in that chapter and in the previous ones) and the criteria above. The model proposes the NEW concepts the section defines (with their type, their description, their aliases, their functions and their direct prerequisites), the APPEARANCES of those that already exist, and the ones the map takes as defined there and it no longer sees.\n2. The proposals are validated by themselves (new identifiers, prerequisites that exist and are not further on, no cycles) and are kept apart, in `herramientas/mapa/propuestas/<chapter>.json`, UNPUBLISHED.\n3. On the panel's **Review** page, in «Proposed concepts», each proposal is decided: accepted (it goes to the map), corrected or discarded. When reviewing, look above all at the prerequisites: they are what goes wrong most often and what matters most.\n\nThe register keeps the fingerprint of the text of each section: if it is rewritten, the panel warns that its concepts may have become stale («Propose again»). A map made without proposals (by hand, or brought from elsewhere) is marked as accepted with the task «Import the concept register from an existing map», without calling any model.",
+   "huella": "6249625f2895"
+  },
+  {
+   "ancla": "paths",
+   "titulo": "Paths",
+   "nivel": 2,
+   "cuerpo": "A **path** is a list of GOAL concepts; the map works out the rest: all their prerequisites, direct and indirect, in study order. Its **course** (`Mapa/curso.html#o=…`) assembles a text with what is needed:\n\n* **in full**, with their whole section: the goals and their direct NECESSARY prerequisites;\n* **in summary**, in a «Before you go on» box with a sentence and the link to where they are explained: the rest of the chain.\n\nThe reader makes their own on the map. The author also prepares a **catalogue** of paths, with a title and a description, on the panel's **Paths** page (`Mapa/itinerarios.json`). This codex has one: [The minimum to compute a mean](../../Mapa/curso.html#o=libraries_and_exercises.mean), which studies the mean in full and recalls the sum.\n\n![Figure [fig-panel-itinerarios]: The panel's Paths page, with the path in a codex's catalogue: its title, its goals, the links to its course and its map, and its link text, not yet generated.](img/panel_itinerarios.png)\n\n![Figure [fig-itinerario]: The course of that path: what it brings together and how to read it and, then, its sections in study order, each one with the link to its chapter.](img/itinerario.png)\n\nWhat a model proposes, and is reviewed on the same page:\n\n* the concepts' **summaries** for the «Before you go on» boxes, of one or two paragraphs, written from the text of their section;\n* the **glue text** of a path in the catalogue («Generate a path's glue text»): an introduction, the transitions between sections and a closing, so that the course reads as a continuous text. It is marked as generated text.\n\nBoth keep the fingerprint of the text they come from, and warn when it changes.",
+   "huella": "70eaaec685ae"
+  },
+  {
+   "ancla": "shared_concepts",
+   "titulo": "Shared concepts",
+   "nivel": 2,
+   "cuerpo": "Several codices can explain the same concept (a graph, a probability). If they are in the same **library of codices**, the librarian decides which concepts are the same or are related, and each codex brings those links to its map with the task «**Fetch the links to other codices**»: a concept's panel says where else it is explained, with the link. How it is decided, in [A library of codices](../A_Library_of_Codices/index.html).",
+   "huella": "5e370fa85fbc"
+  },
+  {
+   "ancla": "references",
+   "titulo": "References",
+   "nivel": 2,
+   "cuerpo": "<div class=\"referencias\" data-lecturas=\"\"></div>",
+   "huella": "07eb1baf4ba5"
   }
  ],
  "Courses/index.html": [

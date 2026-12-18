@@ -1,0 +1,31 @@
+{
+ "pagina": "Libraries_and_Exercises/index.html",
+ "unidad": "libraries_and_exercises",
+ "secciones": {
+  "library": {
+   "titulo": "A library",
+   "huella": "por-proponer",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 11:12",
+   "modelo": "a mano (los tres conceptos de ejemplo; el resto de la sección, por proponer)",
+   "definidos": [
+    "libraries_and_exercises.sum"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "function_that_uses_another": {
+   "titulo": "A function that uses another",
+   "huella": "por-proponer",
+   "estado": "aceptada",
+   "fecha": "2026-12-18 11:12",
+   "modelo": "a mano (los tres conceptos de ejemplo; el resto de la sección, por proponer)",
+   "definidos": [
+    "libraries_and_exercises.mean",
+    "libraries_and_exercises.median"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  }
+ }
+}

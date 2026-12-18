@@ -152,5 +152,76 @@
    "pagina": "Where_Everything_Is/index.html"
   }
  ],
- "conceptos": []
+ "conceptos": [
+  {
+   "id": "libraries_and_exercises.sum",
+   "nombre": "Sum of the first numbers",
+   "tipo": "definicion",
+   "unidad": "libraries_and_exercises",
+   "descripcion": "1 + 2 + … + n, which equals n(n+1)/2; in the library, sum_up_to, which adds them one by one.",
+   "alias": [
+    "sum of the first n numbers"
+   ],
+   "codigo": [
+    "sum_up_to"
+   ],
+   "definido_en": {
+    "unidad": "libraries_and_exercises",
+    "seccion": "A library",
+    "ancla": "library"
+   },
+   "aparece_en": [],
+   "requisitos": []
+  },
+  {
+   "id": "libraries_and_exercises.mean",
+   "nombre": "Arithmetic mean",
+   "tipo": "definicion",
+   "unidad": "libraries_and_exercises",
+   "descripcion": "The sum of some numbers divided by how many there are; in the library, arithmetic_mean.",
+   "alias": [
+    "mean"
+   ],
+   "codigo": [
+    "arithmetic_mean"
+   ],
+   "definido_en": {
+    "unidad": "libraries_and_exercises",
+    "seccion": "A function that uses another",
+    "ancla": "function_that_uses_another"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "id": "libraries_and_exercises.sum",
+     "fuerza": "necesario",
+     "por_que": "The mean is defined as a sum divided by the number of terms."
+    }
+   ]
+  },
+  {
+   "id": "libraries_and_exercises.median",
+   "nombre": "Median",
+   "tipo": "definicion",
+   "unidad": "libraries_and_exercises",
+   "descripcion": "The central value of some sorted data; unlike the mean, a very large value does not drag it along.",
+   "alias": [
+    "median"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "libraries_and_exercises",
+    "seccion": "A function that uses another",
+    "ancla": "function_that_uses_another"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "id": "libraries_and_exercises.mean",
+     "fuerza": "recomendable",
+     "por_que": "The exercise compares the median with the mean, to see which one describes the data better."
+    }
+   ]
+  }
+ ]
 }

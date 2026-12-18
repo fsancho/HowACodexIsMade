@@ -1,2 +1,2 @@
 // Generado a partir de conceptos.json por herramientas/mapa/actualizar_mapa.jl: no editar a mano. (md/glosario.js)
-window.LIBRO_GLOSARIO = [];
+window.LIBRO_GLOSARIO = [["libraries_and_exercises.sum", "Sum of the first numbers", "1 + 2 + … + n, which equals n(n+1)/2; in the library, sum_up_to, which adds them one by one."], ["libraries_and_exercises.mean", "Arithmetic mean", "The sum of some numbers divided by how many there are; in the library, arithmetic_mean."], ["libraries_and_exercises.median", "Median", "The central value of some sorted data; unlike the mean, a very large value does not drag it along."]];

@@ -481,6 +481,36 @@
    "nivel": 1,
    "texto": "The concept map and paths",
    "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "Concepts and prerequisites",
+   "ancla": "concepts_and_prerequisites"
+  },
+  {
+   "nivel": 3,
+   "texto": "Maintaining it",
+   "ancla": "concepts_and_prerequisites/maintaining_it"
+  },
+  {
+   "nivel": 2,
+   "texto": "Proposing and accepting",
+   "ancla": "proposing_and_accepting"
+  },
+  {
+   "nivel": 2,
+   "texto": "Paths",
+   "ancla": "paths"
+  },
+  {
+   "nivel": 2,
+   "texto": "Shared concepts",
+   "ancla": "shared_concepts"
+  },
+  {
+   "nivel": 2,
+   "texto": "References",
+   "ancla": "references"
   }
  ],
  "Courses/index.html": [
