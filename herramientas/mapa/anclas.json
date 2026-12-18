@@ -22,8 +22,8 @@
   },
   {
    "nivel": 3,
-   "texto": "An example of an advanced section",
-   "ancla": "inside_chapter/example_of_advanced_section"
+   "texto": "An example of an advanced section {advanced}",
+   "ancla": "inside_chapter/example_of_advanced_section_advanced"
   },
   {
    "nivel": 3,
@@ -187,6 +187,131 @@
    "nivel": 1,
    "texto": "Runnable code",
    "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "A runnable block",
+   "ancla": "runnable_block"
+  },
+  {
+   "nivel": 3,
+   "texto": "No cascading updates",
+   "ancla": "runnable_block/no_cascading_updates"
+  },
+  {
+   "nivel": 3,
+   "texto": "The modes",
+   "ancla": "runnable_block/modes"
+  },
+  {
+   "nivel": 2,
+   "texto": "The languages",
+   "ancla": "languages"
+  },
+  {
+   "nivel": 3,
+   "texto": "Julia",
+   "ancla": "languages/julia"
+  },
+  {
+   "nivel": 3,
+   "texto": "Python",
+   "ancla": "languages/python"
+  },
+  {
+   "nivel": 3,
+   "texto": "JavaScript",
+   "ancla": "languages/javascript"
+  },
+  {
+   "nivel": 3,
+   "texto": "The same example in several languages",
+   "ancla": "languages/same_example_in_several_languages"
+  },
+  {
+   "nivel": 2,
+   "texto": "Saved results",
+   "ancla": "saved_results"
+  },
+  {
+   "nivel": 2,
+   "texto": "Self-checking exercises",
+   "ancla": "selfchecking_exercises"
+  },
+  {
+   "nivel": 2,
+   "texto": "The live canvas",
+   "ancla": "live_canvas"
+  },
+  {
+   "nivel": 3,
+   "texto": "Animating",
+   "ancla": "live_canvas/animating"
+  },
+  {
+   "nivel": 3,
+   "texto": "The mouse and the keyboard",
+   "ancla": "live_canvas/mouse_and_keyboard"
+  },
+  {
+   "nivel": 3,
+   "texto": "In 3D, with three.js",
+   "ancla": "live_canvas/in_3d_with_threejs"
+  },
+  {
+   "nivel": 2,
+   "texto": "The languages together",
+   "ancla": "languages_together"
+  },
+  {
+   "nivel": 3,
+   "texto": "The board: share and shared",
+   "ancla": "languages_together/board_share_and_shared"
+  },
+  {
+   "nivel": 3,
+   "texto": "A surface",
+   "ancla": "languages_together/surface"
+  },
+  {
+   "nivel": 3,
+   "texto": "Python and JavaScript",
+   "ancla": "languages_together/python_and_javascript"
+  },
+  {
+   "nivel": 2,
+   "texto": "From JavaScript (and Python) to Julia",
+   "ancla": "from_javascript_and_python_to_julia"
+  },
+  {
+   "nivel": 3,
+   "texto": "The attractor, with sliders",
+   "ancla": "from_javascript_and_python_to_julia/attractor_with_sliders"
+  },
+  {
+   "nivel": 3,
+   "texto": "A fit with the mouse",
+   "ancla": "from_javascript_and_python_to_julia/fit_with_mouse"
+  },
+  {
+   "nivel": 3,
+   "texto": "From Python",
+   "ancla": "from_javascript_and_python_to_julia/from_python"
+  },
+  {
+   "nivel": 3,
+   "texto": "How the data travels",
+   "ancla": "from_javascript_and_python_to_julia/how_data_travels"
+  },
+  {
+   "nivel": 2,
+   "texto": "What does not fit in the browser",
+   "ancla": "what_does_not_fit_in_browser"
+  },
+  {
+   "nivel": 2,
+   "texto": "References",
+   "ancla": "references"
   }
  ],
  "Libraries_and_Exercises/index.html": [

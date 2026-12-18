@@ -1,9 +1,708 @@
 <meta charset="utf-8" lang="en"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # Runnable code
 
-<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Codigo_Ejecutable/index.html: keep them in step -->
+<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Codigo_Ejecutable/index.html: keep them in step. Its library, Julia/Librerias/Space.jl, translates Espacio.jl -->
 <!-- NOTA: Running_the_Code links to the subsection «In 3D, with three.js» of the section «The live canvas» (#live_canvas/in_3d_with_threejs): keep those titles -->
-<!-- CLAUDE: translate this chapter from Codicarium/Temas/Codigo_Ejecutable/index.html -->
+<!-- CLAUDE: redo the screenshot atractor.png with this codex, in English -->
 
-!!!note: This chapter is still being translated
-    Meanwhile, you can read it in Spanish, in the tutorial *Cómo se hace un códice*: [Codigo Ejecutable](https://codicarium.eu/tutorial/Temas/Codigo_Ejecutable/index.html).
+In a codex, code is not a picture of code: **it runs in the page itself**. The reader presses «Run», sees the result, changes whatever they like and runs it again. This chapter tells whoever writes a codex everything a runnable block can do: its modes, its languages ([Julia](https://julialang.org), [Python](https://www.python.org) and [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript), for now) and where each one runs, what the reader sees without installing anything, how to draw live (also in 3D, with three.js) and how several languages work together in the same page. Each thing comes with its example: every block in this chapter can be run.
+
+How the reader uses them (the buttons, the server, the exercise scripts) is told in [Running the code](../Running_the_Code/index.html).
+
+![Figure [fig-atractor]: One of the things that can be done: the Lorenz attractor, computed by Julia and drawn by JavaScript in 3D, with two sliders that ask Julia for a new trajectory at each change (in [The attractor, with sliders](#from_javascript_and_python_to_julia/attractor_with_sliders)).](img/atractor.png)
+
+## A runnable block
+
+A runnable block is a [markdeep](https://casual-effects.com/markdeep/) code block with the word `live` in its fence, after the language:
+
+~~~~none
+```Julia live
+include("Space.jl")
+trajectory = lorenz(steps = 1000)
+size(trajectory)
+```
+~~~~
+
+(with four tildes, `~~~~ Julia live`, or with three backticks, as here). The page puts the **Run**, **Edit** and **Restart** buttons under it, and a space for its output: what it prints, its **value** (that of its last expression, unless it ends in `;`) and its figures.
+
+The blocks of a page **share a session**, in order, like the cells of a [Jupyter](https://jupyter.org) notebook: what one defines, the following ones use. If the reader runs a block without having run the previous ones, the page runs them first (those of its same language: each language has its own session). This one defines a function…
+
+~~~~ Julia live
+"The greatest common divisor of a and b, by Euclid's algorithm."
+function greatest_common_divisor(a, b)
+    while b != 0
+        a, b = b, a % b
+    end
+    return a
+end
+~~~~
+
+…and this one uses it:
+
+~~~~ Julia live
+[greatest_common_divisor(84, n) for n in 1:12]
+~~~~
+
+**Restart** starts the session from scratch (what was defined is forgotten). While a block works, its button becomes **Stop**, which cuts the calculation short (and restarts the session of its language).
+
+### No cascading updates
+
+Sharing the session is not the same as being linked. If the reader changes a block and runs it again, **the following ones are not updated by themselves**: that is what happens in a Jupyter notebook, and not in a reactive one like [Pluto](https://plutojl.org), where each change redoes whatever depends on it. The following blocks that had already been run keep their output, which may have become out of date. The page fades it, warns about it and, under the block that has been run again, offers «▶ Run them», which runs them again in order. It warns about those of its same language and, if the block has shared something on the board (we will see it in [The languages together](#languages_together)), about those of all languages.
+
+Try it with these two blocks: run the second one (the page runs the first one before it); then edit the first one, set `increment = 5` and run it. The output of the second one stays as it was, faded and with its warning, until you run it again.
+
+~~~~ Julia live
+increment = 3
+~~~~
+
+~~~~ Julia live
+collect(0:increment:30)
+~~~~
+
+Backwards, on the other hand, there is something automatic: when a block is run, the page first runs the previous blocks of its language that **have not been run** in this session. Those already run are not repeated, even if they have been edited since: while a block is being edited, its output warns that it belongs to the previous code. And **Restart** leaves everything to be run again.
+
+Saved results do not have this problem: `guardar_resultados.jl` runs the whole page, in order and from scratch.
+
+### The modes
+
+The fence can carry, after `live`, the block's MODE ^[It also works for Python (`Python live repl`, after `>>>`) and JavaScript (`JS live repl`, after `>`).]:
+
+| Fence | Mode | What for |
+|---|---|---|
+| `Julia live` | normal | the whole block; you see what it prints and the final value |
+| `Julia live repl` | console | expression by expression, each one with its result, as in the Julia console (`julia>`) |
+| `Julia live interactive` | interactive figures | [Plots](https://docs.juliaplots.org) figures can be rotated and zoomed (with [plotly](https://plotly.com/javascript/)) |
+
+The console mode is good for teaching step by step: each expression with its result, and an error does not stop the others:
+
+~~~~ Julia live repl
+a, b = 84, 30
+a % b
+greatest_common_divisor(a, b)
+greatest_common_divisor(a, b) == gcd(a, b)
+~~~~
+
+A `Plots` figure is shown as an image. In Julia, with `interactive`, it can also be rotated and zoomed with the mouse; use it only for 3D or dense figures, because the interactive figure weighs on the file of saved results:
+
+~~~~ Julia live interactive
+using Plots
+xs = range(-3, 3, length = 40)
+f(x, y) = sin(x) * cos(y) * exp(-(x^2 + y^2) / 8)
+surface(xs, xs, f, legend = false)
+~~~~
+
+## The languages
+
+The language is the **first word of the fence**. Each one has its session (the blocks of one do not see the variables of another) and its RUNNER:
+
+| Language | Fence | Where it runs | Without a server (on the published website) |
+|---|---|---|---|
+| Julia | `~~~~ Julia live` | in the **codex server**, which the reader starts on their computer | the saved result is shown |
+| Python | `~~~~ Python live` | in the **browser**, with [Pyodide](https://pyodide.org) | it runs just the same |
+| JavaScript | `~~~~ JS live` | in the **browser**, in a separate thread (a *web worker*) | it runs just the same |
+
+A block in a language the codex cannot run is shown with its code, its saved result if it has one, and a warning.
+
+### Julia
+
+Julia is the main language of the codices by the author of this system, and the only one that needs the **codex server**: the reader starts it on their computer (`julia Julia/Servidor/arrancar.jl`, or from the exercise package) and the pages find it by themselves. The `include`s of a block are looked for in the codex's library folder (the one in `[codigo] librerias` in `libro.toml`, which the page declares in its first line), and the functions of the libraries carry their **pop-up help**: hover over `lorenz` in the Julia block of «The board», further down.
+
+What a block prints (`println`, `@show`), its value and its figures (Plots ones, as the value or with `display`) are shown under it:
+
+~~~~ Julia live
+using Plots
+println("Drawing the sine and the cosine…")
+plot(0:0.05:2π, [sin, cos], label = ["sine" "cosine"], linewidth = 2)
+~~~~
+
+If there is randomness, the block sets a **seed**, so that the saved result is the one whoever runs it will see:
+
+~~~~ Julia live
+using Random
+Random.seed!(1)
+rolls = rand(1:6, 1000)
+[count(==(k), rolls) for k in 1:6]
+~~~~
+
+### Python
+
+Python runs in the reader's browser with Pyodide, Python compiled to [WebAssembly](https://webassembly.org): there is nothing to install, and it also works on the published website. It is like a Jupyter notebook: the value of the last expression (its `repr`; a `;` silences it), what `print` writes, the [matplotlib](https://matplotlib.org) figures left open (without `plt.show()`) and `await` at the top level. The first time it takes a few seconds (it downloads Python and the packages); after that, nothing.
+
+~~~~ Python live
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = np.linspace(0, 2 * np.pi, 200)
+plt.figure(figsize=(6, 2.5))
+for k in (1, 2, 3):
+    plt.plot(x, np.sin(k * x), label=f"sin({k}x)")
+plt.legend()
+f"{len(x)} points"
+~~~~
+
+**Packages** are loaded by themselves when imported: those Pyodide brings ([numpy](https://numpy.org), [pandas](https://pandas.pydata.org), [scipy](https://scipy.org), [scikit-learn](https://scikit-learn.org), [statsmodels](https://www.statsmodels.org), [networkx](https://networkx.org), matplotlib…) and the [PyPI](https://pypi.org) packages written only in Python. The codex's libraries (`[codigo.python] librerias`) are imported just like that, `import x`. Packages with native code that have no WebAssembly version do not work: [PyTorch](https://pytorch.org), [TensorFlow](https://www.tensorflow.org), [numba](https://numba.pydata.org), [cvxpy](https://www.cvxpy.org), … (an additional solution working with its own server, as with Julia, may be built in the future).
+
+### JavaScript
+
+JavaScript runs in the browser, in a thread separate from the page itself: a loop that never ends does not hang the page, and «Stop» cuts it short. You see the value of the last expression (as in the browser console: objects, `Map`, `Set`, promises already resolved) and what `console.log` writes. Top-level `let`, `const` and `class` declarations can be run again (they become `var`, as in the console).
+
+~~~~ JS live
+const primes = [];
+for (let n = 2; primes.length < 15; n++) {
+  if (primes.every(p => n % p !== 0)) primes.push(n);
+}
+console.log('The first 15 primes:');
+primes
+~~~~
+
+A **figure** is an `OffscreenCanvas` as the block's value, or `figure(x)` with a canvas or the text of an SVG:
+
+~~~~ JS live
+const sides = [3, 4, 5, 6, 8];
+const svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="500" height="110">'];
+sides.forEach((n, i) => {
+  const vertices = Array.from({length: n}, (_, k) => {
+    const a = 2 * Math.PI * k / n - Math.PI / 2;
+    return (60 + 100 * i + 40 * Math.cos(a)).toFixed(1) + ',' + (55 + 40 * Math.sin(a)).toFixed(1);
+  });
+  svg.push('<polygon points="' + vertices.join(' ') + '" fill="hsl(' + (200 + 25 * i) + ',45%,55%)"/>');
+});
+svg.push('</svg>');
+figure(svg.join(''));
+sides.length + ' regular polygons'
+~~~~
+
+The codex's libraries are loaded with `load("Example.js")` (those in `[codigo.javascript] librerias`), and web modules with `import("url")`: if the last expression of the block is a promise, the block waits for it. There is no top-level `await` (a block is a script, not a module): chain it with `.then(…)`.
+
+### The same example in several languages
+
+A codex can use more than one language: the main one is `[codigo]` in `libro.toml`, and each of the others has its own section (`[codigo.python]`, with its folders). To give THE SAME example in several languages, use **synced tabs**: the reader chooses their language once, and every synced tab in the codex remembers it. Here, Euclid's algorithm with its steps:
+
+:::tabs synced
+    :::tab:Julia
+        ~~~~ Julia live
+        function euclid(a, b)
+            while b != 0
+                println("gcd($a, $b) = gcd($b, $(a % b))")
+                a, b = b, a % b
+            end
+            return a
+        end
+        euclid(252, 105)
+        ~~~~
+    :::tab:Python
+        ~~~~ Python live
+        def euclid(a, b):
+            while b != 0:
+                print(f"gcd({a}, {b}) = gcd({b}, {a % b})")
+                a, b = b, a % b
+            return a
+
+        euclid(252, 105)
+        ~~~~
+    :::tab:JavaScript
+        ~~~~ JS live
+        function euclid(a, b) {
+          while (b !== 0) {
+            console.log(`gcd(${a}, ${b}) = gcd(${b}, ${a % b})`);
+            [a, b] = [b, a % b];
+          }
+          return a;
+        }
+        euclid(252, 105)
+        ~~~~
+
+## Saved results
+
+Without the codex server (on the published website, or if the reader has not started it), Julia blocks show their **saved result**: the one from the last time the author ran them. They are saved next to the page (`index.html` → `index.salidas.js`, which is published with it):
+
+~~~~none
+julia --project=. Julia/Servidor/guardar_resultados.jl Temas/<Chapter>/index.html
+~~~~
+
+There is no need to remember it: the panel knows when a result has become stale (the block has changed, or the code of a library it uses; a comment does not count) and redoes it with «Bring up to date». Python and JavaScript blocks do not save a result: they always run in the reader's browser.
+
+Some criteria for a block to work well everywhere:
+
+- it should be quick: less than about 15 seconds (the limit is 60);
+- with a **seed** if there is randomness;
+- without absolute paths: the server runs in a temporary folder (data files, with `joinpath(@__DIR__, …)`);
+- without hand-written output: if the text shows how a function is used, make it a runnable block;
+- with a language model, `ModeloGrabado("name")`, which records the answers and plays them back (as told in [Language models](../Language_Models/index.html)).
+
+## Self-checking exercises
+
+A runnable block with the word `exercise` after `live` is an EXERCISE: the reader writes their solution in it, presses «✓ Check» and the page tells them whether it is right. It is checked by its TESTS, a `tests` block that goes right after it and is not shown in the page; after them there can also be a SOLUTION, a `solution` block, which is only shown when the reader asks for it (in a Spanish codex, `ejercicio`, `pruebas` and `solucion`):
+
+~~~~none
+!!!exercise:# Sum of squares
+    Complete `sum_of_squares(n)`, which returns $1^2 + 2^2 + \cdots + n^2$.
+
+    ```Julia live exercise
+    function sum_of_squares(n)
+        return 0  # your code
+    end
+    ```
+
+    ```Julia tests
+    sum_of_squares(1) == 1
+    sum_of_squares(3) == 14       # 1 + 4 + 9
+    sum_of_squares(0) == 0        # the empty sum
+    ```
+
+    ```Julia solution
+    sum_of_squares(n) = sum(i^2 for i in 1:n; init = 0)
+    ```
+~~~~
+
+What it looks like, and how the reader uses it, is told in [Running the code](../Running_the_Code/index.html#selfchecking_exercises), with a JavaScript exercise that can be solved right there. The rules of the tests:
+
+- **Each line is a test** and must give `true`. A line that starts with spaces, or with `end`, `)`, `]` or `}`, continues the previous one (for a test of several lines, such as a `let … end`); a line that is only a comment does not count.
+- The **comment at the end** of a test is its name, and the reader sees it next to it.
+- If the test is a **comparison** (`==`; in JavaScript, `===`; in Julia, also `≈` for decimals), when it fails it says what the reader's code gave and what was expected. In JavaScript, two lists or objects are equal if they have the same content. A test that is not a comparison (`isodd(f(3))`) only says what it gave.
+- The tests run **in the page's session**, after the exercise: they see what the reader defines and what the previous blocks define. Each one separately: an error in one (even a syntax error) does not prevent the others.
+- In Julia `@test f(1) == 1` is also valid, and in Python, `assert f(1) == 1`: it is the same test.
+
+JavaScript and Python tests run in the browser, also on the published website; Julia ones, in the codex server (without it, the exercise is shown with a note saying how to check it). If the reader's code does not pass them, the page offers a hint from a language model that does not give the solution away (with their model or, copying it, in a chat), and after the first attempt, the solution, if there is one.
+
+And what if the author's solution does not pass its own tests? In Julia, `guardar_resultados.jl` checks it every time it saves the page's results (in another session, with the solution in place of the exercise) and warns if it does not pass them; the panel knows it has to be done again when the tests or the solution change. JavaScript and Python ones, in the page: paste the solution into the exercise and press «✓ Check».
+
+!!!note
+    The tests and the solution are in the page's source: a reader who looks at it can see them. The exercises are for learning, not for an exam.
+
+## The live canvas
+
+With `canvas(width, height)`, a JavaScript block puts a **live canvas** under itself: what it draws on it is shown at once, so it can animate (with `requestAnimationFrame` or `setInterval`), respond to the mouse and the keyboard, and draw in 3D with [WebGL](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API). It is an `OffscreenCanvas` linked to a `canvas` in the page. Each block has one; when it is run again, its previous animations stop.
+
+!!!warn: Each canvas, with its own names
+    The JavaScript blocks of a page share their names, like the cells of a notebook. An animation or an event are still alive when their block has finished, and they look up their names every time they run. If another block defines `g` again (or `c`, or `step`…), the first one's animation would draw on the second one's canvas: the two drawings would get mixed. That is why the blocks in this section go **between braces**, `{ … }`: what they declare inside with `const`, `let` or `function` is theirs alone. Whatever has to remain for the following blocks goes outside the braces. The three.js ones do not need it: their code is already inside a function, the one in `.then(…)`.
+
+### Animating
+
+A double pendulum: two pendulums hanging one from the other, whose motion is chaotic. The block integrates its equations step by step and draws the trail of the end:
+
+~~~~ JS live
+{   // (between braces: its names are its own, see the note)
+  const c = canvas(480, 340), g = c.getContext('2d');
+  const L1 = 75, L2 = 75, m1 = 1, m2 = 1, G = 9.8, dt = 0.02;
+  let θ1 = 2.2, θ2 = 2.6, ω1 = 0, ω2 = 0;
+  const trail = [];
+
+  // The equations of the double pendulum: the accelerations of the two angles
+  function accelerations() {
+    const d = θ1 - θ2, den = 2 * m1 + m2 - m2 * Math.cos(2 * d);
+    const a1 = (-G * (2 * m1 + m2) * Math.sin(θ1)
+                - m2 * G * Math.sin(θ1 - 2 * θ2)
+                - 2 * Math.sin(d) * m2 * (ω2 * ω2 * L2 + ω1 * ω1 * L1 * Math.cos(d)))
+               / (L1 * den);
+    const a2 = 2 * Math.sin(d) * (ω1 * ω1 * L1 * (m1 + m2)
+                                  + G * (m1 + m2) * Math.cos(θ1)
+                                  + ω2 * ω2 * L2 * m2 * Math.cos(d))
+               / (L2 * den);
+    return [a1, a2];
+  }
+
+  function step() {
+    for (let k = 0; k < 4; k++) {          // four integration steps per frame
+      const [a1, a2] = accelerations();
+      ω1 += a1 * dt / 4; ω2 += a2 * dt / 4;
+      θ1 += ω1 * dt / 4; θ2 += ω2 * dt / 4;
+    }
+    const x1 = 240 + L1 * Math.sin(θ1), y1 = 140 + L1 * Math.cos(θ1);
+    const x2 = x1 + L2 * Math.sin(θ2), y2 = y1 + L2 * Math.cos(θ2);
+    trail.push([x2, y2]); if (trail.length > 400) trail.shift();
+    g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 480, 340);
+    g.strokeStyle = 'rgba(192, 57, 43, 0.5)'; g.beginPath();
+    trail.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+    g.stroke();
+    g.strokeStyle = '#333'; g.lineWidth = 2; g.beginPath();
+    g.moveTo(240, 140); g.lineTo(x1, y1); g.lineTo(x2, y2);
+    g.stroke(); g.lineWidth = 1;
+    g.fillStyle = '#1d3a5f';
+    for (const [x, y] of [[x1, y1], [x2, y2]]) {
+      g.beginPath(); g.arc(x, y, 7, 0, 2 * Math.PI); g.fill();
+    }
+    requestAnimationFrame(step);
+  }
+  step();
+}
+~~~~
+
+### The mouse and the keyboard
+
+The canvas receives the events the block listens to, with `addEventListener`, like a `canvas` in the page: the mouse (`pointerdown`, `pointermove`…, with `offsetX` and `offsetY`), the wheel (`wheel`) and the keyboard (`keydown`, after clicking on the canvas). Here you draw by dragging, and the `c` key clears it:
+
+~~~~ JS live
+{   // (between braces: its names are its own, see the note)
+  const c = canvas(480, 240), g = c.getContext('2d');
+  function clear() {
+    g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, c.width, c.height);
+  }
+  clear();
+  let drawing = false, hue = 0;
+  c.addEventListener('pointerdown', e => {
+    drawing = true; g.beginPath(); g.moveTo(e.offsetX, e.offsetY);
+  });
+  c.addEventListener('pointerup', () => { drawing = false; });
+  c.addEventListener('pointermove', e => {
+    if (!drawing) return;
+    g.strokeStyle = `hsl(${hue = (hue + 2) % 360}, 60%, 45%)`;
+    g.lineWidth = 4; g.lineCap = 'round';
+    g.lineTo(e.offsetX, e.offsetY); g.stroke();
+    g.beginPath(); g.moveTo(e.offsetX, e.offsetY);
+  });
+  c.addEventListener('keydown', e => { if (e.key === 'c') clear(); });
+}
+'drag to draw; press c to clear'
+~~~~
+
+### In 3D, with three.js
+
+The canvas supports WebGL, and with it [three.js](https://threejs.org), which the block imports from its CDN with `import(…)`. The canvas passes itself off as an element of the page, so its camera controls work too (`OrbitControls`: drag to rotate, the wheel to zoom in). A torus knot that rotates by itself:
+
+~~~~ JS live
+Promise.all([
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/+esm'),
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm')
+]).then(([THREE, {OrbitControls}]) => {
+  const c = canvas(480, 340);
+  const renderer = new THREE.WebGLRenderer({canvas: c, antialias: true});
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf4f1ea);
+  const camera = new THREE.PerspectiveCamera(45, 480 / 340, 0.1, 100);
+  camera.position.set(0, 0, 9);
+  const light = new THREE.DirectionalLight(0xffffff, 2.5);
+  light.position.set(3, 5, 6);
+  scene.add(light, new THREE.AmbientLight(0xffffff, 0.5));
+
+  const knot = new THREE.Mesh(new THREE.TorusKnotGeometry(1.8, 0.5, 200, 24, 2, 3),
+                              new THREE.MeshStandardMaterial({color: 0x2e6f95, roughness: 0.3, metalness: 0.2}));
+  scene.add(knot);
+
+  const controls = new OrbitControls(camera, c);
+  controls.enableDamping = true;
+  renderer.setAnimationLoop(() => {
+    knot.rotation.y += 0.01;
+    controls.update();
+    renderer.render(scene, camera);
+  });
+  return 'a (2, 3) knot: it winds twice around the axis and three times around the tube';
+})
+~~~~
+
+## The languages together
+
+Each language at what it does best: **Julia calculates** and **JavaScript draws**, or JavaScript attends to the reader and Julia recalculates. Blocks in different languages do not see each other's variables, but they pass DATA to each other through a _board_ provided by the page's system.
+
+![Figure [fig-lenguajes]: The languages of a page: each one has its session; what one shares, the others read (what Julia shares is also saved with its result, for the website without a server), and from JavaScript or Python, Julia can be asked to calculate.](img/lenguajes_juntos.svg)
+
+### The board: share and shared
+
+A block leaves a piece of data with `share(name, value)` (in Julia, also `share(:name, value)`), and the blocks of other languages that come after it read it in `shared.name` (JavaScript) or `shared["name"]` (Python). Under the block that shares appears «⇄ shares name».
+
+What a **Julia** block shares is saved with its result. That way, without the codex server, the JavaScript block can draw the saved data: the scene is shown and rotates just the same. With the server, the calculation can be changed, run again and the new result drawn.
+
+In 1963, Edward Lorenz simplified a model of convection in the atmosphere to three equations:
+
+$$ x' = \sigma (y - x), \qquad y' = x (\rho - z) - y, \qquad z' = x y - \beta z $$
+
+With $\sigma = 10$, $\rho = 28$ and $\beta = 8/3$, the trajectory neither stops nor repeats itself: it loops around two points, jumping from one to the other in no apparent order. Julia computes it with the fourth-order Runge-Kutta method (`rk4`, in the codex's library, receives the field as a function) and shares it, one row $[x\ y\ z]$ per instant:
+
+~~~~ Julia live
+include("Space.jl")
+
+trajectory = lorenz(σ = 10, ρ = 28, β = 8/3, steps = 8000)
+share(:lorenz, trajectory)
+size(trajectory)
+~~~~
+
+JavaScript receives it as a list of points and draws it as a line that traces itself, from blue at the beginning to red at the end:
+
+~~~~ JS live
+Promise.all([
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/+esm'),
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm')
+]).then(([THREE, {OrbitControls}]) => {
+  const points = shared.lorenz;                     // [[x, y, z], …]: what Julia computed
+  const c = canvas(520, 400);
+  const renderer = new THREE.WebGLRenderer({canvas: c, antialias: true});
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf4f1ea);
+  const camera = new THREE.PerspectiveCamera(45, 520 / 400, 0.1, 1000);
+  camera.up.set(0, 0, 1);                           // z, upwards
+  camera.position.set(0, -75, 20);
+
+  // The line: each point with its colour (from blue to red, by instant)
+  const positions = [], colours = [], colour = new THREE.Color();
+  points.forEach(([x, y, z], i) => {
+    positions.push(x, y, z - 25);
+    colour.setHSL(0.62 * (1 - i / points.length), 0.75, 0.45);
+    colours.push(colour.r, colour.g, colour.b);
+  });
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3));
+  scene.add(new THREE.Line(geometry, new THREE.LineBasicMaterial({vertexColors: true})));
+
+  const controls = new OrbitControls(camera, c);
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  let drawn = 0;                                    // the trajectory is drawn little by little
+  renderer.setAnimationLoop(() => {
+    drawn = Math.min(points.length, drawn + 25);
+    geometry.setDrawRange(0, drawn);
+    controls.update();
+    renderer.render(scene, camera);
+  });
+  return points.length + ' points';
+})
+~~~~
+
+!!!exercise:# Other values of ρ
+    With the codex server, change $\rho$ in the Julia block, run it and run the JavaScript one again. With $\rho = 14$ the trajectory ends up at one of the two points; with $\rho = 28$, the attractor; and with $\rho = 100$?
+
+### A surface
+
+Julia now computes the values of a function of two variables on a grid of $80 \times 80$ points (`grid`, in the same library): a wave that dies down as it moves away from the centre. A NamedTuple reaches JavaScript as an object with its keys:
+
+~~~~ Julia live
+f(x, y) = sin(x) * cos(y) * exp(-(x^2 + y^2) / 20)
+
+surface_values = grid(f, range(-6, 6, length = 80), range(-6, 6, length = 80))
+share(:surface, surface_values)
+extrema(surface_values.z)
+~~~~
+
+JavaScript joins every four neighbouring points with two triangles and colours each vertex by its height:
+
+~~~~ JS live
+Promise.all([
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/+esm'),
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm')
+]).then(([THREE, {OrbitControls}]) => {
+  const {x: xs, y: ys, z} = shared.surface;         // z[i][j] = f(xs[j], ys[i])
+  const c = canvas(520, 400);
+  const renderer = new THREE.WebGLRenderer({canvas: c, antialias: true});
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf4f1ea);
+  const camera = new THREE.PerspectiveCamera(45, 520 / 400, 0.1, 100);
+  camera.up.set(0, 0, 1);
+  camera.position.set(0, -13, 9);
+  const light = new THREE.DirectionalLight(0xffffff, 2);
+  light.position.set(4, -6, 10);
+  scene.add(light, new THREE.AmbientLight(0xffffff, 0.8));
+
+  // The vertices (with the height exaggerated ×3) and their colour, from blue (lowest) to red (highest)
+  const heights = z.flat(), low = Math.min(...heights), high = Math.max(...heights);
+  const positions = [], colours = [], triangles = [], colour = new THREE.Color();
+  ys.forEach((y, i) => xs.forEach((x, j) => {
+    positions.push(x, y, 3 * z[i][j]);
+    colour.setHSL(0.66 * (1 - (z[i][j] - low) / (high - low)), 0.65, 0.5);
+    colours.push(colour.r, colour.g, colour.b);
+  }));
+  // Each square of the grid, two triangles
+  const n = xs.length;
+  for (let i = 0; i + 1 < ys.length; i++) {
+    for (let j = 0; j + 1 < n; j++) {
+      const a = i * n + j;
+      triangles.push(a, a + 1, a + n + 1, a, a + n + 1, a + n);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setIndex(triangles);
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3));
+  geometry.computeVertexNormals();
+  scene.add(new THREE.Mesh(geometry, new THREE.MeshStandardMaterial(
+    {vertexColors: true, side: THREE.DoubleSide, roughness: 0.6})));
+
+  const controls = new OrbitControls(camera, c);
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+  return xs.length + ' × ' + ys.length + ' points';
+})
+~~~~
+
+### Python and JavaScript
+
+The board is not only Julia's: Python and JavaScript share too. Here Python counts how many of 2000 samples from a normal distribution fall in each interval (with numpy, and a seed), and shares it; a numpy array travels as its list:
+
+~~~~ Python live
+import numpy as np
+
+rng = np.random.default_rng(1)
+samples = rng.normal(size=2000)
+counts, edges = np.histogram(samples, bins=30)
+share("histogram", {"counts": counts, "edges": edges})
+f"mean {samples.mean():.3f}, standard deviation {samples.std():.3f}"
+~~~~
+
+…and JavaScript draws it as a figure (an `OffscreenCanvas`). What Python shares is not saved, and the page only runs automatically the previous blocks of the SAME language: the block checks that the histogram is already there and, if not, says so (without failing: an error would also cut short the JavaScript blocks that come after it, which run it first).
+
+~~~~ JS live
+function drawHistogram({counts}) {
+  const c = new OffscreenCanvas(480, 200), g = c.getContext('2d');
+  const largest = Math.max(...counts), width = 460 / counts.length;
+  g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, 480, 200);
+  counts.forEach((n, i) => {
+    const height = 180 * n / largest;
+    g.fillStyle = 'hsl(205, 45%, ' + (35 + 30 * i / counts.length) + '%)';
+    g.fillRect(10 + i * width, 190 - height, width - 2, height);
+  });
+  return c;
+}
+shared.histogram ? drawHistogram(shared.histogram)
+                 : 'the histogram is missing: run the Python block first'
+~~~~
+
+## From JavaScript (and Python) to Julia
+
+The way back: `julia(code, variables)`, in a JavaScript block, asks the page's Julia session to run the code, with the `variables` (an object, `{name: value}`) already defined, and gives a promise with its value as data. If the previous Julia blocks (those that load the library) are missing, the page runs them first. With `slider(name, {min, max, value, step}, onChange)` and `button(name, onPress)`, the block puts controls over its canvas: that is how to make a small application in which **JavaScript attends to the reader and draws, and Julia calculates**.
+
+!!!warn: It needs the codex server
+    `julia(…)` calculates in the codex server: on the published website there is none. Without it, the attractor is drawn with the saved data, but moving a slider brings up the warning; and the fit is not calculated.
+
+### The attractor, with sliders
+
+The same attractor, now with $\sigma$ and $\rho$ on two sliders: when they move, JavaScript asks Julia for the new trajectory and draws it again. While Julia calculates, the changes that arrive are merged into one: the drawing always ends with the latest values.
+
+~~~~ JS live
+Promise.all([
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/+esm'),
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm')
+]).then(([THREE, {OrbitControls}]) => {
+  const c = canvas(520, 400);
+  const renderer = new THREE.WebGLRenderer({canvas: c, antialias: true});
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xf4f1ea);
+  const camera = new THREE.PerspectiveCamera(45, 520 / 400, 0.1, 1000);
+  camera.up.set(0, 0, 1);
+  camera.position.set(0, -80, 20);
+  const geometry = new THREE.BufferGeometry();
+  scene.add(new THREE.Line(geometry, new THREE.LineBasicMaterial({vertexColors: true})));
+
+  function draw(points) {                            // [[x, y, z], …], centred on the origin
+    const positions = [], colours = [], colour = new THREE.Color();
+    points.forEach(([x, y, z], i) => {
+      positions.push(x, y, z);
+      colour.setHSL(0.62 * (1 - i / points.length), 0.75, 0.45);
+      colours.push(colour.r, colour.g, colour.b);
+    });
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3));
+    geometry.center();
+  }
+  draw(shared.lorenz);                               // to begin with, the one Julia computed above
+
+  // The sliders: each change, a new trajectory computed by Julia
+  let σ = 10, ρ = 28;
+  const recompute = () => julia('lorenz(σ = σ, ρ = ρ, steps = 8000)', {σ, ρ}).then(draw);
+  slider('σ', {min: 1, max: 20, value: σ, step: 0.5}, v => { σ = v; return recompute(); });
+  slider('ρ', {min: 1, max: 60, value: ρ, step: 0.5}, v => { ρ = v; return recompute(); });
+
+  const controls = new OrbitControls(camera, c);
+  controls.enableDamping = true;
+  controls.autoRotate = true;
+  renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); });
+})
+~~~~
+
+### A fit with the mouse
+
+Each click on the canvas adds a point; JavaScript sends them to Julia, which looks for the polynomial of the chosen degree closest to them by **least squares** (`fit_polynomial`, in the library, looks for the $a$ that makes $A\,a$ as close as possible to $y$: it solves the normal equations, $A^T\!A\,a = A^T y$), and draws the curve with the coefficients that come back. The points reach Julia as an $n \times 2$ matrix, one row per point.
+
+~~~~ JS live
+{   // (between braces: its names are its own, see the note)
+  const c = canvas(520, 320), g = c.getContext('2d');
+  const points = [[-0.8, -0.5], [-0.4, 0.3], [0, 0.1], [0.4, 0.5], [0.8, -0.2]];   // [x, y], between -1 and 1
+  let degree = 3, coefficients = null, notice = '';
+
+  const onScreen = ([x, y]) => [(x + 1) / 2 * c.width, (1 - y) / 2 * c.height];
+  const polynomial = x => coefficients.reduceRight((s, a) => s * x + a, 0);       // (Horner)
+
+  function draw() {
+    g.fillStyle = '#f4f1ea'; g.fillRect(0, 0, c.width, c.height);
+    g.strokeStyle = '#ccc'; g.beginPath();
+    g.moveTo(0, c.height / 2); g.lineTo(c.width, c.height / 2);
+    g.moveTo(c.width / 2, 0); g.lineTo(c.width / 2, c.height); g.stroke();
+    if (coefficients) {
+      g.strokeStyle = '#c0392b'; g.lineWidth = 2; g.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const x = -1 + i / 100, [px, py] = onScreen([x, polynomial(x)]);
+        i ? g.lineTo(px, py) : g.moveTo(px, py);
+      }
+      g.stroke(); g.lineWidth = 1;
+    }
+    g.fillStyle = '#1d3a5f';
+    points.forEach(p => { const [px, py] = onScreen(p); g.beginPath(); g.arc(px, py, 4, 0, 2 * Math.PI); g.fill(); });
+    g.fillStyle = '#555'; g.font = '13px sans-serif';
+    g.fillText(notice || (points.length + ' points · degree ' + degree), 10, 20);
+  }
+
+  function fit() {
+    if (points.length < 2) { coefficients = null; draw(); return; }
+    return julia('fit_polynomial(points, degree)', {points, degree})
+      .then(a => { coefficients = a; notice = ''; draw(); })
+      .catch(e => { notice = /server|servidor/.test(e.message) ? 'Without the codex server, Julia cannot fit'
+                                                                : e.message.split('\n')[0]; draw(); });
+  }
+
+  c.addEventListener('pointerdown', e => {
+    points.push([e.offsetX / c.clientWidth * 2 - 1, 1 - e.offsetY / c.clientHeight * 2]);
+    fit();
+  });
+  slider('degree', {min: 1, max: 9, value: degree, step: 1}, v => { degree = v; return fit(); });
+  button('Clear the points', () => { points.length = 0; fit(); });
+  draw();
+  fit();
+}
+'click on the canvas to add points'
+~~~~
+
+!!!exercise:# Too high a degree
+    With seven or eight points, raise the degree up to 9: the curve goes through all the points, but it oscillates wildly between them. Which degree best describes the cloud of points, if a new one is added?
+
+### From Python
+
+A Python block can also ask Julia to calculate: `await julia(code, variables)` (with `await`: the answer comes from the server), with the variables in a dictionary. Here, Python receives the trajectory, turns it into a numpy array and draws it with matplotlib, seen from the side ($x$ against $z$):
+
+~~~~ Python live
+import numpy as np
+import matplotlib.pyplot as plt
+
+t = np.array(await julia("lorenz(ρ = ρ, steps = 8000)", {"ρ": 28}))
+plt.figure(figsize=(6, 3.5))
+plt.plot(t[:, 0], t[:, 2], lw=0.4)
+plt.xlabel("x"); plt.ylabel("z")
+print(f"{len(t)} points; z between {t[:, 2].min():.1f} and {t[:, 2].max():.1f}")
+~~~~
+
+A Julia error reaches Python as a `JuliaError`, with its message; so does, without a server, the warning that it is missing.
+
+### How the data travels
+
+`share(name, value)` turns the value into data any language understands:
+
+- numbers, rounded to 6 significant digits (`share(name, value; digits = 10)` for more);
+- those that are not finite (`NaN`, `Inf`), `null`;
+- vectors and tuples, lists;
+- a **matrix**, the list of its **rows** (that is why the trajectory, of $8001 \times 3$, arrives as 8001 points $[x, y, z]$);
+- a NamedTuple or a dictionary, an object with its keys (`shared.surface.z`);
+- any other structure, an object with its fields.
+
+Each name keeps the last thing shared with it. Up to two million numbers per block: beyond that, better reduce the data before sharing it (the saved result travels with the page).
+
+The other way round, the variables of `julia(code, variables)` (from JavaScript or from Python, where a numpy array travels as its lists) reach Julia with their type: a list of integers, a `Vector{Int}`; of numbers, a `Vector{Float64}`; a list of rows of numbers of the same length, a **matrix** (the $[x, y]$ points, an $n \times 2$ matrix); an object, a `Dict{String, Any}`. The code's value comes back with the rules of `share` (with 10 significant digits).
+
+## What does not fit in the browser
+
+Python and JavaScript in the browser cover a lot, but not everything:
+
+- Python packages with native code that have no WebAssembly version (PyTorch, TensorFlow, numba, cvxpy…) cannot be installed in Pyodide; a codex that needs them will have to run Python on its server (planned, not yet done);
+- JavaScript has no `npm` nor access to the reader's files: only what is loaded from the web;
+- `julia(…)` needs the codex server, which only exists on the reader's computer.
+
+## References
+
+<div class="referencias" data-lecturas=""></div>

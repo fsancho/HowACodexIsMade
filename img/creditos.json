@@ -133,5 +133,35 @@
   ],
   "alt": "Figura [fig-donde]: Dónde se ejecuta cada bloque: los de Python y JavaScript, en el propio navegador; los de Julia, en el servidor del códice que arrancas en tu ordenador (viene en el paquete de prácticas). Si no está en marcha, la página muestra el resultado guardado.",
   "existe": true
+ },
+ "Temas/Runnable_Code/img/atractor.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Runnable_Code/index.html"
+  ],
+  "alt": "Figura [fig-atractor]: Una de las cosas que se pueden hacer: el atractor de Lorenz, que calcula Julia y dibuja JavaScript en 3D, con dos deslizadores que piden a Julia una trayectoria nueva a cada cambio (en [El atractor, con deslizadores](#de_javascript_y_python_julia/el_atractor_con_deslizadores)).",
+  "existe": true
+ },
+ "Temas/Runnable_Code/img/lenguajes_juntos.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Own figure (the languages of a page together), translated from the Spanish example codex.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Runnable_Code/index.html"
+  ],
+  "alt": "Figura [fig-lenguajes]: Los lenguajes de una página: cada uno tiene su sesión; lo que uno comparte lo leen los demás (lo que comparte Julia se guarda además con su resultado, para la web sin servidor), y desde JavaScript o Python se le puede pedir a Julia que calcule.",
+  "existe": true
  }
 }
