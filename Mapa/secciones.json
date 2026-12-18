@@ -900,8 +900,50 @@
    "ancla": null,
    "titulo": "The panel and maintenance",
    "nivel": 1,
-   "cuerpo": "<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Panel_y_Mantenimiento/index.html: keep them in step -->\n<!-- CLAUDE: translate this chapter from Codicarium/Temas/Panel_y_Mantenimiento/index.html -->\n\n!!!note: This chapter is still being translated\n    Meanwhile, you can read it in Spanish, in the tutorial *Cómo se hace un códice*: [Panel y Mantenimiento](https://codicarium.eu/tutorial/Temas/Panel_y_Mantenimiento/index.html).",
-   "huella": "e92e19db749f"
+   "cuerpo": "<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Panel_y_Mantenimiento/index.html: keep them in step -->\n<!-- CLAUDE: redo the screenshots (img/panel_estado.png, img/panel_tareas.png) with the English panel and this codex -->\n\nA codex has many pieces that depend on one another: the saved outputs depend on the blocks and the libraries; the map, on the sections; the assistant's index, on almost everything. Keeping them by hand would be impossible. The codex's **panel** does it: it knows what each piece depends on, says which ones have become out of date and redoes them in order. And it gathers in one place everything the author does with their codex: writing, reviewing, configuring, publishing.\n\nThe panel is opened from the Scriptorium («Open the panel») or with `julia herramientas/panel/panel.jl` (on Windows, also `panel.bat`), and it is shown in the browser (`http://127.0.0.1:8200`, or the next free port up to 8219: each codex has its own). Like the codex's server, it only listens on your computer.",
+   "huella": "92fa82785dfd"
+  },
+  {
+   "ancla": "status",
+   "titulo": "Status",
+   "nivel": 2,
+   "cuerpo": "The first page of the panel presents the codex as a **chain of pieces**, in four columns:\n\n| Column | What is there | Examples |\n|---|---|---|\n| What the author writes | the sources: everything else comes from here | the chapters, the libraries, the contents, the registers |\n| What is derived automatically | redone by a task, with no intervention; not edited by hand | the outputs of the blocks, the tooltip help, the sections and anchors, the assistant's index |\n| What an LLM proposes | redone with a model and reviewed by the author | the proposed concepts, the questions, the summaries |\n| What is published | what leaves the computer | the website, the exercise package, the repository |\n\nEach piece has its **status**: *up to date*, *out of date* (something it depends on changed afterwards), *to review* (waiting for the author), *maybe* (a file changed, but perhaps only in its comments), *not checked* or *error*. Clicking a piece shows its card (what it is, what it depends on, what redoes it) and, in the drawing, everything that depends on it.\n\n![Figure [fig-estado]: The Status page of this codex's panel. At the top, the summary (how many pieces are in each status), the problems to go through one by one and «Bring up to date»; below, the four columns, with the lines of what depends on each piece.](img/panel_estado.png)\n\n!!!note: To begin with\n    In «Help» there are the **First steps** (what is worth doing on the first day, on the Status page), the tour «**How it works**», which points out the columns and the pieces one by one, and a **Presentation** of the system in slides, with the data of the codex itself.",
+   "huella": "59cec850b257"
+  },
+  {
+   "ancla": "bringing_up_to_date",
+   "titulo": "Bringing up to date",
+   "nivel": 2,
+   "cuerpo": "The **⟳ Bring up to date** button of the Status page redoes what is out of date, in order: first what other pieces need (the map's sections before the courses, the libraries before the outputs of the blocks). What needs a language model is not done unless you tick it: it is listed apart. What only the author can do (saving to the repository, publishing), it tells you.\n\n![Figure [fig-cascada-libreria]: What is redone if a library changes, drawn from the dependencies in `herramientas/panel/piezas.json`: each piece, in the column of its longest path from the library and with the colour of its layer. «⟳ Bring up to date» redoes it in that order, from left to right.](img/si_cambias_libreria.svg)\n\nThe same, without opening the panel, with a command:\n\n~~~~none\njulia --project=Julia/Servidor herramientas/panel/poner_al_dia.jl          (do it)\njulia --project=Julia/Servidor herramientas/panel/poner_al_dia.jl --ver    (only say what it would do)\njulia --project=Julia/Servidor herramientas/panel/poner_al_dia.jl --llm    (also what uses a model)\n~~~~\n\nThe rule, which the panel applies by itself:\n\n| If this changes… | this is redone |\n|---|---|\n| the text of a chapter | its sections and anchors (the map), and what depends on them: the assistant's index, the courses |\n| a runnable block | the saved outputs of its page |\n| a library | the outputs of the pages that use it (if its code changes, not its comments), the tooltip help, and it is worth running the exercise scripts |\n| a register (references, images, courses, contents) | what comes out of it: its copy for the pages, the visible credits, the manifest |\n\nA good habit: end each working session with the panel showing nothing out of date, the Review queue empty and everything saved in the repository.",
+   "huella": "5bc4354b58d1"
+  },
+  {
+   "ancla": "pages_of_panel",
+   "titulo": "The pages of the panel",
+   "nivel": 2,
+   "cuerpo": "The top bar leads to the work areas:\n\n* **Status**: the chain of pieces and «Bring up to date».\n* **Contents**: the parts and the chapters, in order. Here a chapter is created («＋ New chapter»), moved, renamed or retired (the «⋯» menu), and its ✎ opens it in **Write**, the chapter editor (as told in [Writing a chapter](../Writing_a_Chapter/index.html#page/where_to_write)).\n* **Review**: everything waiting for the author, in a queue ([Language models](../Language_Models/index.html#reviewing)).\n* **Courses**: the codex's courses ([Courses](../Courses/index.html)).\n* **Publish**: the checklist, saving to the repository and publishing ([Publishing](../Publishing/index.html)).\n* **Settings**: `libro.toml` and your `llm.toml`.\n* **Tools**: the list of all the **Tasks**, and the editors of each register: **Paths**, **Self-assessment**, **References**, **Images** and the **Migration from [LaTeX](https://www.latex-project.org)**, step by step.\n* **Help**: the first steps, the presentation, this tutorial and «About» (the version of the codex's system and its licenses).\n* **View**: starts the codex's server and opens the codex as the reader would see it, with the blocks running.",
+   "huella": "50f083ad3152"
+  },
+  {
+   "ancla": "tasks",
+   "titulo": "The tasks",
+   "nivel": 2,
+   "cuerpo": "Everything the panel can RUN is a CLOSED list of tasks, declared in `herramientas/panel/tareas.json`: each with its title, when it is needed, how long it takes, its parameters (a page, a checkbox, a text) and the program it launches. The panel validates it at start-up and does not run arbitrary commands: a button cannot do anything that is not on the list. The **Tasks** page shows them all, grouped, with their documentation.\n\n![Figure [fig-tareas]: The Tasks page of the panel: at the top, the pages with runnable blocks and the status of their outputs; below, each task on its card, by groups.](img/panel_tareas.png)\n\nThe pieces, likewise, in `herramientas/panel/piezas.json`: each with its column, what it depends on, which task redoes it and how its status is computed.\n\nA codex can ADD its own without touching the system:\n\n* its tasks, in `tareas_libro.json`, and its pieces, in `piezas_libro.json` (with the same identifier as one of the system's, it changes its fields; with a new one, it is added);\n* its own tools, those that only make sense for it, in `herramientas/libro/`, which does not travel to the other codices.\n\nThe system's tools are written in [Julia](https://julialang.org), with a common base, and run in the system's environment: `julia --project=Julia/Servidor herramientas/<folder>/<tool>.jl`. Their commands, in `herramientas/README.md`.",
+   "huella": "4412a257646a"
+  },
+  {
+   "ancla": "saving_and_backups",
+   "titulo": "Saving and backups",
+   "nivel": 2,
+   "cuerpo": "A codex's backup is **[git](https://git-scm.com)**: its history, in a remote repository ([GitHub](https://github.com) or similar).\n\nIn the panel, the Publish page has the step **Save to the repository**: which files go in, a message saying what has changed and why, and the button that makes the commit and pushes it. It also says whether there are commits to push or, if you work on two computers, to pull.\n\n* Before saving, the panel **looks for secrets**: if a file seems to carry a key (by its name, like `llm.toml` or `.env`, or by its content, like an API key), it stops and says so. `llm.toml` never goes in.\n* From Write, **Save version…** saves the WHOLE codex as it is, on this computer (without pushing it), with a few words on what has changed; a chapter's **History…** lets you see any version and go back to it.\n* What is retired is not deleted: it goes to `_antiguos/`.\n* The tools that write a register do it carefully: first into a separate file, and then they put it in its place; if another program has it open, they warn you without losing the original.",
+   "huella": "b8f9fb593e0c"
+  },
+  {
+   "ancla": "references",
+   "titulo": "References",
+   "nivel": 2,
+   "cuerpo": "<div class=\"referencias\" data-lecturas=\"\"></div>",
+   "huella": "07eb1baf4ba5"
   }
  ],
  "Publishing/index.html": [

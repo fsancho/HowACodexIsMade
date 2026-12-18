@@ -649,6 +649,36 @@
    "nivel": 1,
    "texto": "The panel and maintenance",
    "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "Status",
+   "ancla": "status"
+  },
+  {
+   "nivel": 2,
+   "texto": "Bringing up to date",
+   "ancla": "bringing_up_to_date"
+  },
+  {
+   "nivel": 2,
+   "texto": "The pages of the panel",
+   "ancla": "pages_of_panel"
+  },
+  {
+   "nivel": 2,
+   "texto": "The tasks",
+   "ancla": "tasks"
+  },
+  {
+   "nivel": 2,
+   "texto": "Saving and backups",
+   "ancla": "saving_and_backups"
+  },
+  {
+   "nivel": 2,
+   "texto": "References",
+   "ancla": "references"
   }
  ],
  "Publishing/index.html": [
