@@ -1,7 +1,7 @@
 {
  "descripcion": "Los ficheros del SISTEMA tal como los recibió este libro (los escribe nuevo_libro.jl y actualizar_sistema.jl): así se sabe qué ha cambiado el autor y qué el sistema. No editar.",
- "origen_commit": "6204f98",
- "fecha": "2026-12-18T09:09",
+ "origen_commit": "6c7b9b4",
+ "fecha": "2026-12-18T10:37",
  "ficheros": {
   ".claude/skills/codice-figuras-y-piezas/SKILL.md": "306b41453c2c88dab754",
   ".claude/skills/codice-presentaciones/SKILL.md": "19c0c7b2a68e428255ff",
@@ -240,7 +240,7 @@
   "md/incrustados.js": "b138c61dc54883d3da67",
   "md/index.css": "8688f0317b88a2e396dc",
   "md/julia-1.svg": "a5dd4200029f8cc6b9c5",
-  "md/markdeep-plus.js": "ef8de23c1c754d1211f0",
+  "md/markdeep-plus.js": "d1953c209c3f613b30ee",
   "md/markdeep2.min.js": "3fa4348b2b90cefc8c03",
   "md/movil.js": "9dda6f834a7f1e7a22c4",
   "md/newsmag2.css": "bc9891df5f0dab3152cc",
@@ -269,7 +269,7 @@
   "md/repaso.js": "fca17024a33c567651fe",
   "md/servidor.js": "4acda3d450e849e9317c",
   "md/subrayados.js": "887b8c5df7cd3927ab2c",
-  "md/tema.js": "46a0dac6ffd8a51b70e3",
+  "md/tema.js": "bc883c4629f82e05611a",
   "sistema.toml": "45da574585535715e683"
  }
 }
