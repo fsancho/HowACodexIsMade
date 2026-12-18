@@ -114,6 +114,87 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "python_and_javascript_libraries": {
+   "apariciones": [
+    {
+     "id": "libraries_and_exercises.docstring",
+     "revisado": true,
+     "rol": "amplía"
+    },
+    {
+     "id": "libraries_and_exercises.popup_help_index",
+     "revisado": true,
+     "rol": "amplía"
+    },
+    {
+     "id": "libraries_and_exercises.code_fingerprint",
+     "revisado": true,
+     "rol": "amplía"
+    },
+    {
+     "id": "libraries_and_exercises.exercise_script",
+     "revisado": true,
+     "rol": "amplía"
+    },
+    {
+     "id": "libraries_and_exercises.run_all_exercise_scripts",
+     "revisado": true,
+     "rol": "usa"
+    },
+    {
+     "id": "runnable_code.language_and_runner",
+     "revisado": true,
+     "rol": "usa"
+    }
+   ],
+   "conceptos": [
+    {
+     "alias": [
+      "Python library",
+      "JavaScript library",
+      "example.py",
+      "example.js",
+      "JSDoc"
+     ],
+     "avisos": [],
+     "codigo": [
+      "sum_up_to",
+      "arithmetic_mean",
+      "sumUpTo",
+      "arithmeticMean"
+     ],
+     "descripcion": "A library of the codex written in Python or in JavaScript, in the folders of [codigo.python] or [codigo.javascript] in libro.toml, which the blocks of its language load with import or with load. Like the Julia ones, it has pop-up help (from its docstrings or its JSDoc), fingerprints and exercise scripts.",
+     "id": "libraries_and_exercises.library_in_another_language",
+     "nombre": "Python or JavaScript library",
+     "requisitos": [
+      {
+       "fuerza": "necesario",
+       "id": "libraries_and_exercises.library",
+       "por_que": "it is a library of the codex like the Julia ones, in another language"
+      },
+      {
+       "fuerza": "necesario",
+       "id": "runnable_code.multilanguage_codex",
+       "por_que": "it only makes sense in a codex with blocks in more than one language"
+      },
+      {
+       "fuerza": "recomendable",
+       "id": "libraries_and_exercises.popup_help_index",
+       "por_que": "its pop-up help comes out the same way, from its docstrings or its JSDoc"
+      }
+     ],
+     "revisado": true,
+     "tipo": "herramienta"
+    }
+   ],
+   "definidos": [],
+   "estado": "aceptada",
+   "fecha": "2026-12-19 00:31",
+   "huella": "53887aadf5eb",
+   "modelo": "claude-opus-5-5",
+   "titulo": "Python and JavaScript libraries",
+   "ya_no_estan": []
   }
  }
 }

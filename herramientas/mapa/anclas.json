@@ -462,6 +462,11 @@
   },
   {
    "nivel": 2,
+   "texto": "Python and JavaScript libraries",
+   "ancla": "python_and_javascript_libraries"
+  },
+  {
+   "nivel": 2,
    "texto": "Name clashes",
    "ancla": "name_clashes"
   },

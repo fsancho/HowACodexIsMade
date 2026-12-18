@@ -3059,6 +3059,12 @@
    },
    "aparece_en": [
     {
+     "unidad": "libraries_and_exercises",
+     "seccion": "Python and JavaScript libraries",
+     "ancla": "python_and_javascript_libraries",
+     "rol": "usa"
+    },
+    {
      "unidad": "showcase",
      "seccion": "Code",
      "ancla": "code",
@@ -4191,6 +4197,12 @@
      "seccion": "Fingerprints",
      "ancla": "fingerprints",
      "rol": "usa"
+    },
+    {
+     "unidad": "libraries_and_exercises",
+     "seccion": "Python and JavaScript libraries",
+     "ancla": "python_and_javascript_libraries",
+     "rol": "amplía"
     }
    ],
    "requisitos": [
@@ -4233,6 +4245,12 @@
      "rol": "usa"
     },
     {
+     "unidad": "libraries_and_exercises",
+     "seccion": "Python and JavaScript libraries",
+     "ancla": "python_and_javascript_libraries",
+     "rol": "amplía"
+    },
+    {
      "unidad": "where_everything_is",
      "seccion": "What is derived automatically",
      "ancla": "what_is_derived_automatically",
@@ -4271,6 +4289,12 @@
    },
    "aparece_en": [
     {
+     "unidad": "libraries_and_exercises",
+     "seccion": "Python and JavaScript libraries",
+     "ancla": "python_and_javascript_libraries",
+     "rol": "amplía"
+    },
+    {
      "unidad": "where_everything_is",
      "seccion": "What the author writes",
      "ancla": "what_author_writes",
@@ -4303,7 +4327,14 @@
     "seccion": "Exercise scripts",
     "ancla": "exercise_scripts"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "libraries_and_exercises",
+     "seccion": "Python and JavaScript libraries",
+     "ancla": "python_and_javascript_libraries",
+     "rol": "usa"
+    }
+   ],
    "requisitos": [
     {
      "id": "libraries_and_exercises.exercise_script",
@@ -4376,7 +4407,14 @@
     "seccion": "Fingerprints",
     "ancla": "fingerprints"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "libraries_and_exercises",
+     "seccion": "Python and JavaScript libraries",
+     "ancla": "python_and_javascript_libraries",
+     "rol": "amplía"
+    }
+   ],
    "requisitos": [
     {
      "id": "libraries_and_exercises.library",
@@ -4392,6 +4430,49 @@
      "id": "running_the_code.saved_result",
      "fuerza": "necesario",
      "por_que": "The fingerprint serves to know when a page's saved results have become out of date."
+    }
+   ]
+  },
+  {
+   "id": "libraries_and_exercises.library_in_another_language",
+   "nombre": "Python or JavaScript library",
+   "tipo": "herramienta",
+   "unidad": "libraries_and_exercises",
+   "descripcion": "A library of the codex written in Python or in JavaScript, in the folders of [codigo.python] or [codigo.javascript] in libro.toml, which the blocks of its language load with import or with load. Like the Julia ones, it has pop-up help (from its docstrings or its JSDoc), fingerprints and exercise scripts.",
+   "alias": [
+    "Python library",
+    "JavaScript library",
+    "example.py",
+    "example.js",
+    "JSDoc"
+   ],
+   "codigo": [
+    "sum_up_to",
+    "arithmetic_mean",
+    "sumUpTo",
+    "arithmeticMean"
+   ],
+   "definido_en": {
+    "unidad": "libraries_and_exercises",
+    "seccion": "Python and JavaScript libraries",
+    "ancla": "python_and_javascript_libraries"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "libraries_and_exercises.library",
+     "por_que": "it is a library of the codex like the Julia ones, in another language"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "runnable_code.multilanguage_codex",
+     "por_que": "it only makes sense in a codex with blocks in more than one language"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "libraries_and_exercises.popup_help_index",
+     "por_que": "its pop-up help comes out the same way, from its docstrings or its JSDoc"
     }
    ]
   },
