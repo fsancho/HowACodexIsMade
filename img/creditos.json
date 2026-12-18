@@ -483,5 +483,47 @@
    "Temas/Panel_and_Maintenance/index.html"
   ],
   "existe": true
+ },
+ "Temas/Publishing/img/panel_publicar.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Publishing/index.html"
+  ],
+  "existe": true
+ },
+ "Temas/Publishing/img/panel_guardar.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Publishing/index.html"
+  ],
+  "existe": true
+ },
+ "Temas/Publishing/img/del_ordenador_a_la_web.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Translated from the Spanish tutorial's figure.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Publishing/index.html"
+  ],
+  "existe": true
  }
 }

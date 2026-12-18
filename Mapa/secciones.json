@@ -951,8 +951,71 @@
    "ancla": null,
    "titulo": "Publishing",
    "nivel": 1,
-   "cuerpo": "<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Publicar/index.html: keep them in step -->\n<!-- CLAUDE: translate this chapter from Codicarium/Temas/Publicar/index.html -->\n\n!!!note: This chapter is still being translated\n    Meanwhile, you can read it in Spanish, in the tutorial *Cómo se hace un códice*: [Publicar](https://codicarium.eu/tutorial/Temas/Publicar/index.html).",
-   "huella": "90c04b2aef9e"
+   "cuerpo": "<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Publicar/index.html: keep them in step -->\n<!-- CLAUDE: redo the screenshots (img/panel_publicar.png, img/panel_guardar.png) with the English panel and this codex -->\n\nPublishing a codex means putting it within reach of its readers, who get two things: its **website**, with the pages, the map, the courses and the assistant (all static: any hosting will do), and its **exercise package** ^[If it makes sense for the codex.], which they download to run the code on their computer.\n\nIf it wishes, the codex can become part of a **library of codices**, like the one in the system's portal.\n\nEverything is done from the **Publish** page of the panel, in three steps.\n\n![Figure [fig-publicar]: From the computer to the website: the three steps of the Publish page and where each thing goes: the history, to the repository; the pages, to the website; the code, to the exercise package; and the codex's card, to the portal.](img/del_ordenador_a_la_web.svg)",
+   "huella": "81f3b7cf2ce3"
+  },
+  {
+   "ancla": "before_publishing",
+   "titulo": "Before publishing",
+   "nivel": 2,
+   "cuerpo": "The first step of the page is to see whether it passes a **checklist**: that everything is up to date (nothing out of date in Status, the Review queue empty), that the website is configured (`[web] url` in `libro.toml`, the address where it will be published) and that the exercise package is ready. What is not right, it says, with its link to fix it. Publishing something out of date is a warning, not a block: the author decides.\n\n![Figure [fig-lista-previa]: The checklist of this codex when it did not yet have a website: what is right, in green; what is missing, in red, each with its link or its button to fix it.](img/panel_publicar.png)",
+   "huella": "4fe7a6597edc"
+  },
+  {
+   "ancla": "saving_to_repository",
+   "titulo": "Saving to the repository",
+   "nivel": 2,
+   "cuerpo": "What is published is what is in [git](https://git-scm.com). The second step saves the codex in its repository: it shows which files go in, asks for a message (what has changed and why), and makes the commit and pushes it, after checking that no file carries a secret. (The details, in [The panel and maintenance](../Panel_and_Maintenance/index.html#saving_and_backups).)\n\n![Figure [fig-guardar]: «Save to the repository», on the Publish page of the panel: the branch, what is left to save, push or pull, the warning if there are pieces out of date, and the commit message.](img/panel_guardar.png)\n\nThe first time, the codex's repository has to be connected to one on [GitHub](https://github.com) (or similar): you create it there, empty, and then `git remote add origin <address>` and `git push -u origin main`.",
+   "huella": "86e19c4d2951"
+  },
+  {
+   "ancla": "website",
+   "titulo": "The website",
+   "nivel": 2,
+   "cuerpo": "The third step prepares the **`publicar/`** folder: it copies ONLY what is in git and is meant for the website, and adds the exercise package. This way nothing that is not in the repository can be uploaded by mistake (neither `llm.toml`, nor a stray test file). What is not for the reader is left out: the tools, `_antiguos/`, the working documents, the author's environment, the review notes of the bibliography, and whatever `[web] excluir` says in `libro.toml`.\n\nThen, two ways:\n\n* **[GitHub Pages](https://pages.github.com)**, with a button: the website is pushed to the `gh-pages` branch of the codex's repository and ends up at `https://<user>.github.io/<repository>/`. The first time you have to activate Pages in the repository (Settings → Pages → «Deploy from a branch» → `gh-pages`), and the panel tells you so, with the link. If the codex's repository is private, the website can go to ANOTHER one, public and only for it (`[web] publicar_en`).\n* **Another server**: you upload the CONTENTS of `publicar/` (or the zip you can ask for with it) to any web hosting. It is a static website: it needs nothing on the server.\n\nThe same with commands:\n\n~~~~none\njulia --project=Julia/Servidor herramientas/publicacion/publicar.jl          (prepares publicar/; with --zip, the zip too)\njulia --project=Julia/Servidor herramientas/publicacion/github_pages.jl      (prepares it and pushes it to GitHub Pages)\n~~~~\n\nOn the published website, the [Python](https://www.python.org) and [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) blocks work as on the author's computer; the [Julia](https://julialang.org) ones show their saved outputs, and run when the reader starts the server of their exercise package.",
+   "huella": "71ad91b2ff37"
+  },
+  {
+   "ancla": "exercise_package",
+   "titulo": "The exercise package",
+   "nivel": 2,
+   "cuerpo": "The package is a zip, `descargas/<key>-practicas.zip` (the key is `nombre_clave` in `libro.toml`), which is published with the website, always under the same name: the link in «Start here» does not change. It contains:\n\n* the codex's **environment** (the Julia packages it uses) and the template of `llm.toml`, never one with a key;\n* the **libraries** and the **exercise scripts**, with their data, and the codex's **server**;\n* the launchers, `arrancar.bat` and `arrancar.sh`, a `LEEME.txt` («read me») and the `mis_practicas/` folder («my exercises»), which belongs to the reader and does not come with the updates;\n* the companion servers that say so in `libro.toml`.\n\nIt also carries its **date**: the server tells it to the pages, and if there is a newer package on the website, they warn the reader to download it. Preparing the publication remakes the package when needed (if the libraries, the exercise scripts, the server or the environment changed); by hand, `julia empaquetar.jl` from the codex's root.\n\nBefore announcing it, it is worth **testing it as a reader would**: `herramientas/publicacion/probar_paquete.jl` downloads the published package, unzips it into a temporary folder, starts it and checks that the server responds, that it accepts the codex's website and that it runs code. With `--depot-limpio`, as on a computer where Julia has never been used; with `--julia=1.10`, with the oldest supported version.",
+   "huella": "c51be382a99e"
+  },
+  {
+   "ancla": "exercise_package/codex_on_usb_stick",
+   "titulo": "The codex on a USB stick",
+   "nivel": 3,
+   "cuerpo": "For an environment where nothing can be installed (for example, a classroom of an institution, or a presentation room), `herramientas/usb/preparar_usb.jl <folder>` prepares the package with a portable Julia and all its packages already installed and compiled: plug in the USB stick, `arrancar.bat`, and it works.\n\nWith the `--paginas` option it also carries the whole website, so it does not even need the internet.",
+   "huella": "d5e2bfc37b84"
+  },
+  {
+   "ancla": "codex_as_pdf_and_epub",
+   "titulo": "The codex as PDF and EPUB",
+   "nivel": 2,
+   "cuerpo": "Some readers want the whole codex in one file: to print it, to read it offline or on an e-reader. The system prepares it in two formats, in `descargas/`, next to the package:\n\n* a **PDF**, `descargas/<key>.pdf`, in A4: with a cover, the contents of parts, chapters and sections, each chapter on a new page, the page number at the foot and bookmarks for parts, chapters and sections to move around it;\n* an **EPUB**, `descargas/<key>.epub`, for any e-reader: one chapter after another, with its navigable contents of parts, chapters and sections.\n\nThey come out **as they look on the website**: the task «Prepare the PDF and EPUB of the codex» opens each chapter in Chrome and keeps what it would print: with the numbered blocks, the citations, the figures, the tabs unfolded and the saved outputs of the runnable blocks, without the buttons. The formulas go as SVG (they show in any reader) and the links between chapters lead to the place within the same file. What only lives in the page —running the code, the assistant, the map, the widgets with sliders— is not there; the copy's cover says so and leads to the website. So that they do not weigh more than they should, large images are reduced to what a printed page needs (1400 pixels wide) and recompressed; the interactive figures of the blocks go as images; and an animation, as its first frame.\n\nYou ask for them on the Settings page of the panel, «PDF and EPUB of the codex» (`edicion` in `[web]` of `libro.toml`: `[\"pdf\", \"epub\"]`, one of the two or neither). With that, the codex's front page offers them in «Resources», and the panel's «PDF and EPUB» piece warns when a chapter is newer than they are. There is no need to redo them by hand: preparing the publication redoes them when they are out of date. They need Node and Chrome, like the map's anchors, and a connection: if these are missing, the codex is published without them, with a warning.\n\nFor **a single chapter** nothing is needed: at the foot of each chapter, «🖨 Print» prints it, or saves it as PDF, with the print style of the pages.",
+   "huella": "a4313fce97de"
+  },
+  {
+   "ancla": "in_library_of_codices",
+   "titulo": "In a library of codices",
+   "nivel": 2,
+   "cuerpo": "A library of codices (like the one in the system's portal) does not receive files or have accounts: it is a LIST of cards. A codex's CARD is its `libro.json`, which is published with its website: the title, the author, the description, the licenses, its figures (chapters, concepts, runnable blocks, exercise scripts) and its resources; and its courses come from the register of courses, published next to it. To join:\n\n1. Publish the codex, so that its card is on the internet.\n2. Choose what is shown in the library, on the Settings page of the panel, «Portal card»: its subjects, a few words to find it by, a **cover** image and which libraries it wants to be in (a codex can be in several; with none, the system's). The system can paint one, like that of an old codex, with its initial, its title and its author (`herramientas/imagenes/portada/`).\n3. Ask once in each one: the Publish page says which ones it is already in and leaves the request for the others ready (a form in the repository of each library).\n\nFrom then on, the card brings itself up to date every time the codex is published. How a library is run is told in [A library of codices](../A_Library_of_Codices/index.html).",
+   "huella": "ac15febf90a9"
+  },
+  {
+   "ancla": "citing_codex",
+   "titulo": "Citing the codex",
+   "nivel": 2,
+   "cuerpo": "A published codex can be cited like any book, and the system makes it easy for whoever reads it and for the services that archive it:\n\n* **At the foot of each page**, «❝ How to cite» gives the citation of the codex and, in a chapter, that of the chapter, as text and as BibTeX, ready to copy.\n* **`CITATION.cff`**, at the codex's root, describes it for machines: title, author, edition, website, licenses, keywords and DOI. GitHub reads it («Cite this repository», on the repository's page) and so does Zenodo. It is written by the task «Apply the codex settings» from `libro.toml`: it is not edited by hand, and the panel warns if it is not up to date.\n\nThe data, on the Settings page of the panel, «How to cite»: the author's **surnames** (if not, their whole name except the first word), their **ORCID** if they have one and the codex's **DOI**.\n\nA DOI is a link that does not expire, and it is what many journals and repositories ask for to cite something. [Zenodo](https://zenodo.org), CERN's archive, gives it for free, and keeps a copy of each published version:\n\n1. Log in to Zenodo with your GitHub account and, in «GitHub», activate the codex's PUBLIC repository (if its sources are private, that of its website, which also carries `CITATION.cff`).\n2. On GitHub, create a **release** of the repository, with its tag (for example, the edition). Zenodo archives it and gives it a DOI.\n3. Copy into «DOI of the codex» the one valid for ALL its versions (in Zenodo, «Cite all versions»), apply the settings and publish.\n\nFrom then on, each new release created on GitHub has its own DOI, and the codex's citation always leads to the latest. Without GitHub, you can upload to Zenodo the `publicar.zip` prepared by «Prepare the codex for publishing (publicar/ folder)» (with `--zip`), and each new version, with «New version».",
+   "huella": "dae2d8cbc8a3"
+  },
+  {
+   "ancla": "references",
+   "titulo": "References",
+   "nivel": 2,
+   "cuerpo": "<div class=\"referencias\" data-lecturas=\"\"></div>",
+   "huella": "07eb1baf4ba5"
   }
  ],
  "Languages/index.html": [
