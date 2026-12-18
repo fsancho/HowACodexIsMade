@@ -1,0 +1,320 @@
+{
+ "pagina": "References_and_Images/index.html",
+ "secciones": {
+  "bibliography": {
+   "fecha": "2026-12-18 22:17",
+   "huella": "867a55e48ee2",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "references_and_images.reference_note",
+      "references_and_images.reference_register"
+     ],
+     "correcta": 4,
+     "enunciado": "In a codex written in English, the author adds to a reference the text saying what it contributes, the one shown in «Further reading». Under which field of the register does it go?",
+     "errores": [
+      "The note is a field the system adds, not a standard CSL-JSON field.",
+      "The names of the system's fields do not change with the codex's language.",
+      "The title is part of the reference's data; the note goes in its own field.",
+      ""
+     ],
+     "explicacion": "The fields the system adds to CSL-JSON have Spanish names (`nota`, `revisado`, `url_abierta`), the same in a codex in any language. The note is the optional text saying what the reference contributes.",
+     "id": "d134020d24",
+     "nivel": "aplicar",
+     "opciones": [
+      "`abstract`, the CSL-JSON field for a summary",
+      "`note`, since the codex is in English",
+      "`title`, after the title of the work",
+      "`nota`, as in a codex in any language"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "references_and_images.reference_note",
+      "references_and_images.reference_key"
+     ],
+     "correcta": 4,
+     "enunciado": "A book is recommended in two chapters, for different reasons in each. How should the register reflect that?",
+     "errores": [
+      "Duplicating the entry gives the same work two keys; the per-chapter notes avoid it.",
+      "A single note would show both reasons in both chapters.",
+      "The note exists precisely so that «Further reading» says what the reference contributes.",
+      ""
+     ],
+     "explicacion": "Each work has one entry, with its key, by which it is cited. The notes can be different in each chapter (`notas_por_capitulo`), so each chapter's «Further reading» shows what the reference contributes there.",
+     "id": "7fb2be7657",
+     "nivel": "analizar",
+     "opciones": [
+      "Two entries for the same book, with keys such as `graham1994` and `graham1994b`",
+      "A single `nota` with both reasons, one after the other",
+      "A single entry without a note, and the reason written in each chapter's text",
+      "A single entry, with a different note for each chapter in `notas_por_capitulo`"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "The bibliography"
+  },
+  "bibliography/references_page_of_panel": {
+   "fecha": "2026-12-18 22:17",
+   "huella": "55c989501774",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 3,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "references_and_images.references_page"
+     ],
+     "correcta": 3,
+     "enunciado": "The author has copied the BibTeX of an article from Google Scholar. What is the quickest way to get it into the register?",
+     "errores": [
+      "Citing a key that does not exist is an error the validation reports; it does not create the entry.",
+      "«Complete from the DOI» fills in the missing data from Crossref using a DOI, not BibTeX.",
+      "",
+      "Converting by hand is unnecessary: the page does it when the BibTeX is pasted."
+     ],
+     "explicacion": "On the References page, «Paste BibTeX» accepts the BibTeX given by Google Scholar, DBLP, arXiv or the publishers, converts it automatically and suggests a key. Then the entry can be edited and marked as reviewed.",
+     "id": "7dc4856472",
+     "nivel": "aplicar",
+     "opciones": [
+      "Cite it in a chapter, and the panel creates the entry when saving",
+      "«Complete from the DOI», pasting the BibTeX in the DOI field",
+      "«Paste BibTeX», which converts it automatically and suggests a key",
+      "Convert it to CSL-JSON by hand and add it to `referencias.json`"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "references_and_images.references_page"
+     ],
+     "correcta": 2,
+     "enunciado": "A chapter cites a key that is not in the register. What happens when the References page is saved?",
+     "errores": [
+      "That warning is the opposite case: an entry of the register that no chapter uses.",
+      "",
+      "The validation also looks at the citations in the chapters, to find keys that do not exist.",
+      "The panel validates and warns; it does not invent entries."
+     ],
+     "explicacion": "When saving, the panel validates the register: repeated or malformed keys and citations of keys that do not exist. A chapter citing a missing key is exactly the last case.",
+     "id": "9604438e26",
+     "nivel": "analizar",
+     "opciones": [
+      "The panel reports it as a reference that no chapter uses",
+      "The validation reports it as a citation of a key that does not exist",
+      "Nothing: the panel only checks the entries of the register, not the chapters",
+      "The panel creates the missing entry by itself with the data from Crossref"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "The References page of the panel"
+  },
+  "bibliography/verifying": {
+   "fecha": "2026-12-18 22:18",
+   "huella": "9965857d0210",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 3,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "references_and_images.verify_references"
+     ],
+     "correcta": 2,
+     "enunciado": "A reference to a book has an ISBN but no DOI and no arXiv identifier. Where does «↻ Verify» look it up?",
+     "errores": [
+      "Semantic Scholar is the last resort when there is no identifier and the search by title fails.",
+      "",
+      "The search by title and first author is used only when there is no DOI, arXiv or ISBN.",
+      "arXiv is consulted for references with an arXiv identifier."
+     ],
+     "explicacion": "The verification chooses the source by what the reference has: a DOI goes to Crossref, an arXiv identifier to arXiv and an ISBN to OpenLibrary. The search by title and first author is only for references without any of these identifiers.",
+     "id": "762b9ec771",
+     "nivel": "aplicar",
+     "opciones": [
+      "In Semantic Scholar",
+      "In OpenLibrary, by its ISBN",
+      "In Crossref, by its title and first author",
+      "In arXiv"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "references_and_images.verify_references",
+      "references_and_images.reference_from_memory"
+     ],
+     "correcta": 2,
+     "enunciado": "A reference comes out with «discrepancies» because OpenLibrary does not give its authors as the register does, although the author has the book at hand and the register is right. What should they do?",
+     "errores": [
+      "A discrepancy does not mean the reference is wrong; it means it has to be checked.",
+      "",
+      "The verification only compares; the author's review is what decides.",
+      "The external source can be the one that is wrong; its data are not copied without checking."
+     ],
+     "explicacion": "The verification is an aid: what decides is the author's review. If the check by hand shows the register is right, the author marks it «reviewed», as happens with one of this codex's references.",
+     "id": "3787e01c65",
+     "nivel": "analizar",
+     "opciones": [
+      "Remove the reference, since it could not be verified",
+      "Check it by hand and mark it as reviewed",
+      "Leave it unreviewed: the verification has the last word",
+      "Copy into the register the authors OpenLibrary gives"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Verifying"
+  },
+  "images": {
+   "fecha": "2026-12-18 22:18",
+   "huella": "f34f2d320c82",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "references_and_images.credits_register"
+     ],
+     "correcta": 4,
+     "enunciado": "A chapter uses a photograph by another person, published under a free license. Besides its origin, what does its entry in the register of credits need?",
+     "errores": [
+      "A free license is still a third-party origin, whose author, source and license are recorded.",
+      "The source alone does not say who made it or under which license it can be used.",
+      "The license alone does not record who the author is or where the image comes from.",
+      ""
+     ],
+     "explicacion": "Every image of the codex is in `img/creditos.json` with its origin; if it is third-party, the register also has its author, its source and its license. Those are the data that allow it to be credited properly.",
+     "id": "022cb50c1b",
+     "nivel": "aplicar",
+     "opciones": [
+      "Nothing else, since free images need no credit",
+      "Only the address where it was found",
+      "Only its license, since it is free",
+      "Its author, its source and its license"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "references_and_images.credits_register"
+     ],
+     "correcta": 3,
+     "enunciado": "Which part of an image's entry in the register of credits does the author NOT have to fill in?",
+     "errores": [
+      "The license of a third-party image has to be stated by the author, from its source.",
+      "The origin is a fact about the image that the author states.",
+      "",
+      "What to do with the image is the author's decision."
+     ],
+     "explicacion": "Where an image is used, and its context, is filled in by the inventory as it goes through the pages. The origin, the action and, for third-party images, the author, source and license are data only the author can state.",
+     "id": "317ba8563b",
+     "nivel": "analizar",
+     "opciones": [
+      "The license, when the image is third-party",
+      "Its origin (own, third-party with a free license…)",
+      "Where it is used, which the inventory fills in by itself",
+      "The action to take with it (keep, attribute, replace…)"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Images"
+  },
+  "images/how_image_comes_in": {
+   "fecha": "2026-12-18 22:18",
+   "huella": "7bf93ce49508",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 3,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "references_and_images.image_inventory",
+      "references_and_images.classify_images"
+     ],
+     "correcta": 1,
+     "enunciado": "The author copies an image by hand into a chapter's `img/` folder and uses it in the page, without the image button. How does it reach the register of credits?",
+     "errores": [
+      "",
+      "The button registers the image it places; images copied by hand are found by the inventory.",
+      "The inventory exists precisely to catch the images copied by hand.",
+      "A model can only pre-classify, as a guide; the author decides."
+     ],
+     "explicacion": "The inventory (also in «Bring up to date») goes through the pages and notes the new images copied by hand, with their context. Then the author classifies the missing ones on the Images page («✓ Save as reviewed»).",
+     "id": "79fe528b3a",
+     "nivel": "aplicar",
+     "opciones": [
+      "The image inventory notes it with its context, and then it is classified on the Images page",
+      "The image button registers it the next time the chapter is opened in Write",
+      "It never does: only images placed with the button are registered",
+      "A language model classifies it and it is saved as reviewed"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "references_and_images.image_button",
+      "references_and_images.classify_images"
+     ],
+     "correcta": 1,
+     "enunciado": "Why is an image placed with the image button of Write already noted as reviewed, while a pre-classified one is not?",
+     "errores": [
+      "",
+      "The button notes what the author says; it does not check licenses.",
+      "Pre-classified images are marked as reviewed once the author decides on the Images page.",
+      "The folder where it is saved is not what makes it reviewed: it is who states its data."
+     ],
+     "explicacion": "With the button, the author states whose the image is, where it comes from and under which license: it is their statement, so it is noted as reviewed. A pre-classification is a model's proposal, only a guide, and the author decides on the Images page.",
+     "id": "a983f638af",
+     "nivel": "analizar",
+     "opciones": [
+      "Because the button's data are the author's own statement, and the pre-classification is only a model's guide",
+      "Because the button checks the license on the internet before saving the image",
+      "Because pre-classified images come from elsewhere and can never be marked as reviewed",
+      "Because the button saves the image in `img/`, and only images there count as reviewed"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "How an image comes in"
+  }
+ }
+}

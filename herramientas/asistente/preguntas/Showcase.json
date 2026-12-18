@@ -1,0 +1,282 @@
+{
+ "pagina": "Showcase/index.html",
+ "secciones": {
+  "blocks": {
+   "fecha": "2026-12-18 22:18",
+   "huella": "04607051efa7",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "writing_a_chapter.numbered_block"
+     ],
+     "correcta": 3,
+     "enunciado": "A chapter begins with three blocks, in this order: `!!!definition:# Triangular number`, `!!!theorem:# Gauss's formula` and `!!!definition:# Square number`. What number does the page give to the third block?",
+     "errores": [
+      "A block of another type does not restart the counter of the definitions.",
+      "It uses a single counter for all types, but each type has its own.",
+      "",
+      "Every block with `#` is numbered, not only the first one of its type."
+     ],
+     "explicacion": "With `#`, blocks are numbered automatically, each type with its own counter. The theorem does not count among the definitions, so the second definition of the chapter is Definition 2.",
+     "id": "6723c7dc5a",
+     "nivel": "aplicar",
+     "opciones": [
+      "Definition 1, since numbering starts again after a block of another type",
+      "Definition 3, since it is the third numbered block of the chapter",
+      "Definition 2, since definitions and theorems have separate counters",
+      "None, since only the first block of each type is numbered"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "writing_a_chapter.numbered_block"
+     ],
+     "correcta": 1,
+     "enunciado": "A chapter contains `!!!theorem:#gauss Formula for the triangular numbers`. In a later paragraph, the author wants to write «as Theorem N says», with the type and the number kept right even if blocks are reordered. What should she write?",
+     "errores": [
+      "",
+      "Numbers are never written by hand: they would be wrong after reordering.",
+      "`!!!theorem:#gauss` opens a new block; it does not cite one.",
+      "`[[##gauss]]` gives only the number, without the type."
+     ],
+     "explicacion": "A block with a label after `#` is cited with `[[#label]]`, which writes its type and number («Theorem 1»); `[[##label]]` writes only the number. Since numbers are never written by hand, the citation follows the block if the numbering changes.",
+     "id": "3a10fd696c",
+     "nivel": "aplicar",
+     "opciones": [
+      "«as [[#gauss]] says», which gives the type and the number",
+      "«as Theorem 1 says», with the current number written by hand",
+      "«as !!!theorem:#gauss says», repeating the label of the block",
+      "«as [[##gauss]] says», which gives the type and the number"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Blocks"
+  },
+  "code": {
+   "fecha": "2026-12-18 22:18",
+   "huella": "60f1e40e9acc",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "codigo": "[sum_up_to(n) for n in 1:4]",
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "checked by running it (it gives [1, 3, 6, 10])",
+     "conceptos": [
+      "running_the_code.runnable_block"
+     ],
+     "correcta": 4,
+     "enunciado": "With the book's library loaded, a reader edits the runnable block and runs it with the codex server. What value does the page show under the block?",
+     "errores": [
+      "It takes each $n$ itself, not the sum of the first $n$ numbers.",
+      "It computes squares $n^2$ instead of the sums $T_n$.",
+      "It stops each sum at $n - 1$, as if `1:n` did not include `n`.",
+      ""
+     ],
+     "explicacion": "`sum_up_to(n)` adds $1 + 2 + \\dots + n$, that is, the triangular number $T_n$. For $n = 1, \\dots, 4$ this gives 1, 3, 6 and 10, and the page shows the value of the last line, the whole vector.",
+     "id": "076d724f7a",
+     "nivel": "aplicar",
+     "opciones": [
+      "[1, 2, 3, 4]",
+      "[1, 4, 9, 16]",
+      "[0, 1, 3, 6]",
+      "[1, 3, 6, 10]"
+     ],
+     "revisado": true,
+     "tipo": "codigo"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "runnable_code.console_mode"
+     ],
+     "correcta": 1,
+     "enunciado": "A block contains the two lines `t = sum_up_to(100)` and `t == 100 * 101 ÷ 2`. What does the page show after running it as `~~~~ Julia live repl`, compared with `~~~~ Julia live`?",
+     "errores": [
+      "",
+      "It overlooks that console mode shows the result of every expression.",
+      "The results come in the order of the expressions, and a normal block shows only the last value.",
+      "Console mode shows every expression's result, not only the first one."
+     ],
+     "explicacion": "In console mode the block runs expression by expression, each one with its result, as in the Julia console: first 5050 and then `true`. A normal runnable block shows what it prints and the value of its last line, which is `true`.",
+     "id": "ec130a580e",
+     "nivel": "analizar",
+     "opciones": [
+      "With `repl`, `5050` and then `true`; with `live`, only `true`",
+      "The same in both modes: only `true`, the value of the last line",
+      "With `repl`, `true` and then `5050`; with `live`, both values too",
+      "With `repl`, only `5050`; with `live`, only `true`"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "running_the_code.live_canvas",
+      "running_the_code.page_session"
+     ],
+     "correcta": 2,
+     "enunciado": "The JavaScript block that draws the pulsing triangular numbers on a `canvas` is written between braces `{ … }`. Why?",
+     "errores": [
+      "`canvas` is available to any JavaScript block; the braces are about names.",
+      "",
+      "The braces have nothing to do with the mouse; they only make the names local.",
+      "JavaScript blocks always run in the browser, with or without braces."
+     ],
+     "explicacion": "The blocks of a page share a session, so a name such as `g` defined at the top level could be redefined by another block, and the animation would then draw on that block's canvas. Between braces, the block's names are its own.",
+     "id": "b3ec548955",
+     "nivel": "analizar",
+     "opciones": [
+      "Because `canvas(width, height)` only works inside a block between braces",
+      "So that its names are its own and another block redefining `g` does not take the drawing",
+      "So that the animation stops when the reader leaves the canvas with the mouse",
+      "So that the block runs in the browser instead of on the codex server"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Code"
+  },
+  "figures_and_diagrams": {
+   "fecha": "2026-12-18 22:18",
+   "huella": "9b0d293a8edd",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "writing_a_chapter.character_diagram"
+     ],
+     "correcta": 4,
+     "enunciado": "An author draws some boxes and arrows with characters (`+`, `-`, `|`, `>`) inside a block of three backticks. What makes markdeep turn them into a drawing?",
+     "errores": [
+      "`none` shows the block as plain text, as in the example of the embedded page tag.",
+      "Indentation is how a block's content goes inside a `!!!` block, not how a diagram is made.",
+      "A caption numbers a figure; it does not turn characters into a drawing.",
+      ""
+     ],
+     "explicacion": "A simple diagram is drawn with characters in a block of three backticks with the word `diagram`, and markdeep turns it into a drawing.",
+     "id": "758096070a",
+     "nivel": "aplicar",
+     "opciones": [
+      "Writing the word `none` right after the three backticks",
+      "Indenting the block four spaces, like the content of a `!!!` block",
+      "Adding a caption `Figure [label]: …` right below the block",
+      "Writing the word `diagram` right after the three backticks"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "reading_a_codex.embedded_page"
+     ],
+     "correcta": 4,
+     "enunciado": "A chapter has an embedded simulator with `data-sobre-imagen`, followed by an image. What does the reader see when she opens the chapter, before pressing anything?",
+     "errores": [
+      "An embedded page is never loaded before its button is pressed.",
+      "It is not loaded in the background, and the image takes its place instead of going below it.",
+      "The image is what is shown before, as the poster, not after.",
+      ""
+     ],
+     "explicacion": "An embedded page is not loaded until its button is pressed. With `data-sobre-imagen` it takes the place of the image that follows it, which acts as its poster in the meantime.",
+     "id": "c722526442",
+     "nivel": "analizar",
+     "opciones": [
+      "The simulator already running, with the image hidden behind it",
+      "The simulator loaded in the background, and the image shown below it as a caption",
+      "Only the button, since the image is shown after the simulator closes",
+      "The image, acting as its poster; the simulator is loaded only when its button is pressed"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Figures and diagrams"
+  },
+  "tabs": {
+   "fecha": "2026-12-18 22:18",
+   "huella": "8f7709613c82",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "reading_a_codex.synced_tabs",
+      "writing_a_chapter.tabs"
+     ],
+     "correcta": 4,
+     "enunciado": "A page has a `:::tabs` block with the tabs «With the formula» and «Adding up», and two `:::tabs synced` blocks, each with the tabs «Python» and «Julia». The reader chooses «Julia» in the first synced block. What changes?",
+     "errores": [
+      "Only synced blocks with a «Julia» tab change; the others are not affected or hidden.",
+      "Only blocks without `synced` are independent.",
+      "Synchronisation goes by the title of the tab, not by its position, and only among synced blocks.",
+      ""
+     ],
+     "explicacion": "In synced blocks, choosing a tab chooses the one with the same title in the other synced blocks of the page (and the browser remembers it in other pages). A block without the word `synced` is independent, so it does not change.",
+     "id": "9360f1f386",
+     "nivel": "analizar",
+     "opciones": [
+      "Every block of the page switches to «Julia», and the `:::tabs` block is hidden",
+      "Only that block changes: every tabs block of a page is independent",
+      "The other synced block and the `:::tabs` block both switch to their second tab",
+      "The other synced block switches to «Julia», and the `:::tabs` block stays as it was"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "reading_a_codex.synced_tabs"
+     ],
+     "correcta": 4,
+     "enunciado": "An author shows each code fragment of her codex in Python and in Julia, in tabs. She wants a reader who chooses Python once to find Python chosen in the other blocks and in other pages. How should she write the tabs?",
+     "errores": [
+      "Without `synced`, each block is independent, even with the same titles.",
+      "The choice is made in any synced block, matching titles; there is no special block on the front page.",
+      "Synchronisation goes by title: different titles would not match each other.",
+      ""
+     ],
+     "explicacion": "With `:::tabs synced`, choosing a tab chooses the one with the same title in the other synced blocks, and the browser remembers it in other pages. So the blocks must be synced and use the same tab titles.",
+     "id": "1632f5b71f",
+     "nivel": "aplicar",
+     "opciones": [
+      "As `:::tabs` with the same titles «Python» and «Julia» in every block",
+      "As a single `:::tabs synced` block on the front page, which sets the choice for the codex",
+      "As `:::tabs synced` with titles that describe each fragment, such as «Sum in Python»",
+      "As `:::tabs synced` with the same titles «Python» and «Julia» in every block"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Tabs"
+  }
+ }
+}

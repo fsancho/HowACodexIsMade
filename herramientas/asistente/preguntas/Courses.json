@@ -1,0 +1,192 @@
+{
+ "pagina": "Courses/index.html",
+ "secciones": {
+  "course": {
+   "fecha": "2026-12-18 22:16",
+   "huella": "063d4f2c9e54",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "courses.course_path"
+     ],
+     "correcta": 1,
+     "enunciado": "A course's path has the groups «Before you start» (`reading_a_codex`, `running_the_code`) and «Writing» (`creating_a_codex`). The author then moves the chapter `running_the_code` to another place in the codex's contents. What happens to the course's path?",
+     "errores": [
+      "",
+      "The unit identifier does not change, so the chapter is still found.",
+      "`curso.json` stores identifiers, not numbers.",
+      "The path has its own order of groups and chapters, independent of the contents."
+     ],
+     "explicacion": "A course's path is the subject's own order of chapters, and the chapters are named by their unit identifier, which does not change when the contents are reordered. So the course is not affected.",
+     "id": "363d2778d7",
+     "nivel": "aplicar",
+     "opciones": [
+      "It is unchanged: chapters are named by their unit identifier and the course keeps its own order.",
+      "It loses `running_the_code`, which has to be added again on the Courses page.",
+      "The panel renumbers the chapters stored in `curso.json` to match the contents.",
+      "It follows the contents, so `running_the_code` moves to its new place there."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "courses.course_details"
+     ],
+     "correcta": 2,
+     "enunciado": "A codex has two courses: one with status `en curso` («running») and another one with status `en preparación` («in preparation»). Which of them appear on the codex's front page, under its title?",
+     "errores": [
+      "A course in preparation is not the one that appears on the front page.",
+      "",
+      "The running courses do appear on the front page.",
+      "The front page shows the running courses, not all of them."
+     ],
+     "explicacion": "The status is one of a course's details, and the courses whose status is `en curso` («running») are the ones that appear on the front page, under the codex's title.",
+     "id": "2004123501",
+     "nivel": "analizar",
+     "opciones": [
+      "Only the one `en preparación`, announced as coming soon.",
+      "Only the one `en curso`.",
+      "Neither: courses are only reached from the panel.",
+      "Both, each one with its status next to it."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "A course"
+  },
+  "what_student_sees": {
+   "fecha": "2026-12-18 22:16",
+   "huella": "cdf2496a7ef6",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "courses.course_navigation"
+     ],
+     "correcta": 4,
+     "enunciado": "A course's path has, in this order, the chapters C, A and F, while the codex's contents order them A, B, C, D, E, F. A student enters chapter F from the course page. Where does the «next» link of F lead?",
+     "errores": [
+      "The first chapter of the contents is irrelevant when browsing from a course.",
+      "The path does not wrap around: its ends lead to the course page.",
+      "The links follow the course's path, not the codex's order.",
+      ""
+     ],
+     "explicacion": "When entering from a course, the previous and next links follow the order of the course's path, not that of the codex, and the ends lead to the course page. F is the last chapter of the path, so «next» goes to the course page.",
+     "id": "5b9883d7ca",
+     "nivel": "aplicar",
+     "opciones": [
+      "To chapter A, the first one of the contents.",
+      "To chapter C, starting the path again.",
+      "To the next chapter in the codex after F.",
+      "To the course page, because F is the end of the path."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "courses.course_navigation"
+     ],
+     "correcta": 1,
+     "enunciado": "A course removes one section of a chapter. A student of that course opens the chapter from the course page. How does that section appear to them?",
+     "errores": [
+      "",
+      "It is not hidden from the text: it is dimmed in both the text and the contents.",
+      "Removed sections are visible to every student, dimmed; there is no special mode for them.",
+      "The section is still there and can be read."
+     ],
+     "explicacion": "The sections a course removes are shown dimmed, with the notice «Not part of …», in the text and in the page's contents. They are still there, so a student who wants to can read them.",
+     "id": "a7d6d58127",
+     "nivel": "analizar",
+     "opciones": [
+      "Dimmed, with the notice «Not part of …», and still readable.",
+      "Hidden from the text, but still listed in the page's contents.",
+      "Visible only with `?autor` in the address.",
+      "Hidden from the text and from the contents: the student cannot read it."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "What the student sees"
+  },
+  "removing_sections": {
+   "fecha": "2026-12-18 22:16",
+   "huella": "5e98018c8de0",
+   "juez": "claude-opus-5-5",
+   "modelo": "claude-opus-5-5",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "courses.removed_sections"
+     ],
+     "correcta": 1,
+     "enunciado": "A course puts in its `sin` field only the anchor of the section `## Heuristics` of a chapter, which has three `###` subsections. What does the course remove?",
+     "errores": [
+      "",
+      "`sin` removes sections; a whole chapter is removed by taking it out of the path.",
+      "The subsections do not need to be listed: they go with their section.",
+      "Removing a section also removes its subsections."
+     ],
+     "explicacion": "The `sin` field holds the anchors of the sections or subsections a course removes, and removing a section removes its subsections too. A whole chapter is removed by taking it out of the path, not with `sin`.",
+     "id": "904db80947",
+     "nivel": "aplicar",
+     "opciones": [
+      "The section `## Heuristics` together with its three subsections.",
+      "The whole chapter, which then has to be taken out of the path.",
+      "Nothing until the three subsections are also listed in `sin`.",
+      "Only the text under `## Heuristics` before its first subsection."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
+     "conceptos": [
+      "courses.removed_prerequisite_warning",
+      "courses.removed_sections"
+     ],
+     "correcta": 3,
+     "enunciado": "A course removes section S, the only one where concept K is explained. In the concept map, section T (included) has K as a `recomendable` («recommended») requirement, and section U (included) has K as a `necesario` («necessary») one. For which sections does the panel warn?",
+     "errores": [
+      "The warning is only for `necesario` requirements, not `recomendable` ones.",
+      "The warning is about removed sections whose concepts are needed by included ones.",
+      "",
+      "It is the other way round: the necessary requirement is the one that warns."
+     ],
+     "explicacion": "The panel warns if an included section needs a concept, as a `necesario` requirement, that is only explained in a removed section. U needs K and K is only in S, which is removed; T only recommends it.",
+     "id": "20a83df0ff",
+     "nivel": "analizar",
+     "opciones": [
+      "For both T and U, since both depend on K.",
+      "For neither: the panel only warns when a whole chapter is removed.",
+      "Only for U.",
+      "Only for T."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Removing sections"
+  }
+ }
+}
