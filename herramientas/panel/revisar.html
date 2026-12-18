@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display&display=swap">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-t>Revisiones</title>
+<style>
+  /* La BANDEJA DE REVISIÓN (PLAN_PANEL.md, fase 5): todo lo pendiente, en una cola, con las mismas acciones */
+  :root { --acento: #1d3a5f; --acento-suave: #b9c4d2; --enlace: #1d5a8e; --gris: #777; --borde: #e1e3e8;
+          --ok: #2e7d32; --ok-fondo: #eaf5eb; --ambar: #b7791f; --ambar-fondo: #fdf3e0; --revisar: #5b4b9a; --revisar-fondo: #efecf8;
+          --rojo: #c0392b; --rojo-fondo: #fbe9e7; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Palatino, Georgia, 'Times New Roman', serif; background: #fff; color: #333; }
+  header { border-bottom: 1px solid #ddd; padding: .7em 1.2em; display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap; }
+  header h1 { margin: 0; font-family: 'Playfair Display', Georgia, serif; font-size: 1.45em; font-weight: normal; color: var(--acento); }
+  header a { color: var(--acento); }
+  main { padding: 1em 1.2em; max-width: 980px; margin: 0 auto; }
+  .nota { font-size: .85em; color: var(--gris); }
+  button { font-family: inherit; font-size: .9em; padding: .3em .85em; border: 1px solid var(--acento); background: var(--acento);
+           color: #fff; border-radius: 4px; cursor: pointer; }
+  button.sec { background: #fff; color: var(--acento); }
+  button.peligro { background: #fff; color: var(--rojo); border-color: #e3a49c; }
+  button:disabled { opacity: .45; cursor: default; }
+  .tipos { display: flex; gap: .4em; flex-wrap: wrap; margin: .6em 0; }
+  .tipos button { font-size: .85em; }
+  .tipos button.activo { outline: 2px solid var(--ambar); }
+  .tipos .n { display: inline-block; min-width: 1.4em; padding: 0 .35em; margin-left: .3em; border-radius: 9px; background: var(--revisar-fondo); color: var(--revisar); font-size: .85em; }
+  .nav { display: flex; gap: .5em; align-items: center; margin: .8em 0 .4em; }
+  .nav .cuenta { color: var(--acento); }
+  .tarjeta { border: 1px solid var(--borde); border-left: 4px solid var(--revisar); border-radius: 6px; padding: .8em 1em; }
+  .tarjeta.error { border-left-color: var(--rojo); }
+  .tarjeta.desfasada { border-left-color: var(--ambar); }
+  .tarjeta h2 { margin: .1em 0 .2em; font-size: 1.15em; color: #222; }
+  .tipo-et { font-size: .75em; font-variant: small-caps; letter-spacing: .05em; color: var(--acento); }
+  .motivo { display: inline-block; font-size: .78em; padding: .05em .55em; border-radius: 9px; background: var(--revisar-fondo); color: var(--revisar); }
+  .tarjeta.error .motivo { background: var(--rojo-fondo); color: var(--rojo); }
+  .tarjeta.desfasada .motivo { background: var(--ambar-fondo); color: var(--ambar); }
+  .contenido { margin: .8em 0; line-height: 1.5; }
+  .contenido p { margin: .4em 0; }
+  .contenido .rotulo { font-size: .78em; font-variant: small-caps; letter-spacing: .04em; color: var(--acento); margin-top: .7em; }
+  .contenido ol.opciones { padding-left: 1.6em; }
+  .contenido ol.opciones li.correcta { color: var(--ok); font-weight: bold; }
+  .contenido pre { background: #f5f7fa; border: 1px solid var(--borde); border-radius: 4px; padding: .5em .7em; overflow-x: auto; font-size: .85em; }
+  .contenido .comprobacion { font-size: .85em; background: #fffaf0; border-radius: 4px; padding: .3em .6em; }
+  .contenido img { max-width: 100%; max-height: 320px; border: 1px solid var(--borde); }
+  .contenido dl { display: grid; grid-template-columns: 9em 1fr; gap: .2em .8em; font-size: .9em; }
+  .contenido dt { color: var(--gris); }
+  .acciones { display: flex; gap: .5em; align-items: center; flex-wrap: wrap; margin-top: .6em; }
+  .teclas { font-size: .78em; color: var(--gris); margin-left: auto; }
+  kbd { font-family: Consolas, monospace; font-size: .9em; border: 1px solid #ccd; border-radius: 3px; padding: 0 .3em; background: #f7f8fa; }
+  .hechos { margin-top: 1.2em; font-size: .85em; color: var(--gris); }
+  .hechos li { margin: .2em 0; }
+  .hechos button { font-size: .8em; padding: .05em .5em; }
+  .vacia { text-align: center; padding: 2.5em 1em; color: var(--ok); }
+  .contenido textarea { width: 100%; box-sizing: border-box; font: inherit; padding: .4em; }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-t>Revisiones</h1>
+  <span class="nota" id="resumen"></span>
+  <script src="/nav.js"></script>
+</header>
+<main>
+  <p class="nota" data-t>Todo lo que espera tu revisión, de todos los registros, en una sola cola: lo que ha propuesto un modelo de lenguaje
+  (preguntas, resúmenes, textos de enlace) y las entradas sin revisar de las referencias y las imágenes. Lo frecuente se hace aquí
+  —leer y marcar como revisado, o quitar una pregunta—; para cambiar algo, «Editar →» abre su editor de siempre en ese elemento.</p>
+  <div class="tipos" id="tipos"></div>
+  <div id="zona"></div>
+  <div class="hechos" id="hechos"></div>
+</main>
+
+<script>
+'use strict';
+var t = CODICE_IDIOMA.t, tn = CODICE_IDIOMA.tn;
+const CLAVE = '__CLAVE__';
+const api = (ruta, datos) => fetch('/api/' + ruta, datos === undefined ? {headers: {'X-Panel-Clave': CLAVE}} :
+  {method: 'POST', headers: {'X-Panel-Clave': CLAVE, 'Content-Type': 'application/json'}, body: JSON.stringify(datos)}).then(r => r.json());
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const $ = id => document.getElementById(id);
+
+let B = {elementos: [], cuentas: {}, tipos: {}}, filtro = new URLSearchParams(location.search).get('tipo') || '', k = 0, hechos = [];   // (?tipo=pregunta… desde el estado del códice)
+const lista = () => B.elementos.filter(x => !filtro || x.tipo === filtro);
+
+// ── Lo que se ve de cada tipo (sin MathJax: las fórmulas, tal cual entre $) ──
+const ROTULOS = {acceso: t('acceso'), nota: t('nota'), tipo: t('tipo'), origen: t('origen'), autor: t('autor'), fuente: t('fuente'),
+                 licencia: t('licencia'), accion: t('accion')};   // (los nombres de los campos que se ven; los demás, tal cual)
+const parrafos = x => String(x || '').split(/\n\s*\n/).map(p => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
+const CONTENIDO = {
+  pregunta: (p, x) => `${parrafos(p.enunciado)}${p.codigo ? '<pre>' + esc(p.codigo) + '</pre>' : ''}
+    ${p.opciones ? '<ol class="opciones" type="A">' + p.opciones.map((o, i) => `<li class="${i + 1 === p.correcta ? 'correcta' : ''}">${esc(o)}${p.errores && p.errores[i] ? ' <span class="nota">— ' + esc(p.errores[i]) + '</span>' : ''}</li>`).join('') + '</ol>' : ''}
+    ${p.respuesta !== undefined ? t('<p><b>Respuesta:</b> {respuesta} <span class="nota">(tolerancia {tolerancia})</span></p>', {respuesta: esc(p.respuesta), tolerancia: esc(p.tolerancia)}) : ''}
+    <div class="rotulo">${t('Explicación')}</div>${parrafos(p.explicacion)}
+    ${x.nota ? `<p class="comprobacion">${t('Comprobación automática: {nota}', {nota: esc(x.nota)})}</p>` : ''}`,
+  resumen: c => `<div class="rotulo">${t('Resumen')}</div>${parrafos(c.texto)}
+    <div class="rotulo">${t('Descripción en el mapa')}</div><p class="nota">${esc(c.descripcion)}</p>
+    ${c.enlace ? `<p class="nota">${t('Sale de {enlace}', {enlace: `<a href="/libro/${esc(c.enlace)}" target="_blank">${esc(c.seccion || t('su sección'))} ↗</a>`})}</p>` : ''}`,
+  pegamento: c => `<div class="rotulo">${t('Introducción')}</div>${parrafos(c.introduccion)}
+    ${Object.keys(c.transiciones || {}).sort((a, b) => a - b).map(n => `<div class="rotulo">${t('Transición {n}', {n: esc(n)})}</div>${parrafos(c.transiciones[n])}`).join('')}
+    <div class="rotulo">${t('Cierre')}</div>${parrafos(c.cierre)}
+    <p class="nota"><a href="${esc(c.curso)}" target="_blank">${t('Ver el curso con estos textos ↗')}</a></p>`,
+  referencia: (r, x) => {
+    const autores = (r.author || []).map(a => a.literal || [a.given, a.family].filter(Boolean).join(' ')).join(', ');
+    const anio = r.issued && r.issued['date-parts'] ? r.issued['date-parts'][0][0] : '';
+    const v = x.verificacion || {};
+    return `<p>${esc(autores)} (${esc(anio)}). <i>${esc(r.title)}</i>${r['container-title'] ? '. ' + esc(r['container-title']) : ''}${r.publisher ? '. ' + esc(r.publisher) : ''}.</p>
+      <dl>${['DOI', 'ISBN', 'URL', 'acceso', 'nota'].filter(c => r[c]).map(c => `<dt>${ROTULOS[c] || c}</dt><dd>${esc(r[c])}</dd>`).join('')}
+      ${v.estado ? `<dt>${t('verificación')}</dt><dd>${esc(v.estado)}${v.fuente ? ' (' + esc(v.fuente) + ')' : ''}</dd>` : ''}</dl>`;
+  },
+  concepto: c => c.es_concepto ? `<p>${esc(c.descripcion)}</p>
+    <dl><dt>id</dt><dd><code>${esc(c.id)}</code></dd>
+      ${(c.alias || []).length ? `<dt>${t('alias')}</dt><dd>${c.alias.map(esc).join(', ')}</dd>` : ''}
+      ${(c.codigo || []).length ? `<dt>${t('en la librería')}</dt><dd>${c.codigo.map(x => '<code>' + esc(x) + '</code>').join(', ')}</dd>` : ''}</dl>
+    <div class="rotulo">${t('Requisitos directos')}</div>
+    ${(c.requisitos || []).length ? '<ul>' + c.requisitos.map(r => `<li><b>${esc(r.nombre)}</b> <span class="nota">(${r.propuesto ? t('{id}, también propuesto', {id: esc(r.id)}) : esc(r.id)})</span> · ${esc(r.fuerza)}: ${esc(r.por_que)}</li>`).join('') + '</ul>'
+      : '<p class="nota">' + t('Ninguno.') + '</p>'}
+    ${(c.avisos || []).length ? `<p class="comprobacion">${c.avisos.map(esc).join('<br>')}</p>` : ''}
+    ${(c.ya_no_estan || []).length ? `<p class="comprobacion">${t('En esta sección, el modelo ya no ve: {lista}', {lista: c.ya_no_estan.map(esc).join(', ')})}</p>` : ''}
+    <p class="nota">${t('Al aceptarlo pasa a <code>Mapa/conceptos.json</code> (con los requisitos que ya estén en el mapa); para retocarlo después, edita ese fichero.')} <a href="${esc(c.enlace)}" target="_blank">${t('Su sección ↗')}</a></p>`
+    : `<p>${t('La sección «{seccion}» {rol} el concepto <b>{nombre}</b> (<code>{id}</code>), que se define en otro sitio.', {seccion: esc(c.seccion), rol: esc(c.rol || t('usa')), nombre: esc(c.nombre), id: esc(c.id)})}</p>
+    <p class="nota">${t('Al aceptarla se añade a sus apariciones en el mapa.')} <a href="${esc(c.enlace)}" target="_blank">${t('La sección ↗')}</a></p>`,
+  traduccion: c => `<div class="rotulo">${t('Original (español)')}</div><p><code>${esc(c.original)}</code></p>
+    ${c.plural
+      ? `<div class="rotulo">${t('Propuesta, para uno (n = 1)')}</div><textarea id="trad-one" rows="2">${esc(c.propuesta.one)}</textarea>
+         <div class="rotulo">${t('Propuesta, para varios')}</div><textarea id="trad-other" rows="2">${esc(c.propuesta.other)}</textarea>`
+      : `<div class="rotulo">${t('Propuesta ({idioma})', {idioma: esc(c.idioma)})}</div><textarea id="trad" rows="3">${esc(c.propuesta)}</textarea>`}
+    <p class="nota">${t('Puedes retocarla aquí antes de aceptarla. Tiene que llevar los mismos huecos entre llaves que el original.')}</p>`,
+  diapositivas: c => `${(c.avisos || []).length ? `<p class="comprobacion">${c.avisos.map(esc).join('<br>')}</p>` : ''}
+    <div class="rotulo">${t('Diapositivas propuestas (en el formato de una presentación)')}</div>
+    <textarea id="diapos" rows="18" spellcheck="false" style="font-family: monospace; width: 100%">${esc(c.texto)}</textarea>
+    <p class="nota">${c.existe ? t('Al aceptarlas se añaden a {enlace}, en el orden de las secciones.', {enlace: `<a href="${esc(c.presentacion)}" target="_blank">${t('la presentación del capítulo')} ↗</a>`})
+                              : t('Al aceptarlas se crea la presentación del capítulo (<code>presentacion.html</code>) con ellas.')}
+      ${t('Puedes retocarlas aquí antes. «[[> #etiqueta]]» trae un bloque del capítulo; «!!!notas», lo que ve solo el ponente.')}
+      <a href="${esc(c.enlace)}" target="_blank">${t('La sección ↗')}</a></p>`,
+  pieza: c => `${(c.errores || []).length ? `<p class="comprobacion">${c.errores.map(e => '✗ ' + esc(e)).join('<br>')}</p>` : ''}
+    ${(c.avisos || []).length ? `<p class="comprobacion">${c.avisos.map(e => '⚠ ' + esc(e)).join('<br>')}</p>` : ''}
+    ${c.a_partir ? `<p class="nota">${t('A partir de: {texto}', {texto: esc(c.a_partir)})}</p>` : ''}
+    <div class="rotulo">${t('Así la ve el lector (pruébala)')}</div>
+    <iframe id="pieza-vista" sandbox="allow-scripts" srcdoc="${esc(paginaPieza(c, c.linea, c.codigo))}"
+      style="width: 100%; height: 560px; border: 1px solid #ddd; border-radius: 4px; background: #fff"></iframe>
+    <p id="pieza-errores" class="comprobacion" hidden style="white-space: pre-line"></p>
+    <div class="rotulo">${t('Su línea (va al final de su sección del capítulo)')}</div>
+    <textarea id="pieza-linea" rows="2" spellcheck="false" style="font-family: monospace; width: 100%">${esc(c.linea)}</textarea>
+    ${c.codigo != null ? `<div class="rotulo">${t('El código de la pieza propia (va a md/libro/piezas/ y a [web] scripts de libro.toml)')}</div>
+    <textarea id="pieza-codigo" rows="18" spellcheck="false" style="font-family: monospace; width: 100%">${esc(c.codigo)}</textarea>` : ''}
+    <p class="nota"><button class="sec" onclick="probarPieza()">${t('⟳ Probar con los cambios')}</button>
+      ${t('Puedes retocar la línea (y el código) y probarla aquí antes de aceptarla.')}</p>`,
+  imagen: (e, x) => `<p><img src="/imagen?ruta=${encodeURIComponent(x.clave)}" alt=""></p>
+    <dl>${['tipo', 'origen', 'autor', 'fuente', 'licencia', 'accion', 'nota'].filter(c => e[c]).map(c => `<dt>${ROTULOS[c] || c}</dt><dd>${esc(e[c])}</dd>`).join('')}
+    ${(e.paginas || []).length ? `<dt>${t('páginas')}</dt><dd>${e.paginas.map(esc).join(', ')}</dd>` : ''}</dl>`,
+};
+
+// (la página de prueba de una pieza propuesta: como un capítulo con solo su línea; su código, si es propia, en cuanto
+//  existe la librería de piezas. En un iframe aislado —sandbox, sin allow-same-origin—: no llega al panel)
+//  (aislada, no tiene localStorage: uno en memoria, para que la página no se pare; sus errores, a la tarjeta)
+const AISLADA = `<script>window.onerror = function (m, f, l) { parent.postMessage({piezaError: m + (l ? ' (' + l + ')' : '')}, '*'); };
+(function () { try { window.localStorage.length; } catch (e) {
+  var M = function () { var d = {}; return {getItem: function (k) { return k in d ? d[k] : null; }, setItem: function (k, v) { d[k] = String(v); },
+    removeItem: function (k) { delete d[k]; }, clear: function () { d = {}; }, key: function (i) { return Object.keys(d)[i] || null; },
+    get length() { return Object.keys(d).length; }}; };
+  Object.defineProperty(window, 'localStorage', {value: M(), configurable: true});
+  Object.defineProperty(window, 'sessionStorage', {value: M(), configurable: true}); } })();<\/script>`;
+window.addEventListener('message', e => {
+  const z = $('pieza-errores');
+  if (z && e.source === ($('pieza-vista') || {}).contentWindow && e.data && e.data.piezaError) {
+    z.hidden = false; z.textContent += '✗ ' + e.data.piezaError + '\n';
+  }
+});
+function paginaPieza(c, linea, codigo) {
+  const propia = codigo ? `<script>(function w() { if (window.libroPiezas) { var s = document.createElement('script');
+    s.textContent = ${JSON.stringify(codigo).replace(/</g, '\\u003c')}; document.head.append(s); } else { setTimeout(w, 5); } })();<\/script>` : '';
+  return `<meta charset="utf-8" lang="${esc(c.idioma)}">${AISLADA}<base href="${esc(c.base)}">${propia}` +
+         `<script src="${esc(c.tema)}" markdeep="2"><\/script><plaintext>\n\n${linea}\n`;
+}
+function probarPieza() {
+  const x = lista()[k];
+  $('pieza-errores').hidden = true; $('pieza-errores').textContent = '';
+  $('pieza-vista').srcdoc = paginaPieza(x.contenido, $('pieza-linea').value.replace(/\s*\n\s*/g, ' '), $('pieza-codigo') ? $('pieza-codigo').value : null);
+}
+function pintar() {
+  const tot = B.elementos.length;
+  $('resumen').textContent = tot ? tn(tot, '{n} pendiente de revisión', '{n} pendientes de revisión') : t('nada pendiente');
+  $('tipos').innerHTML = `<button class="sec ${!filtro ? 'activo' : ''}" onclick="elegirTipo('')">${t('Todo')}<span class="n">${tot}</span></button>` +
+    Object.keys(B.tipos).map(t => `<button class="sec ${filtro === t ? 'activo' : ''}" onclick="elegirTipo('${t}')" ${B.cuentas[t] ? '' : 'disabled'}>${esc(B.tipos[t])}<span class="n">${B.cuentas[t] || 0}</span></button>`).join('');
+  const L = lista();
+  if (!L.length) {
+    $('zona').innerHTML = '<div class="vacia">' + (filtro ? t('✓ No queda nada por revisar de este tipo.') : t('✓ No queda nada por revisar.')) + '</div>';
+  } else {
+    k = Math.min(k, L.length - 1);
+    const x = L[k];
+    $('zona').innerHTML = `<div class="nav"><button class="sec" onclick="mover(-1)" ${k ? '' : 'disabled'} title="${t('Anterior (←)')}">‹</button>
+        <span class="cuenta">${t('{i} de {n}', {i: k + 1, n: L.length})}</span>
+        <button class="sec" onclick="mover(1)" ${k < L.length - 1 ? '' : 'disabled'} title="${t('Siguiente (→)')}">›</button></div>
+      <div class="tarjeta ${esc(x.estado)}">
+        <div class="tipo-et">${esc(B.tipos[x.tipo])}</div>
+        <h2>${esc(x.titulo)}</h2>
+        <span class="motivo">${esc(x.motivo)}</span> <span class="nota">${esc(x.subtitulo)}</span>
+        <div class="contenido">${CONTENIDO[x.tipo](x.contenido, x)}</div>
+        <div class="acciones">
+          <button onclick="marcar('revisado')" title="${t('Está bien así (A)')}">${esc(x.boton || t('✓ Revisado'))}</button>
+          ${x.editar ? `<a href="${esc(x.editar)}" target="_blank"><button class="sec" title="${t('Abrir su editor en este elemento (E)')}">${esc(x.editar_rotulo || t('Editar →'))}</button></a>` : ''}
+          ${x.quitable ? '<button class="peligro" onclick="marcar(\'quitar\')" title="' + t('No se publica (Q)') + '">' + t('Quitar') + '</button>' : ''}
+          <span class="teclas">${[t('<kbd>A</kbd> revisado'), x.editar ? t('<kbd>E</kbd> editar') : '', x.quitable ? t('<kbd>Q</kbd> quitar') : '',
+                                  t('<kbd>←</kbd> <kbd>→</kbd> moverse')].filter(Boolean).join(' · ')}</span>
+        </div>
+      </div>`;
+  }
+  $('hechos').innerHTML = hechos.length ? t('En esta sesión:') + ' <ol>' + hechos.map((h, i) => `<li>${h.accion === 'quitar' ? t('Quitada: {tipo} · {titulo}', {tipo: esc(B.tipos[h.tipo]), titulo: esc(h.titulo)})
+                                                                     : t('Revisado: {tipo} · {titulo}', {tipo: esc(B.tipos[h.tipo]), titulo: esc(h.titulo)})}
+      <button class="sec" onclick="deshacer(${i})" ${h.deshecho ? 'disabled' : ''}>${h.deshecho ? t('deshecho') : t('deshacer')}</button></li>`).join('') + '</ol>' : '';
+}
+function elegirTipo(t) { filtro = t; k = 0; pintar(); }
+function mover(d) { k = Math.max(0, Math.min(lista().length - 1, k + d)); pintar(); }
+function marcar(accion) {
+  const x = lista()[k];
+  if (!x) return;
+  const orden = {tipo: x.tipo, clave: x.clave, accion};
+  if (x.tipo === 'traduccion' && accion === 'revisado') {             // (la traducción, tal como esté en la tarjeta)
+    orden.valor = x.contenido.plural ? {one: $('trad-one').value, other: $('trad-other').value} : $('trad').value;
+  }
+  if (x.tipo === 'diapositivas' && accion === 'revisado') orden.valor = $('diapos').value;   // (también retocadas)
+  if (x.tipo === 'pieza' && accion === 'revisado') {                  // (la línea y el código, tal como estén en la tarjeta)
+    orden.valor = {linea: $('pieza-linea').value, codigo: $('pieza-codigo') ? $('pieza-codigo').value : null};
+  }
+  api('bandeja', orden).then(r => {
+    if (r.error) { alert(r.error); return; }
+    hechos.unshift({tipo: x.tipo, clave: x.clave, titulo: x.titulo, accion});
+    cargar();                                         // (sale de la cola; el siguiente ocupa su sitio)
+  });
+}
+function deshacer(i) {
+  const h = hechos[i];
+  api('bandeja', {tipo: h.tipo, clave: h.clave, accion: h.accion, deshacer: true}).then(r => {
+    if (r.error) { alert(r.error); return; }
+    h.deshecho = true; cargar();
+  });
+}
+document.addEventListener('keydown', e => {
+  if (e.target.matches && e.target.matches('input, textarea, select')) return;     // (escribiendo en un campo, no)
+  const x = lista()[k];
+  if (e.key === 'ArrowRight') mover(1); else if (e.key === 'ArrowLeft') mover(-1);
+  else if (x && (e.key === 'a' || e.key === 'A')) marcar('revisado');
+  else if (x && (e.key === 'q' || e.key === 'Q') && x.quitable) marcar('quitar');
+  else if (x && x.editar && (e.key === 'e' || e.key === 'E')) window.open(x.editar, '_blank');
+});
+function cargar() { return api('bandeja').then(r => { if (r.error) { $('zona').textContent = r.error; return; } B = r; pintar(); }); }
+cargar();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+{
+ "descripcion": "The book's references, in CSL-JSON (plus the custom fields acceso, url_abierta, nota and revisado). They are edited in the panel (page References); after changing them, the task “Update the bibliography”.",
+ "referencias": []
+}

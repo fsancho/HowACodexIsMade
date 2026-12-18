@@ -1,0 +1,45 @@
+{
+ "descripcion": "El ÍNDICE del libro: partes y capítulos, en orden. La sección «Contenido» de la portada se genera desde aquí (herramientas/indice/indice.jl; en el panel, página «Contenido»).",
+ "partes": [
+  {
+   "titulo": "Parte I · Números",
+   "capitulos": [
+    {
+     "carpeta": "Primer_Capitulo",
+     "titulo": "Primer capítulo",
+     "descripcion": "Un capítulo de ejemplo, con un bloque ejecutable",
+     "numerado": true
+    },
+    {
+     "carpeta": "Segundo_Capitulo",
+     "titulo": "Medias",
+     "descripcion": "La media, que se apoya en la suma",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Parte II · Cálculo y dibujo",
+   "capitulos": [
+    {
+     "carpeta": "Julia_y_JavaScript",
+     "titulo": "Julia y JavaScript juntos",
+     "descripcion": "Julia calcula y JavaScript dibuja en 3D: el atractor de Lorenz y una superficie, con three.js",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Apéndices",
+   "capitulos": [
+    {
+     "carpeta": "Muestrario",
+     "titulo": "Muestrario",
+     "descripcion": "Todo lo que puede llevar un capítulo, con un ejemplo de cada cosa",
+     "numerado": true,
+     "letra": "A"
+    }
+   ]
+  }
+ ]
+}

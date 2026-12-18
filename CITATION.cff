@@ -1,0 +1,26 @@
+# CITATION.cff — cómo citar este códice. Lo escribe «Aplicar la configuración del códice»
+# (herramientas/configuracion/aplicar.jl) desde libro.toml: no se edita a mano.
+cff-version: 1.2.0
+message: "Si usas este códice, cítalo así."
+type: software
+title: "How a codex is made"
+authors:
+  - family-names: "Sancho Caparrini"
+    given-names: "Fernando"
+version: "2026"
+url: "https://codicarium.eu/en/tutorial/"
+license:
+  - "CC-BY-NC-SA-4.0"
+  - "MIT"
+abstract: "The system's example codex, which explains itself: for those who read it and for those who write their own"
+preferred-citation:
+  type: book
+  title: "How a codex is made"
+  authors:
+    - family-names: "Sancho Caparrini"
+      given-names: "Fernando"
+  year: 2026
+  edition: "2026"
+  url: "https://codicarium.eu/en/tutorial/"
+  languages:
+    - "en"

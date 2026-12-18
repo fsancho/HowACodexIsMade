@@ -1,0 +1,9 @@
+{
+ "descripcion": "The codex's INDEX: parts and chapters, in order. The “Contents” section of the front page is generated from here (herramientas/indice/indice.jl; in the panel, page “Contents”).",
+ "partes": [
+  {
+   "titulo": "Chapters",
+   "capitulos": []
+  }
+ ]
+}

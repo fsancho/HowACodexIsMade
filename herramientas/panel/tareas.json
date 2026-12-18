@@ -1,0 +1,1051 @@
+{
+ "_comentario": "Las TAREAS del panel (PLAN_PANEL.md, fase 3): la lista CERRADA de lo único que el panel puede ejecutar. Antes estaban escritas como código en panel.jl; ahora son datos que panel.jl valida al arrancar (si algo no es válido, no arranca). programa: julia_libro (Julia con el entorno del códice) | julia_sistema (las herramientas del sistema, con su entorno, Julia/Servidor: PLAN_SISTEMA_JULIA.md) | julia_sin_inicio (sin startup.jl) | julia | git. script: ruta desde la raíz del códice. argumentos: en orden; una cadena es un argumento fijo; un objeto toma el valor de un parámetro: forma = posicional | opcion (prefijo + valor; con «lista», los elementos unidos con «unir») | bandera (si la casilla está marcada) | entorno (variable de entorno si la casilla está marcada) | pagina (una página con bloques ejecutables) | dinamico (paginas_desactualizadas, paginas_todas). patron: expresión regular que debe cumplir el valor (o cada elemento de la lista); obligatorio: no puede ir vacío; si_vacio: argumentos que se ponen si va vacío. llm: true si la tarea usa un modelo de lenguaje (en «Poner al día» va desmarcada y pide confirmación). poner_al_dia: false si no debe proponerse nunca para poner al día (publicar, comprobaciones, git…).",
+ "tareas": [
+  {
+   "id": "salidas_pagina",
+   "seccion": "Páginas",
+   "titulo": "Regenerar las salidas de una página",
+   "cuando": "Al cambiar sus bloques ejecutables, o una librería que usan. En las páginas de LLM, marca «grabar» si has cambiado algún prompt.",
+   "duracion": "de segundos a pocos minutos",
+   "parametros": [
+    {
+     "nombre": "pagina",
+     "tipo": "pagina",
+     "etiqueta": "Página"
+    },
+    {
+     "nombre": "grabar",
+     "tipo": "casilla",
+     "etiqueta": "grabar las respuestas nuevas de LLM (usa tu llm.toml)"
+    }
+   ],
+   "programa": "julia_libro",
+   "script": "Julia/Servidor/guardar_resultados.jl",
+   "argumentos": [
+    {
+     "param": "pagina",
+     "forma": "pagina"
+    },
+    {
+     "param": "grabar",
+     "forma": "entorno",
+     "variable": "CODICE_LLM_GRABAR",
+     "valor": "1"
+    }
+   ]
+  },
+  {
+   "id": "salidas_desactualizadas",
+   "seccion": "Páginas",
+   "titulo": "Regenerar las salidas de las páginas desactualizadas",
+   "cuando": "Tras cambiar una librería o varias páginas: regenera solo las que no están «al día».",
+   "duracion": "varios minutos",
+   "parametros": [],
+   "programa": "julia_libro",
+   "script": "Julia/Servidor/guardar_resultados.jl",
+   "argumentos": [
+    {
+     "forma": "dinamico",
+     "valor": "paginas_desactualizadas",
+     "error": "todas las páginas están al día"
+    }
+   ]
+  },
+  {
+   "id": "salidas_todas",
+   "seccion": "Páginas",
+   "titulo": "Regenerar las salidas de TODAS las páginas",
+   "cuando": "Tras un cambio grande (p. ej. en Vis.jl, que usan casi todas).",
+   "duracion": "unos minutos",
+   "parametros": [],
+   "programa": "julia_libro",
+   "script": "Julia/Servidor/guardar_resultados.jl",
+   "argumentos": [
+    {
+     "forma": "dinamico",
+     "valor": "paginas_todas"
+    }
+   ]
+  },
+  {
+   "id": "practicas",
+   "seccion": "Páginas",
+   "titulo": "Ejecutar todas las prácticas",
+   "cuando": "Tras tocar una librería: comprueba que todos los ficheros de las prácticas siguen funcionando.",
+   "duracion": "10-20 minutos",
+   "parametros": [],
+   "programa": "julia_libro",
+   "script": "herramientas/comprobar/ejecutar_practicas.jl",
+   "argumentos": [],
+   "poner_al_dia": false
+  },
+  {
+   "id": "choques",
+   "seccion": "Páginas",
+   "titulo": "Buscar choques de nombres entre las librerías",
+   "cuando": "Al crear una librería o ampliar una: tipos repetidos, métodos con la misma firma y lo que exportan los módulos (NN, PropositionalLogic). Las funciones con el mismo nombre y argumentos distintos no chocan (multiple dispatch).",
+   "duracion": "unos segundos",
+   "parametros": [],
+   "programa": "julia_sin_inicio",
+   "script": "herramientas/comprobar/choques.jl",
+   "argumentos": [],
+   "poner_al_dia": false
+  },
+  {
+   "id": "revision_texto",
+   "seccion": "Páginas",
+   "titulo": "Comprobaciones mecánicas del texto",
+   "cuando": "Candidatos para revisar a mano (no corrige nada): cifras del texto que no salen en las salidas ni en el código, funciones citadas que no existen, capítulos por número, punto decimal y «satisfacible». Filtro opcional por ruta.",
+   "duracion": "unos segundos",
+   "parametros": [
+    {
+     "nombre": "filtro",
+     "tipo": "texto",
+     "etiqueta": "Solo las páginas cuya ruta contenga (vacío = todas)"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/comprobar/revision_texto.jl",
+   "argumentos": [
+    {
+     "param": "filtro",
+     "forma": "posicional",
+     "patron": "^[A-Za-z0-9_/.-]+$",
+     "error": "filtro no válido"
+    }
+   ],
+   "poner_al_dia": false
+  },
+  {
+   "id": "comprobar_paginas",
+   "seccion": "Páginas",
+   "titulo": "Comprobar las páginas en el navegador",
+   "cuando": "Tras importar de LaTeX o tras un cambio grande: abre cada página en Chrome sin ventana y avisa de imágenes que no cargan, referencias y citas sin resolver, enlaces rotos, fórmulas que MathJax no entiende, marcado sin convertir y errores de JavaScript (no corrige nada). Necesita Node 22+ y Chrome. Filtro opcional por carpeta.",
+   "duracion": "unos segundos por página",
+   "parametros": [
+    {
+     "nombre": "filtro",
+     "tipo": "texto",
+     "etiqueta": "Solo los capítulos cuya carpeta contenga (vacío = la portada y todos)"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/comprobar/paginas.jl",
+   "argumentos": [
+    {
+     "param": "filtro",
+     "forma": "posicional",
+     "patron": "^[A-Za-z0-9_-]+$",
+     "error": "filtro no válido"
+    }
+   ],
+   "poner_al_dia": false
+  },
+  {
+   "id": "comprobar_piezas",
+   "seccion": "Páginas",
+   "titulo": "Comprobar las piezas interactivas",
+   "cuando": "Tras poner o cambiar una pieza (:::pieza) o una pieza propia del códice: monta cada una en Chrome sin ventana y avisa si no se monta, si dice algo en rojo, si da errores de JavaScript, si no dibuja nada, si un deslizador no cambia nada o tarda, y recorre los pasos de las que cuentan un algoritmo. Necesita Node 22+ y Chrome.",
+   "duracion": "un par de segundos por pieza",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/piezas/comprobar_piezas.jl",
+   "argumentos": [],
+   "poner_al_dia": false
+  },
+  {
+   "id": "proponer_pieza",
+   "seccion": "Páginas",
+   "titulo": "Proponer una pieza interactiva (LLM)",
+   "cuando": "Dices qué quieres que vea el lector en una sección (y a partir de qué: una fórmula, unos datos, un algoritmo) y un modelo de lenguaje (el de [modelos] generar de libro.toml, o el que indiques, con tu llm.toml) propone una pieza interactiva, con la guía de las piezas (md/piezas/GUIA.md): una del sistema con sus parámetros o, si ninguna sirve, una propia del códice, con su código. Se comprueba sola en Chrome (y lo que falle se le devuelve al modelo para que lo corrija); en «Revisar» se ve funcionando, se retoca y se acepta: la línea va al final de su sección y, si es propia, su código a md/libro/piezas/, en [web] scripts de libro.toml.",
+   "duracion": "uno o dos minutos",
+   "parametros": [
+    {
+     "nombre": "capitulo",
+     "tipo": "texto",
+     "etiqueta": "Capítulo (su carpeta en Temas/, o su id en el mapa)"
+    },
+    {
+     "nombre": "seccion",
+     "tipo": "texto",
+     "etiqueta": "Sección: parte de su título (vacío = al final del capítulo)"
+    },
+    {
+     "nombre": "que",
+     "tipo": "texto",
+     "etiqueta": "Qué tiene que ver el lector"
+    },
+    {
+     "nombre": "a_partir",
+     "tipo": "texto",
+     "etiqueta": "A partir de qué (una fórmula, unos datos, un algoritmo…)"
+    },
+    {
+     "nombre": "modelo",
+     "tipo": "texto",
+     "etiqueta": "Modelo, vacío = el de libro.toml"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/piezas/proponer_pieza.jl",
+   "argumentos": [
+    {
+     "param": "capitulo",
+     "forma": "opcion",
+     "prefijo": "--capitulo=",
+     "obligatorio": true,
+     "patron": "^[A-Za-z0-9_\\-]+$",
+     "error": "capítulo no válido (su carpeta, p. ej. Mi_Capitulo)"
+    },
+    {
+     "param": "seccion",
+     "forma": "opcion",
+     "prefijo": "--seccion=",
+     "patron": "^[^\n\r]{1,150}$",
+     "error": "texto de sección no válido"
+    },
+    {
+     "param": "que",
+     "forma": "opcion",
+     "prefijo": "--que=",
+     "obligatorio": true,
+     "patron": "^[^\n\r]{3,500}$",
+     "error": "di en una línea qué tiene que ver el lector"
+    },
+    {
+     "param": "a_partir",
+     "forma": "opcion",
+     "prefijo": "--a_partir=",
+     "patron": "^[^\n\r]{1,500}$",
+     "error": "«a partir de qué», en una línea"
+    },
+    {
+     "param": "modelo",
+     "forma": "opcion",
+     "prefijo": "--modelo=",
+     "patron": "^[A-Za-z0-9._:/@-]+$",
+     "error": "nombre de modelo no válido"
+    }
+   ],
+   "llm": true,
+   "poner_al_dia": false
+  },
+  {
+   "id": "asistente",
+   "seccion": "Ayuda de las librerías",
+   "titulo": "Regenerar el índice del asistente del lector",
+   "cuando": "«Pregunta al libro» (md/asistente.js) busca en md/asistente_indice.js: conceptos, secciones, funciones de las librerías y enunciados. Se regenera solo al cambiar el texto (secciones.jl); hazlo a mano tras regenerar la ayuda.",
+   "duracion": "unos segundos",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/asistente/indice.jl",
+   "argumentos": []
+  },
+  {
+   "id": "usos",
+   "seccion": "Ayuda de las librerías",
+   "titulo": "Generar los usos de funciones y conceptos para el asistente (LLM)",
+   "cuando": "Para que «Pregunta al libro» encuentre por el PROBLEMA («el camino más corto en un laberinto» → astar): unas líneas por función y por concepto con las tareas en que se usan, en palabras corrientes (herramientas/asistente/usos.json), con DeepSeek V4.1 Flash y tu llm.toml. Vacío = los que falten. Al acabar, regenera el índice del asistente. Si se corta, vuelve a lanzarlo: sigue donde lo dejó.",
+   "duracion": "1 minuto por grupo de 20 (unos 60 grupos la primera vez)",
+   "parametros": [
+    {
+     "nombre": "desfasados",
+     "tipo": "casilla",
+     "etiqueta": "rehacer los desfasados (su docstring o descripción ha cambiado)"
+    },
+    {
+     "nombre": "forzar",
+     "tipo": "casilla",
+     "etiqueta": "rehacerlos todos"
+    }
+   ],
+   "programa": "julia_libro",
+   "script": "herramientas/asistente/usos.jl",
+   "argumentos": [
+    {
+     "param": "desfasados",
+     "forma": "bandera",
+     "valor": "--desfasados"
+    },
+    {
+     "param": "forzar",
+     "forma": "bandera",
+     "valor": "--forzar"
+    }
+   ],
+   "llm": true
+  },
+  {
+   "id": "ayuda",
+   "seccion": "Ayuda de las librerías",
+   "titulo": "Regenerar el índice de la ayuda emergente",
+   "cuando": "Al cambiar los docstrings de una librería (también lo hacen solos guardar_resultados y el paquete).",
+   "duracion": "unos 20 s",
+   "parametros": [],
+   "programa": "julia_libro",
+   "script": "herramientas/ayuda/generar_ayuda.jl",
+   "argumentos": []
+  },
+  {
+   "id": "ayuda_faltan",
+   "seccion": "Ayuda de las librerías",
+   "titulo": "Listar lo que no tiene docstring",
+   "cuando": "Tras añadir funciones a una librería.",
+   "duracion": "unos 20 s",
+   "parametros": [],
+   "programa": "julia_libro",
+   "script": "herramientas/ayuda/generar_ayuda.jl",
+   "argumentos": [
+    "--faltan"
+   ],
+   "poner_al_dia": false
+  },
+  {
+   "id": "mapa",
+   "seccion": "Mapa de conceptos",
+   "titulo": "Actualizar el mapa (con las anclas, en Chrome)",
+   "cuando": "Tras añadir o renombrar temas o secciones, o editar Mapa/conceptos.json. Necesita Node y Chrome.",
+   "duracion": "unos 20 s",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/mapa/actualizar_mapa.jl",
+   "argumentos": []
+  },
+  {
+   "id": "mapa_rapido",
+   "seccion": "Mapa de conceptos",
+   "titulo": "Validar el mapa (sin comprobar las anclas)",
+   "cuando": "Tras editar solo Mapa/conceptos.json: valida y regenera conceptos.js.",
+   "duracion": "unos segundos",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/mapa/actualizar_mapa.jl",
+   "argumentos": [
+    "--sin-anclas"
+   ]
+  },
+  {
+   "id": "traducciones",
+   "seccion": "Idiomas",
+   "titulo": "Comprobar las traducciones de los textos del sistema",
+   "cuando": "Tras tocar los textos que el sistema pone en las páginas (md/, el servidor, el mapa): lista, por idioma, los que faltan por traducir en md/idiomas/ y las traducciones huérfanas.",
+   "duracion": "unos segundos",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/idiomas/traducciones.jl",
+   "argumentos": [],
+   "poner_al_dia": false
+  },
+  {
+   "id": "proponer_traducciones",
+   "seccion": "Idiomas",
+   "titulo": "Proponer las traducciones que faltan (LLM)",
+   "cuando": "Cuando la pieza «Traducciones» dice que faltan textos por traducir: un modelo de lenguaje (el de [modelos] generar de libro.toml, o el que indiques, con tu llm.toml) propone su traducción, por tandas y con un glosario de las que ya hay. No van al catálogo: se revisan en «Revisar», donde se aceptan, se retocan o se quitan. Si se corta, vuelve a lanzarlo: sigue donde lo dejó.",
+   "duracion": "medio minuto por cada 30 textos",
+   "parametros": [
+    {
+     "nombre": "conjunto",
+     "tipo": "texto",
+     "etiqueta": "Conjunto (lector, autor o scriptorium), vacío = todos"
+    },
+    {
+     "nombre": "idioma",
+     "tipo": "texto",
+     "etiqueta": "Idioma (en, fr…), vacío = todos los que tienen catálogo"
+    },
+    {
+     "nombre": "limite",
+     "tipo": "texto",
+     "etiqueta": "Como mucho, cuántos textos (vacío = todos)"
+    },
+    {
+     "nombre": "modelo",
+     "tipo": "texto",
+     "etiqueta": "Modelo, vacío = el de libro.toml"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/idiomas/proponer_traducciones.jl",
+   "argumentos": [
+    {
+     "param": "conjunto",
+     "forma": "opcion",
+     "prefijo": "--conjunto=",
+     "patron": "^(lector|autor|scriptorium)$",
+     "error": "conjunto no válido (lector, autor o scriptorium)"
+    },
+    {
+     "param": "idioma",
+     "forma": "opcion",
+     "prefijo": "--idioma=",
+     "patron": "^[a-z]{2,3}$",
+     "error": "idioma no válido (el código: en, fr…)"
+    },
+    {
+     "param": "limite",
+     "forma": "opcion",
+     "prefijo": "--limite=",
+     "patron": "^[0-9]+$",
+     "error": "el límite es un número"
+    },
+    {
+     "param": "modelo",
+     "forma": "opcion",
+     "prefijo": "--modelo=",
+     "patron": "^[A-Za-z0-9._:/@-]+$",
+     "error": "nombre de modelo no válido"
+    }
+   ],
+   "poner_al_dia": false
+  },
+  {
+   "id": "otros_codices",
+   "seccion": "Mapa de conceptos",
+   "titulo": "Traer los enlaces a otros códices",
+   "cuando": "De vez en cuando (el panel avisa a las dos semanas): descarga del portal de códices los conceptos de otros códices que su autor ha enlazado con los de este («el mismo concepto», «relacionado») y regenera Mapa/otros_codices.js, que el mapa enseña en la ficha de cada concepto.",
+   "duracion": "unos segundos (descarga el índice del portal)",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/mapa/otros_codices.jl",
+   "argumentos": []
+  },
+  {
+   "id": "pegamento",
+   "seccion": "Mapa de conceptos",
+   "titulo": "Generar el pegamento de un itinerario (LLM)",
+   "cuando": "Introducción, transiciones y cierre del curso de un itinerario, redactados por el modelo de tu llm.toml (Mapa/pegamentos.json). El enlace es lo que va tras «curso.html#» (p. ej. o=mdp.q_learning,reduccion.tsne); vacío = los del catálogo (Mapa/itinerarios.json) que aún no lo tienen. Revisa el resultado antes de publicarlo.",
+   "duracion": "1-2 minutos por itinerario",
+   "parametros": [
+    {
+     "nombre": "enlace",
+     "tipo": "texto",
+     "etiqueta": "Itinerario (o=…), vacío = catálogo"
+    },
+    {
+     "nombre": "elegir",
+     "tipo": "casilla",
+     "etiqueta": "mostrar esta versión en el curso"
+    }
+   ],
+   "programa": "julia_libro",
+   "script": "herramientas/mapa/pegamento.jl",
+   "argumentos": [
+    {
+     "param": "enlace",
+     "forma": "posicional",
+     "patron": "^o=[A-Za-z0-9_.,&=-]+$",
+     "si_vacio": [
+      "--catalogo"
+     ],
+     "error": "itinerario no válido: debe empezar por o= (sin espacios)"
+    },
+    {
+     "param": "elegir",
+     "forma": "bandera",
+     "valor": "--elegir"
+    }
+   ],
+   "llm": true
+  },
+  {
+   "id": "proponer_conceptos",
+   "seccion": "Mapa de conceptos",
+   "titulo": "Proponer los conceptos de un capítulo (LLM)",
+   "cuando": "Un modelo de lenguaje propone, sección a sección, los conceptos que define el capítulo (con sus requisitos) y los que usa de otros; se revisan en la bandeja (solo lo aceptado pasa al mapa). Por defecto, las secciones que aún no tienen propuesta; «rehacer las reescritas», también las que cambiaron desde que se aceptaron sus conceptos. Si se corta, vuelve a lanzarlo: sigue donde lo dejó.",
+   "duracion": "1-3 minutos por sección",
+   "parametros": [
+    {
+     "nombre": "capitulo",
+     "tipo": "texto",
+     "etiqueta": "Capítulo (id de unidad, p. ej. mdp, o su carpeta)"
+    },
+    {
+     "nombre": "seccion",
+     "tipo": "texto",
+     "etiqueta": "Solo las secciones cuyo título contiene… (vacío = todas)"
+    },
+    {
+     "nombre": "desfasados",
+     "tipo": "casilla",
+     "etiqueta": "rehacer las reescritas"
+    }
+   ],
+   "programa": "julia_libro",
+   "script": "herramientas/mapa/proponer_conceptos.jl",
+   "argumentos": [
+    {
+     "param": "capitulo",
+     "forma": "opcion",
+     "prefijo": "--capitulo=",
+     "obligatorio": true,
+     "patron": "^[A-Za-z0-9_]+$",
+     "error": "capítulo no válido (p. ej. mdp)"
+    },
+    {
+     "param": "seccion",
+     "forma": "opcion",
+     "prefijo": "--seccion=",
+     "patron": "^[^\n\r]{1,150}$",
+     "error": "texto de sección no válido"
+    },
+    {
+     "param": "desfasados",
+     "forma": "bandera",
+     "valor": "--desfasados"
+    }
+   ],
+   "llm": true
+  },
+  {
+   "id": "importar_conceptos",
+   "seccion": "Mapa de conceptos",
+   "titulo": "Importar el registro de conceptos de un mapa ya hecho",
+   "cuando": "Si el mapa (Mapa/conceptos.json) se hizo sin las propuestas —a mano, o traído de otro sitio— y el panel dice que sus secciones no tienen conceptos propuestos ni aceptados: marca como ACEPTADAS todas las secciones que aún no están en el registro de propuestas, con la huella de su texto actual (desde entonces, avisa de las que se reescriban). No llama a ningún modelo ni cambia el mapa.",
+   "duracion": "unos segundos",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/mapa/conceptos_propuestos.jl",
+   "argumentos": [
+    "importar"
+   ]
+  },
+  {
+   "id": "resumenes",
+   "seccion": "Mapa de conceptos",
+   "titulo": "Generar los resúmenes de nivel 2 (LLM)",
+   "cuando": "«Lo mínimo para usar» cada concepto que los itinerarios recuerdan en resumen (Mapa/resumenes.json), con DeepSeek V4.1 Flash (o el modelo que indiques) y tu llm.toml, a partir del texto de su sección. Vacío = los que necesita el catálogo y aún no tienen. Si se corta, vuelve a lanzarlo: sigue donde lo dejó. Se revisan en la página Itinerarios.",
+   "duracion": "1 minuto por sección (unas 100 secciones para el catálogo)",
+   "parametros": [
+    {
+     "nombre": "capitulos",
+     "tipo": "texto",
+     "etiqueta": "Por bloques: capítulos (ids de unidad: csp busqueda…), todos sus requisitos"
+    },
+    {
+     "nombre": "ids",
+     "tipo": "texto",
+     "etiqueta": "Conceptos (ids separados por espacios), vacío = catálogo"
+    },
+    {
+     "nombre": "modelo",
+     "tipo": "texto",
+     "etiqueta": "Modelo, vacío = DeepSeek V4.1 Flash (respaldo: gemma4:31b)"
+    },
+    {
+     "nombre": "desfasados",
+     "tipo": "casilla",
+     "etiqueta": "rehacer los desfasados (su sección ha cambiado)"
+    },
+    {
+     "nombre": "forzar",
+     "tipo": "casilla",
+     "etiqueta": "rehacer todos (pierde las revisiones)"
+    }
+   ],
+   "programa": "julia_libro",
+   "script": "herramientas/mapa/resumenes.jl",
+   "argumentos": [
+    {
+     "param": "ids",
+     "forma": "posicional",
+     "lista": "\\s+",
+     "patron": "^[a-z0-9_]+\\.[a-z0-9_]+$",
+     "error": "ids no válidos (p. ej. busqueda.a_estrella)"
+    },
+    {
+     "param": "capitulos",
+     "forma": "opcion",
+     "prefijo": "--capitulo=",
+     "lista": "[\\s,]+",
+     "unir": ",",
+     "patron": "^[a-z0-9_]+$",
+     "error": "capítulos no válidos (ids de unidad, p. ej. csp busqueda)"
+    },
+    {
+     "param": "desfasados",
+     "forma": "bandera",
+     "valor": "--desfasados"
+    },
+    {
+     "param": "forzar",
+     "forma": "bandera",
+     "valor": "--forzar"
+    },
+    {
+     "param": "modelo",
+     "forma": "opcion",
+     "prefijo": "--modelo=",
+     "patron": "^[A-Za-z0-9_.:/-]+$",
+     "error": "modelo no válido (p. ej. gemma4:31b)"
+    }
+   ],
+   "llm": true
+  },
+  {
+   "id": "autoevaluacion",
+   "seccion": "Asistente del lector",
+   "titulo": "Generar preguntas de autoevaluación (LLM)",
+   "cuando": "Las preguntas «¿Lo has entendido?» del final de cada sección de un capítulo (herramientas/asistente/preguntas/), con DeepSeek V4.1 Flash y gemma4:31b de segunda opinión; las numéricas y de código se comprueban ejecutándolas. Si se corta, vuelve a lanzarlo: sigue donde lo dejó. Se revisan en la página Autoevaluación (solo se publican las revisadas). «solo comprobar» = sin modelo: vuelve a ejecutar el código de las editadas.",
+   "duracion": "1-3 minutos por sección",
+   "parametros": [
+    {
+     "nombre": "capitulo",
+     "tipo": "texto",
+     "etiqueta": "Capítulo (id de unidad, p. ej. mdp, o su carpeta)"
+    },
+    {
+     "nombre": "seccion",
+     "tipo": "texto",
+     "etiqueta": "Solo las secciones cuyo título contiene… (vacío = todas)"
+    },
+    {
+     "nombre": "comprobar",
+     "tipo": "casilla",
+     "etiqueta": "solo comprobar de nuevo (sin modelo)"
+    },
+    {
+     "nombre": "desfasados",
+     "tipo": "casilla",
+     "etiqueta": "rehacer las desfasadas (su sección ha cambiado)"
+    },
+    {
+     "nombre": "forzar",
+     "tipo": "casilla",
+     "etiqueta": "rehacer todas (pierde las revisiones)"
+    }
+   ],
+   "programa": "julia_libro",
+   "script": "herramientas/asistente/autoevaluacion.jl",
+   "argumentos": [
+    {
+     "param": "capitulo",
+     "forma": "opcion",
+     "prefijo": "--capitulo=",
+     "obligatorio": true,
+     "patron": "^[A-Za-z0-9_]+$",
+     "error": "capítulo no válido (p. ej. mdp)"
+    },
+    {
+     "param": "seccion",
+     "forma": "opcion",
+     "prefijo": "--seccion=",
+     "patron": "^[\\w\\s.,:()áéíóúüñÁÉÍÓÚÑ-]+$",
+     "error": "texto de sección no válido"
+    },
+    {
+     "param": "comprobar",
+     "forma": "bandera",
+     "valor": "--comprobar"
+    },
+    {
+     "param": "desfasados",
+     "forma": "bandera",
+     "valor": "--desfasados"
+    },
+    {
+     "param": "forzar",
+     "forma": "bandera",
+     "valor": "--forzar"
+    }
+   ],
+   "llm": true
+  },
+  {
+   "id": "proponer_diapositivas",
+   "seccion": "Páginas",
+   "titulo": "Proponer las diapositivas de un capítulo (LLM)",
+   "cuando": "Un modelo de lenguaje (el de [modelos] generar de libro.toml, o el que indiques, con tu llm.toml) propone las diapositivas de cada sección del capítulo, en el formato de una presentación: puntos breves, los bloques del capítulo traídos con [[> #etiqueta]] y las notas del ponente. Se revisan en «Revisar», donde se aceptan (tal cual o retocadas) o se quitan; al aceptarlas van a la presentación del capítulo (presentacion.html, que se crea si no está), en el orden de las secciones. Por defecto, las secciones que aún no tienen propuesta. Si se corta, vuelve a lanzarlo: sigue donde lo dejó.",
+   "duracion": "medio minuto por sección",
+   "parametros": [
+    {
+     "nombre": "capitulo",
+     "tipo": "texto",
+     "etiqueta": "Capítulo (su carpeta en Temas/, o su id en el mapa)"
+    },
+    {
+     "nombre": "seccion",
+     "tipo": "texto",
+     "etiqueta": "Solo las secciones cuyo título contiene… (vacío = todas)"
+    },
+    {
+     "nombre": "desfasadas",
+     "tipo": "casilla",
+     "etiqueta": "rehacer las de las secciones que han cambiado"
+    },
+    {
+     "nombre": "modelo",
+     "tipo": "texto",
+     "etiqueta": "Modelo, vacío = el de libro.toml"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/presentaciones/proponer_diapositivas.jl",
+   "argumentos": [
+    {
+     "param": "capitulo",
+     "forma": "opcion",
+     "prefijo": "--capitulo=",
+     "obligatorio": true,
+     "patron": "^[A-Za-z0-9_\\-]+$",
+     "error": "capítulo no válido (su carpeta, p. ej. Mi_Capitulo)"
+    },
+    {
+     "param": "seccion",
+     "forma": "opcion",
+     "prefijo": "--seccion=",
+     "patron": "^[^\n\r]{1,150}$",
+     "error": "texto de sección no válido"
+    },
+    {
+     "param": "desfasadas",
+     "forma": "bandera",
+     "valor": "--desfasadas"
+    },
+    {
+     "param": "modelo",
+     "forma": "opcion",
+     "prefijo": "--modelo=",
+     "patron": "^[A-Za-z0-9._:/@-]+$",
+     "error": "nombre de modelo no válido"
+    }
+   ],
+   "llm": true,
+   "poner_al_dia": false
+  },
+  {
+   "id": "escribir_indice",
+   "seccion": "Cursos y libro",
+   "titulo": "Escribir el índice en la portada",
+   "cuando": "Tras cambiar Temas/indice.json a mano (la página «Contenido» del panel ya lo hace al guardar): escribe la sección «Contenido» de la portada, con los capítulos numerados.",
+   "duracion": "un segundo",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/indice/indice.jl",
+   "argumentos": []
+  },
+  {
+   "id": "aplicar_configuracion",
+   "seccion": "Cursos y libro",
+   "titulo": "Aplicar la configuración del códice",
+   "cuando": "Tras cambiar libro.toml: escribe el título en md/tema.js y el título, el subtítulo y el autor en la portada (lo demás lee libro.toml solo).",
+   "duracion": "un segundo",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/configuracion/aplicar.jl",
+   "argumentos": []
+  },
+  {
+   "id": "cursos",
+   "seccion": "Cursos y libro",
+   "titulo": "Actualizar los cursos y el manifiesto del códice",
+   "cuando": "Tras editar un curso.json, o añadir o renombrar un tema (después del mapa).",
+   "duracion": "un segundo",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/cursos/actualizar_cursos.jl",
+   "argumentos": []
+  },
+  {
+   "id": "nuevo_curso",
+   "seccion": "Cursos y libro",
+   "titulo": "Crear un curso nuevo",
+   "cuando": "Crea Cursos/<id>/ con un curso.json de ejemplo (con todo el códice) y su página. Después: edítalos y actualiza los cursos.",
+   "duracion": "un segundo",
+   "parametros": [
+    {
+     "nombre": "id",
+     "tipo": "texto",
+     "etiqueta": "id (p. ej. asig-2027-28)"
+    },
+    {
+     "nombre": "titulo",
+     "tipo": "texto",
+     "etiqueta": "Título"
+    },
+    {
+     "nombre": "corto",
+     "tipo": "texto",
+     "etiqueta": "Nombre corto (p. ej. ASIG 27/28)"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/cursos/nuevo_curso.jl",
+   "argumentos": [
+    {
+     "param": "id",
+     "forma": "posicional",
+     "obligatorio": true,
+     "sin_recortar": true,
+     "patron": "^[a-z0-9][a-z0-9-]*$",
+     "error": "id no válido: solo minúsculas, cifras y guiones"
+    },
+    {
+     "param": "titulo",
+     "forma": "posicional",
+     "obligatorio": true,
+     "sin_recortar": true,
+     "error": "faltan el título o el nombre corto"
+    },
+    {
+     "param": "corto",
+     "forma": "posicional",
+     "obligatorio": true,
+     "sin_recortar": true,
+     "error": "faltan el título o el nombre corto"
+    }
+   ],
+   "poner_al_dia": false
+  },
+  {
+   "id": "paquete",
+   "seccion": "Paquete de prácticas",
+   "titulo": "Generar el paquete de prácticas",
+   "cuando": "Al cambiar librerías, prácticas o datos. Después, publica la carpeta descargas/ con la web.",
+   "duracion": "un minuto",
+   "parametros": [],
+   "programa": "julia",
+   "script": "empaquetar.jl",
+   "argumentos": []
+  },
+  {
+   "id": "publicar",
+   "seccion": "Paquete de prácticas",
+   "titulo": "Preparar la publicación del códice (carpeta publicar/)",
+   "cuando": "Copia a publicar/ solo lo que está en git, sin lo que no es para la web (herramientas, exámenes, _antiguos, documentos de trabajo, entorno; nunca llm.toml), más descargas/. Avisa si hay cambios sin commit; si el paquete de prácticas falta o está desfasado, lo rehace antes. Luego se sube el CONTENIDO de publicar/ al servidor web.",
+   "duracion": "unos segundos (con zip, medio minuto)",
+   "parametros": [
+    {
+     "nombre": "zip",
+     "tipo": "casilla",
+     "etiqueta": "además, publicar.zip (para subirlo de una vez)"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/publicacion/publicar.jl",
+   "argumentos": [
+    {
+     "param": "zip",
+     "forma": "bandera",
+     "valor": "--zip"
+    }
+   ],
+   "poner_al_dia": false
+  },
+  {
+   "id": "edicion",
+   "seccion": "Paquete de prácticas",
+   "titulo": "Preparar el PDF y el EPUB del códice",
+   "cuando": "El códice entero en PDF (para imprimirlo) y en EPUB (para un lector de libros electrónicos), en descargas/, como lo ve el lector en la web: abre cada capítulo en Chrome. Los que pida la Configuración ([web] edicion); la portada los ofrece. Al publicar se rehacen si están desfasados. Necesita Node, Chrome y conexión.",
+   "duracion": "unos segundos por capítulo",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/edicion/edicion.jl",
+   "argumentos": [],
+   "poner_al_dia": false
+  },
+  {
+   "id": "github_pages",
+   "seccion": "Paquete de prácticas",
+   "titulo": "Publicar el códice en GitHub Pages",
+   "cuando": "Prepara publicar/ (como «Preparar la publicación», rehaciendo antes el paquete de prácticas si está desfasado) y sube su contenido a la rama gh-pages del repositorio del códice en GitHub (solo lo que ha cambiado). La web queda en https://<usuario>.github.io/<repositorio>/; la primera vez hay que activar GitHub Pages en el repositorio (lo dice al final, con el enlace).",
+   "duracion": "de unos segundos a unos minutos (la primera vez lo sube todo)",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/publicacion/github_pages.jl",
+   "argumentos": [],
+   "poner_al_dia": false
+  },
+  {
+   "id": "probar_paquete",
+   "seccion": "Paquete de prácticas",
+   "titulo": "Probar el paquete de prácticas (como un alumno)",
+   "cuando": "Tras publicarlo, o si a alguien no le arranca: descarga el paquete publicado (o el de descargas/), lo descomprime en una carpeta temporal, lo arranca como el alumno y comprueba que el servidor responde con su versión, admite las peticiones de la web, ejecuta código y que responden sus servidores acompañantes. Si algo falla, enseña la salida del arranque.",
+   "duracion": "un par de minutos (sin paquetes de Julia instalados, bastante más)",
+   "parametros": [
+    {
+     "nombre": "local",
+     "tipo": "casilla",
+     "etiqueta": "el de descargas/ (el último generado), no el publicado"
+    },
+    {
+     "nombre": "julia",
+     "tipo": "texto",
+     "etiqueta": "con otra versión de Julia de juliaup (p. ej. 1.10; tiene que estar instalada)"
+    },
+    {
+     "nombre": "limpio",
+     "tipo": "casilla",
+     "etiqueta": "sin paquetes de Julia instalados, como un ordenador nuevo (lo descarga todo: tarda)"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/publicacion/probar_paquete.jl",
+   "argumentos": [
+    {
+     "param": "local",
+     "forma": "bandera",
+     "valor": "--local"
+    },
+    {
+     "param": "julia",
+     "forma": "opcion",
+     "prefijo": "--julia=",
+     "patron": "^[0-9][0-9a-z.+~-]*$",
+     "error": "versión de Julia no válida (p. ej. 1.10)"
+    },
+    {
+     "param": "limpio",
+     "forma": "bandera",
+     "valor": "--depot-limpio"
+    }
+   ],
+   "poner_al_dia": false
+  },
+  {
+   "id": "usb",
+   "seccion": "Paquete de prácticas",
+   "titulo": "Preparar el códice en un USB (con Julia portable)",
+   "cuando": "Para usar el códice en un ordenador ajeno (una sala de clase) sin instalar nada: el paquete de prácticas (con los servidores acompañantes), una copia de este Julia y todos los paquetes instalados y precompilados para cualquier procesador, con su arrancar.bat. Solo Windows. Mejor una carpeta FUERA de Nextcloud (ocupa unos gigas), que después se copia al USB. Necesita internet.",
+   "duracion": "10–20 minutos",
+   "parametros": [
+    {
+     "nombre": "carpeta",
+     "tipo": "texto",
+     "etiqueta": "Carpeta nueva o vacía (p. ej. E:\\Libro o C:\\Temp\\LibroUSB)"
+    },
+    {
+     "nombre": "paginas",
+     "tipo": "casilla",
+     "etiqueta": "con las páginas del códice (funciona sin internet)"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/usb/preparar_usb.jl",
+   "argumentos": [
+    {
+     "param": "carpeta",
+     "forma": "posicional",
+     "patron": "^[A-Za-z]:[\\\\/][^\"<>|?*;]+$",
+     "error": "escribe una carpeta completa, como E:\\Libro"
+    },
+    {
+     "param": "paginas",
+     "forma": "bandera",
+     "valor": "--paginas"
+    }
+   ],
+   "poner_al_dia": false
+  },
+  {
+   "id": "llm_probar",
+   "seccion": "Modelos de lenguaje",
+   "titulo": "Probar la conexión con el modelo",
+   "cuando": "Comprueba tu llm.toml (sin mostrar la clave) y hace una petición mínima.",
+   "duracion": "unos segundos",
+   "parametros": [],
+   "programa": "julia_libro",
+   "argumentos": [
+    "-e",
+    "include(\"Julia/Servidor/llm/LLM.jl\"); mostrar_configuracion(); println(\"respuesta: \", pedir(ModeloAPI(), \"Responde solo: ok\"; temperatura = 0.0))"
+   ],
+   "llm": true,
+   "poner_al_dia": false
+  },
+  {
+   "id": "vscode",
+   "seccion": "Herramientas",
+   "titulo": "Construir la extensión de VS Code (markdeep)",
+   "cuando": "Al cambiar herramientas/vscode-markdeep. Se instala con code --install-extension <el .vsix>.",
+   "duracion": "unos segundos",
+   "parametros": [],
+   "programa": "julia",
+   "script": "herramientas/vscode-markdeep/construir.jl",
+   "argumentos": [],
+   "poner_al_dia": false
+  },
+  {
+   "id": "imagenes_inventario",
+   "seccion": "Imágenes",
+   "titulo": "Inventario de imágenes",
+   "cuando": "Tras añadir o quitar imágenes de las páginas: las nuevas entran en img/creditos.json (sin tocar lo ya clasificado). La revisión, en la página Imágenes del panel.",
+   "duracion": "un segundo",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/imagenes/inventario.jl",
+   "argumentos": []
+  },
+  {
+   "id": "imagenes_cambios",
+   "seccion": "Imágenes",
+   "titulo": "Aplicar los cambios de una sustitución de imágenes",
+   "cuando": "Tras sustituir imágenes: pasa el inventario y aplica los herramientas/imagenes/cambios_*.json (imágenes propias nuevas, atribuciones); después, los créditos visibles.",
+   "duracion": "un segundo",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/imagenes/aplicar_cambios.jl",
+   "argumentos": [],
+   "poner_al_dia": false
+  },
+  {
+   "id": "imagenes_creditos",
+   "seccion": "Imágenes",
+   "titulo": "Regenerar los créditos visibles de las imágenes",
+   "cuando": "img/creditos.js (el «Imagen: autor · licencia» bajo cada imagen de terceros) y la lista de LICENCIA.md. Lo hacen solos el guardado de la página Imágenes y la tarea anterior.",
+   "duracion": "un segundo",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/imagenes/generar_creditos.jl",
+   "argumentos": []
+  },
+  {
+   "id": "bibliografia_actualizar",
+   "seccion": "Bibliografía",
+   "titulo": "Actualizar la bibliografía",
+   "cuando": "Tras editar Bibliografia/referencias.json o las citas de un capítulo ([@id], {@id}): valida y regenera referencias.js. Lo hace solo el guardado de la página Referencias.",
+   "duracion": "un segundo",
+   "parametros": [],
+   "programa": "julia_sistema",
+   "script": "herramientas/bibliografia/actualizar_bibliografia.jl",
+   "argumentos": []
+  },
+  {
+   "id": "bibliografia_verificar",
+   "seccion": "Bibliografía",
+   "titulo": "Verificar todas las referencias",
+   "cuando": "Las comprueba contra Crossref (DOI), arXiv u OpenLibrary (ISBN o título) y revisa sus enlaces; el resultado se ve en la página Referencias. «Completar» rellena desde Crossref lo que falte en las que tienen DOI.",
+   "duracion": "unos segundos por referencia",
+   "parametros": [
+    {
+     "nombre": "completar",
+     "tipo": "casilla",
+     "etiqueta": "completar desde Crossref los campos que falten"
+    }
+   ],
+   "programa": "julia_sistema",
+   "script": "herramientas/bibliografia/verificar.jl",
+   "argumentos": [
+    {
+     "param": "completar",
+     "forma": "bandera",
+     "valor": "--completar"
+    }
+   ],
+   "poner_al_dia": false
+  },
+  {
+   "id": "git_estado",
+   "seccion": "Git",
+   "titulo": "Ver el estado de git",
+   "cuando": "Antes de un commit: qué ha cambiado (el commit y el push, desde la terminal o pidiéndolo).",
+   "duracion": "un segundo",
+   "parametros": [],
+   "programa": "git",
+   "argumentos": [
+    "status",
+    "--short",
+    "--branch"
+   ],
+   "poner_al_dia": false
+  }
+ ]
+}

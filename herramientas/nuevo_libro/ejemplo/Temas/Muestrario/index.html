@@ -1,0 +1,278 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: '{{librerias}}'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Muestrario
+
+Este apéndice del LIBRO DE EJEMPLO tiene **un ejemplo de cada cosa que puede llevar un capítulo**. Para ver cómo
+está escrita cada una, ábrelo en el panel («Contenido», el ✎ de este capítulo): el texto y su vista van a la par, y la
+barra de «Insertar» pone cualquiera de estas piezas sin tener que recordar cómo se escriben. Las reglas completas,
+en `herramientas/CONVENCIONES.md`. ^[Esto es una nota al margen EN LÍNEA: se escribe en el texto, entre `^[` y `]`,
+y se coloca sola a la altura de su llamada.]
+
+## Texto
+
+Un párrafo es texto seguido; una línea en blanco empieza otro. Dentro, **negrita** (`**negrita**`), *cursiva*
+(`*cursiva*`), `código` (entre comillas invertidas), un enlace a otro capítulo, el
+[Primer capítulo](../Primer_Capitulo/index.html) (a los capítulos se les llama por su nombre, nunca por su número,
+que cambia al reordenar), y uno a una web, [markdeep](https://casual-effects.com/markdeep/).
+
+Las secciones empiezan con `##` y las subsecciones con `###`; el título del capítulo, con `#`, es solo uno.
+
+### Listas y tablas
+
+- Una lista empieza cada elemento con `-`;
+- o con un número, `1.`, si es numerada.
+
+| Pieza       | Se escribe                 | Se numera sola |
+|-------------|----------------------------|:--------------:|
+| Definición  | `!!!def:#etiqueta Título`  | sí             |
+| Nota        | `!!!note: Título`          | no             |
+| Figura      | `![Figura [etiqueta]: …](img/x.svg)` | sí   |
+[Tabla [piezas]: Algunas piezas y cómo se escriben.]
+
+La [[#piezas]] tiene leyenda, y por eso se puede citar por su etiqueta, `[[#piezas]]`, como todo lo que se numera.
+
+## Fórmulas
+
+En línea, entre dólares: $S(n) = \sum_{i=1}^n i$. Aparte, entre dobles dólares:
+
+$$ \sum_{i=1}^n i = \frac{n(n+1)}{2}, \qquad \sum_{i=1}^n i^2 = \frac{n(n+1)(2n+1)}{6}. $$
+
+## Bloques
+
+Los bloques `!!!` llevan cada tipo su color. Con `#` se numeran solos, cada tipo con su contador, y con una etiqueta
+detrás del `#` se pueden citar: `!!!def:#triangular Número triangular` se cita con `[[#triangular]]`
+(«[[#triangular]]») o `[[##triangular]]` (solo el número, «[[##triangular]]»). Los números nunca se escriben a mano.
+El contenido de un bloque va sangrado cuatro espacios.
+
+!!!def:#triangular Número triangular
+    El $n$-ésimo **número triangular** es $T_n = 1 + 2 + \dots + n$: los puntos de un triángulo con $n$ filas.
+
+!!!teorema:#gauss Fórmula de los números triangulares
+    Para todo $n \geq 1$, $T_n = \frac{n(n+1)}{2}$.
+
+!!!demo
+    Escribiendo la suma dos veces, una al derecho y otra al revés, cada columna suma $n + 1$ y hay $n$ columnas:
+    $2T_n = n(n+1)$.
+
+!!!alg:# Sumar los primeros números
+    1. $s \leftarrow 0$
+    2. Para $i = 1, \dots, n$: $s \leftarrow s + i$
+    3. Devolver $s$
+
+!!!ejemplo:# Los cuatro primeros
+    $T_1 = 1$, $T_2 = 3$, $T_3 = 6$ y $T_4 = 10$, como dice el [[#gauss]] (y se ve en la [[#fig-triangulares]]).
+
+!!!ejercicio:#ej-cuadrados Dos triangulares seguidos
+    Comprueba que $T_{n-1} + T_n = n^2$ y dibújalo con puntos.
+
+!!!note: Una nota
+    Para lo que conviene saber de paso.
+
+!!!warn: Un aviso
+    Para un error frecuente.
+
+!!!att: Atención
+    Para algo que no se debe pasar por alto.
+
+!!!code: Un bloque de código con título
+    Para el código que acompaña al texto sin ser un listado del libro.
+
+!!!avanzado: Para saber más
+    Lo que se puede saltar en una primera lectura. Si una sección NECESITA un capítulo posterior, empieza con un bloque
+    así: `!!!avanzado: ⏭ Requiere el capítulo de …`.
+
+## Código
+
+Un listado, con su leyenda (se cita como «[[#lst-suma]]»):
+
+~~~~ Julia
+function suma_hasta(n)
+    total = 0
+    for i in 1:n
+        total += i
+    end
+    return total
+end
+~~~~
+[Listado [lst-suma]: La suma de los primeros números, como la escribe la librería del libro.]
+
+Un bloque EJECUTABLE (`~~~~ Julia live`): el lector lo ejecuta, lo cambia y lo vuelve a ejecutar con el servidor del
+libro; sin servidor, se ve el resultado guardado. Los bloques de una página comparten sesión, en orden:
+
+~~~~ Julia live
+include("Ejemplo.jl")
+
+[suma_hasta(n) for n in 1:6]
+~~~~
+
+Y uno que se ejecuta como la consola, expresión a expresión (`~~~~ Julia live repl`):
+
+~~~~ Julia live repl
+t = suma_hasta(100)
+t == 100 * 101 ÷ 2
+~~~~
+
+Con `~~~~ Julia live interactivo`, las figuras de Plots se pueden girar y acercar (para 3D o figuras densas).
+
+El lenguaje es la primera palabra de la valla. Los bloques de Python (`~~~~ Python live`, con Pyodide) y de
+JavaScript (`~~~~ JS live`) se ejecutan en el propio navegador, sin servidor y también en la web publicada; cada
+lenguaje tiene su sesión:
+
+~~~~ Python live
+triangulares = [n * (n + 1) // 2 for n in range(1, 7)]
+triangulares
+~~~~
+
+~~~~ JS live
+Array.from({length: 6}, (_, i) => (i + 1) * (i + 2) / 2)
+~~~~
+
+Con `lienzo(ancho, alto)`, un bloque de JavaScript dibuja en vivo bajo sí mismo (animaciones, WebGL, el ratón):
+
+~~~~ JS live
+{   // (entre llaves: sus nombres son solo suyos; si no, otro bloque que redefina `g` recibiría este dibujo)
+  const c = lienzo(320, 120), g = c.getContext('2d');
+  let t = 0;
+  function paso() {
+    g.clearRect(0, 0, 320, 120);
+    for (let n = 1; n <= 6; n++) {          // los números triangulares, latiendo
+      const r = 6 + 3 * n + 4 * Math.sin(t / 15 + n);
+      g.beginPath(); g.arc(n * 48 - 8, 60, r, 0, 2 * Math.PI);
+      g.fillStyle = 'hsl(' + (200 + 20 * n) + ', 50%, 40%)'; g.fill();
+    }
+    t++;
+    requestAnimationFrame(paso);
+  }
+  paso();
+}
+~~~~
+
+Y en 3D, con WebGL y [three.js](https://threejs.org), que el bloque importa de su CDN: la pila gira sola; arrastra para
+girarla y usa la rueda para acercarte. Cada capa es un número triangular, y la pila entera, un número tetraédrico:
+
+~~~~ JS live
+Promise.all([
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/+esm'),
+  import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js/+esm')
+]).then(([THREE, {OrbitControls}]) => {
+  const c = lienzo(480, 360);
+  const render = new THREE.WebGLRenderer({canvas: c, antialias: true});
+  const escena = new THREE.Scene();
+  escena.background = new THREE.Color(0xf4f1ea);
+  const camara = new THREE.PerspectiveCamera(45, 480 / 360, 0.1, 100);
+  camara.position.set(5, 4, 7);
+  const luz = new THREE.DirectionalLight(0xffffff, 2.5);
+  luz.position.set(5, 8, 6);
+  escena.add(luz, new THREE.AmbientLight(0xffffff, 0.6));
+
+  // La capa k (desde arriba) es un triángulo de lado k: 1 + 2 + … + k bolas
+  const capas = 5, bola = new THREE.SphereGeometry(0.5, 32, 16), alto = Math.sqrt(2 / 3);
+  let total = 0;
+  for (let k = 1; k <= capas; k++) {
+    const color = new THREE.Color().setHSL(0.55 + 0.05 * k, 0.5, 0.42);
+    const material = new THREE.MeshStandardMaterial({color: color, roughness: 0.35});
+    for (let i = 0; i < k; i++) {
+      for (let j = 0; j <= i; j++) {
+        const b = new THREE.Mesh(bola, material);
+        b.position.set(j - i / 2,                                   // la fila i tiene i + 1 bolas
+                       (capas - k - (capas - 1) / 2) * alto,        // las capas, una sobre otra
+                       (i - 2 * (k - 1) / 3) * Math.sqrt(3) / 2);   // centradas bajo la de arriba
+        escena.add(b);
+        total++;
+      }
+    }
+  }
+
+  const controles = new OrbitControls(camara, c);
+  controles.enableDamping = true;
+  controles.autoRotate = true;
+  render.setAnimationLoop(() => { controles.update(); render.render(escena, camara); });
+  return total + ' bolas en ' + capas + ' capas';
+})
+~~~~
+
+## Figuras y diagramas
+
+![Figura [fig-triangulares]: Los cuatro primeros números triangulares. La dibuja `img/figuras.jl`, que la vuelve a
+generar; está, como toda imagen, en el registro de créditos.](img/triangulares.svg)
+
+Un diagrama se dibuja con caracteres, en un bloque de tres comillas invertidas con la palabra `diagram`:
+
+```diagram
++-------+        +-------+        +--------+
+| T(1)  +------->| T(2)  +------->|  T(3)  |
+|   1   |  +2    |   3   |  +3    |   6    |
++-------+        +-------+        +--------+
+```
+
+Una página aparte que el lector puede usar sin salir del capítulo (un simulador, una aplicación) se
+INCRUSTA: no se carga hasta que se pulsa su botón y, si la página avisa de su alto, se ajusta a él.
+Con `data-sobre-imagen` ocupa el sitio de la imagen que la sigue, que hace de cartel:
+
+```none
+<div class="incrustado" data-src="incrustado/triangulares.html" data-boton="Probarlo aquí" data-titulo="Números triangulares" data-nota="Página de ejemplo"></div>
+```
+
+(todo en UNA línea: markdeep no reconoce una etiqueta partida en dos)
+
+<div class="incrustado" data-src="incrustado/triangulares.html" data-boton="Probarlo aquí" data-titulo="Números triangulares" data-nota="Página de ejemplo"></div>
+
+## Pestañas
+
+:::tabs
+   :::tab:Con la fórmula
+      $T_{100} = \frac{100 \cdot 101}{2} = 5050$.
+   :::tab:Sumando
+      $1 + 2 + \dots + 100 = 5050$, sumando uno a uno (es lo que hace `suma_hasta`).
+
+Las pestañas también pueden ir DENTRO de un bloque `!!!`, con su sangría, y llevar bloques ejecutables:
+
+!!!ejemplo:# Una suma, en dos lenguajes
+    El mismo cálculo en Python, para leerlo, y en Julia, para ejecutarlo:
+
+    :::tabs sincronizadas
+       :::tab:Python
+          ~~~~ python
+          sum(range(1, 101))
+          ~~~~
+       :::tab:Julia
+          ~~~~ Julia live
+          sum(1:100)
+          ~~~~
+
+    Con `:::tabs sincronizadas`, las pestañas van SINCRONIZADAS: al elegir una, se elige la del mismo título en los
+    demás bloques sincronizados de la página (como este, que viene a continuación), y el navegador lo recuerda en las
+    demás páginas. Sin esa palabra (como el primero), cada bloque es independiente.
+
+:::tabs sincronizadas
+   :::tab:Python
+      ~~~~ python
+      [n * (n + 1) // 2 for n in range(1, 7)]
+      ~~~~
+   :::tab:Julia
+      ~~~~ Julia live
+      [suma_hasta(n) for n in 1:6]
+      ~~~~
+
+## Notas al margen
+
+Además de las notas en línea, una nota puede escribirse aparte, como bloque, y llamarse por su
+etiqueta$^{#nota-bloque}$.
+
+!!!side:#nota-bloque
+    Una nota escrita como bloque `!!!side:#etiqueta` y llamada con `$^{#etiqueta}$`: útil para las notas largas.
+
+## Una sección avanzada {avanzado}
+
+Al final del título de una sección, `{avanzado}` la marca como AVANZADA: se puede dejar para una segunda lectura, y un
+curso puede quitarla sin quitar el resto del capítulo. La marca no sale en el texto ni cambia el ancla de la sección: en
+su lugar, una etiqueta junto al título (también en el índice).
+
+## Citas
+
+Las referencias viven en el registro del libro (`Bibliografia/referencias.json`, página «Referencias» del panel) y se
+citan por su clave: entre paréntesis [@graham1994], con página o capítulo [@graham1994, cap. 2], o dentro de la frase,
+como hace {@graham1994}. La lista del final se hace sola, con las citadas y las lecturas recomendadas.
+
+## Referencias
+
+<div class="referencias" data-lecturas="knuth1997"></div>
