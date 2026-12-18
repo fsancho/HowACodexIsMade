@@ -3,7 +3,174 @@
 
 <!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Ejecutar_el_Codigo/index.html: keep them in step -->
 <!-- NOTA: Reading_a_Codex links to the section «Self-checking exercises» (#selfchecking_exercises): keep that title -->
-<!-- CLAUDE: translate this chapter from Codicarium/Temas/Ejecutar_el_Codigo/index.html -->
+<!-- CLAUDE: redo the screenshots (cascada, empieza, lienzo_3d) with this codex, in English -->
 
-!!!note: This chapter is still being translated
-    Meanwhile, you can read it in Spanish, in the tutorial *Cómo se hace un códice*: [Ejecutar el Codigo](https://codicarium.eu/tutorial/Temas/Ejecutar_el_Codigo/index.html).
+The code blocks of a codex are not only for reading: they run in the page itself, they can be changed and run again. This chapter tells how to use them while reading; how they are written is told in [Runnable code](../Runnable_Code/index.html), in the author's part.
+
+## The buttons of a block
+
+A runnable block carries the label **▶ live** in its title and, below it, its buttons^[for some languages, you need the local server running. If it is not, the block shows its prerecorded output and tells you so.], as the following example shows:
+
+~~~~ Julia live
+# The sum of the first n numbers, in two ways
+n = 100
+sum_one_by_one = sum(1:n)
+formula = n * (n + 1) ÷ 2
+(sum_one_by_one, formula)
+~~~~
+
+* **▶ Run** runs the block and shows below it what it prints, its figures and the value of its last line (not if it ends in `;`). While it works, the button becomes **■ Stop**.
+* **✎ Edit** (or a double click on the code) lets you change it; `Ctrl+Enter` runs it. Try another `n`. **↶ Original** goes back to the page's code.
+* **↺ Restart** starts the page's session from scratch: everything defined is forgotten.
+
+### The page's session
+
+The blocks of a page share a **session**, like the cells of a notebook: what one defines, the following ones use.
+
+The next example uses the variable `n`, with its value, from the previous example:
+
+~~~~ Julia live
+squares = [k^2 for k in 1:n]
+sum(squares)
+~~~~
+
+If you run a block without having run the previous ones, the page runs them first, in order. But there is no **cascading** update: if you change `n` above and run that block again, this one is NOT redone by itself. The page warns about it (its output fades, with «this output may be out of date») and offers **▶ Run them**, which runs the following blocks again, in order. While you edit a block, its output also warns that it is the output of the previous code.
+
+![Figure [fig-cascada]: The two blocks above, with the codex server: both were run and then, once more, the first one. The second keeps its result, faded and with the warning, and the first one offers to run it again.](img/cascada.png)
+
+Each language has its own session: [Julia](https://julialang.org) blocks do not see the variables of [Python](https://www.python.org) blocks, nor the other way round (although a codex offers ways to pass data between servers of different languages, as [Runnable code](../Runnable_Code/index.html) tells).
+
+### The modes
+
+A block marked as a **console** (`repl`) runs expression by expression, and its output shows each one next to its result straight away, as a usual console would:
+
+~~~~ Julia live repl
+x = 7
+x^2
+x / 2
+~~~~
+
+A block with an **interactive** figure lets you interact with it, for instance rotate it and zoom in with the mouse.
+
+## Without installing anything
+
+Besides Julia, the base language on which the whole system works, a codex supports **Python** and **[JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript)** blocks, which run in the browser itself: they work without installing anything, also on the codex's published website.
+
+:::tabs synced
+    :::tab:Python
+        ~~~~ Python live
+        # The same sum, in Python
+        n = 100
+        sum(range(1, n + 1)), n * (n + 1) // 2
+        ~~~~
+    :::tab:JavaScript
+        ~~~~ JS live
+        // The same sum, in JavaScript
+        const n = 100;
+        let total = 0;
+        for (let k = 1; k <= n; k++) total += k;
+        [total, n * (n + 1) / 2]
+        ~~~~
+
+* **Python** works with [Pyodide](https://pyodide.org), Python compiled for the browser. The first time you run a block, the browser downloads Python and the packages it uses (a few seconds, with a connection); after that, they stay stored. The usual packages work ([numpy](https://numpy.org), [pandas](https://pandas.pydata.org), [scipy](https://scipy.org), [scikit-learn](https://scikit-learn.org), [matplotlib](https://matplotlib.org)…), and so do the [PyPI](https://pypi.org) packages written only in Python, but not those with compiled code that has no version for the browser (such as [PyTorch](https://pytorch.org), [TensorFlow](https://www.tensorflow.org), …).
+
+* **JavaScript** is the browser's own language: it downloads nothing. Its blocks can draw on a **live canvas**, with animations, 3D scenes and the mouse (there are examples in [Runnable code](../Runnable_Code/index.html)).
+
+![Figure [fig-lienzo]: A live canvas, from the chapter [Runnable code](../Runnable_Code/index.html#live_canvas/in_3d_with_threejs): a 3D scene that rotates by itself and moves with the mouse, drawn by a JavaScript block in the browser.](img/lienzo_3d.png)
+
+**Julia** blocks need the codex server to run (what follows). Without it, each block shows the **saved result** from when the page was prepared: you can see what it does, but you cannot change it or run it again.
+
+![Figure [fig-donde]: Where each block runs: Python and JavaScript blocks, in the browser itself; Julia blocks, in the codex server that you start on your computer (it comes in the exercise package). If it is not running, the page shows the saved result.](img/donde_se_ejecuta.svg)
+
+## The codex server
+
+The server is a small Julia program that you start on your computer and that runs the Julia blocks of the pages. To have it:
+
+1. **Install Julia** (with [juliaup](https://github.com/JuliaLang/juliaup), the official installer; the instructions are at [julialang.org/downloads](https://julialang.org/downloads/)).
+2. **Download the codex's exercise package** and unzip it wherever you want to work. It brings the codex's libraries, its exercise scripts, its data and the server.
+3. **Start it**: on Windows, double-click `arrancar.bat`, inside the package folder; on macOS or Linux, `sh arrancar.sh` in a terminal, inside it.
+
+The details, step by step, are on the [Start here](../../Julia/empieza.html) page, in the resources of the codices' front pages.
+
+![Figure [fig-empieza]: The «Start here» page of a codex: the five steps to prepare the reader's computer, from installing Julia to working with the exercise scripts in VS Code.](img/empieza.png)
+
+The **first time**, the server installs the Julia packages the codex uses: it needs a connection and can take several minutes. After that, starting takes less than a minute. While its window is open, the Julia blocks of every page work; to stop it, close the window (or press `Ctrl+C` in it).
+
+!!!note: How the page finds it
+    The server opens the first free port between 8100 and 8119, and the pages look for it there by themselves: there is nothing to configure, and you can have the servers of several codices open at once. The first time, the browser may ask whether you allow the page to access your local network: it is to talk to the server on your computer, and you have to accept if you want this feature.
+
+!!!att: Your work, in `mis_practicas`
+    When the author publishes a new version of the package, the pages will tell you (at the bottom right). To update, replace the whole folder except `mis_practicas`, which is for your files and does not come in the updates.
+
+The server runs real code on your computer, and it is careful: it only listens on your own computer, not on the network, and it only accepts code from its pages and from the codex's website. Even so, only run code you understand, from a codex you trust.
+
+### Your language model
+
+The server is also where, if you want, you set up the assistant's language model (in «set up your model», in the assistant's panel): its address and its key stay on your computer. With it, the assistant writes answers with the codex's text and explains errors (what follows). Without it, everything else works the same.
+
+## When something fails
+
+An error is shown under the block with the **line of the block** where it happened (not that of an internal file). This one fails on purpose:
+
+~~~~ Julia live
+scores = [7.5, 9, 6]
+average_score = sum(scores) / length(score)
+~~~~
+
+Under a Julia error, if you have set up your language model, **🛟 Why does it fail?** appears: it sends the model the code, the error and the help of the codex functions it uses, and its explanation appears below.
+
+Other frequent problems:
+
+* **A block takes too long**: press **■ Stop**, or wait: after 60 seconds it is cut off by itself. Either way, the page's Julia session starts from scratch (you would have to run the previous blocks again).
+* **The Julia blocks say you should start the server, and it is already running**: reload the page; if nothing changes, check that you accepted the browser's local network permission.
+* **A Python block says it cannot find a package**: either it is not written only in Python, or there is no connection to download it the first time.
+* **A block gives a different result from the saved one**: perhaps you ran another block before that changed a variable this one uses (the session is the page's); pressing **↺ Restart** and running them in order clears it up.
+
+## Self-checking exercises
+
+Some blocks are EXERCISES: they carry the **✓ Check** button and open ready to write in. Write your solution and press **✓ Check** (or `Alt+Enter` in the block): the page runs your code and passes it the exercise's **tests**, and tells you which ones it passes and, for those it does not, what your code gives and what was expected. Here is one: press «✓ Check» as it is, to see what a failing test looks like, and then solve it.
+
+!!!exercise:# Backwards
+    Write `backwards(text)`, which returns the text backwards: `backwards("hello")` gives `"olleh"`.
+
+    ~~~~ JS live exercise
+    function backwards(text) {
+      return text;  // your code
+    }
+    ~~~~
+
+    ~~~~ JS tests
+    backwards("hello") === "olleh"
+    backwards("") === ""                         // the empty text
+    backwards("level") === "level"               // a palindrome
+    backwards(backwards("codex")) === "codex"    // twice, the original
+    ~~~~
+
+    ~~~~ JS solution
+    function backwards(text) {
+      return [...text].reverse().join("");
+    }
+    ~~~~
+
+If it does not pass them all:
+
+* **📋 Copy for a chat** copies the statement, your code and the failing tests, with some instructions so that the model gives you a **hint without giving you the solution**, to paste into the chat you use. With your language model set up in the codex server, **🛟 Why does it fail?** (here, under the failing tests) gives you that hint in the page itself.
+* After the first attempt, if the exercise has one, **💡 See a solution** (try first: getting it wrong also teaches).
+
+Your version is kept in [your notebook](../Reading_a_Codex/index.html#my_notebook) as you write: if you come back another day, you find it as you left it (**↶ Original** goes back to the book's). A solved exercise carries **✓ Solved** in its title, and «📓 My notebook» counts the ones you have solved and offers **⬇ My exercises (Markdown)**: all of them, with their state and your code, for instance to hand them in for a course.
+
+JavaScript and Python exercises are checked in the browser, also on the published website; Julia ones, with the codex server running.
+
+## The exercise scripts
+
+If a codex comes with an exercise package, the package can also bring each chapter's EXERCISE SCRIPTS (for instance, in `Julia/Practicas/`, one folder per chapter), to work on your computer more calmly than in the page. They are meant for **[VS Code](https://code.visualstudio.com)** with the [Julia extension](https://www.julia-vscode.org):
+
+1. Open the whole package folder (File → Open Folder): that way VS Code uses the codex's environment, with its packages.
+2. Open an exercise script. Each piece that starts with `##` is a **cell**: put the cursor in it and press `Shift+Enter` to run it. The explanations go between the cells, as comments.
+3. Your own files go in `mis_practicas`; from them, the codex's libraries are loaded with their relative path (`include("../Julia/Librerias/Name.jl")`).
+
+The functions of the libraries are the same ones the page's blocks use, with their help: what you learn in the page you keep using in the exercise scripts.
+
+## References
+
+<div class="referencias" data-lecturas=""></div>

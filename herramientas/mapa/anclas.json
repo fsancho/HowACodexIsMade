@@ -116,6 +116,56 @@
    "nivel": 1,
    "texto": "Running the code",
    "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "The buttons of a block",
+   "ancla": "buttons_of_block"
+  },
+  {
+   "nivel": 3,
+   "texto": "The page's session",
+   "ancla": "buttons_of_block/pages_session"
+  },
+  {
+   "nivel": 3,
+   "texto": "The modes",
+   "ancla": "buttons_of_block/modes"
+  },
+  {
+   "nivel": 2,
+   "texto": "Without installing anything",
+   "ancla": "without_installing_anything"
+  },
+  {
+   "nivel": 2,
+   "texto": "The codex server",
+   "ancla": "codex_server"
+  },
+  {
+   "nivel": 3,
+   "texto": "Your language model",
+   "ancla": "codex_server/your_language_model"
+  },
+  {
+   "nivel": 2,
+   "texto": "When something fails",
+   "ancla": "when_something_fails"
+  },
+  {
+   "nivel": 2,
+   "texto": "Self-checking exercises",
+   "ancla": "selfchecking_exercises"
+  },
+  {
+   "nivel": 2,
+   "texto": "The exercise scripts",
+   "ancla": "exercise_scripts"
+  },
+  {
+   "nivel": 2,
+   "texto": "References",
+   "ancla": "references"
   }
  ],
  "Creating_a_Codex/index.html": [

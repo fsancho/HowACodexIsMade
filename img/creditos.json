@@ -73,5 +73,65 @@
   ],
   "alt": "Figura [fig-recorridos]: Cinco formas de recorrer un mismo códice (aquí, cuatro capítulos de tres secciones): en orden; un curso, que deja fuera un capítulo y una sección avanzada; un itinerario hacia un objetivo, con sus requisitos completos o en resumen; el mapa, de un concepto hacia lo que necesita; y el asistente, de una pregunta a las secciones que la responden.",
   "existe": true
+ },
+ "Temas/Running_the_Code/img/cascada.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Running_the_Code/index.html"
+  ],
+  "alt": "Figura [fig-cascada]: Los dos bloques de arriba, con el servidor del códice: se ejecutaron los dos y después, otra vez, el primero. El segundo conserva su resultado, apagado y con el aviso, y el primero ofrece volver a ejecutarlo.",
+  "existe": true
+ },
+ "Temas/Running_the_Code/img/empieza.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Running_the_Code/index.html"
+  ],
+  "alt": "Figura [fig-empieza]: La página «Empieza aquí» de este códice: los cinco pasos para preparar el ordenador del lector, de instalar Julia a trabajar con las prácticas en VS Code.",
+  "existe": true
+ },
+ "Temas/Running_the_Code/img/lienzo_3d.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Running_the_Code/index.html"
+  ],
+  "alt": "Figura [fig-lienzo]: Un lienzo vivo, del capítulo [El código ejecutable](../Codigo_Ejecutable/index.html#el_lienzo_vivo/en_3d_con_threejs): una escena en 3D que gira sola y se mueve con el ratón, dibujada por un bloque de JavaScript en el navegador.",
+  "existe": true
+ },
+ "Temas/Running_the_Code/img/donde_se_ejecuta.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Own figure (where each block runs), translated from the Spanish example codex.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Running_the_Code/index.html"
+  ],
+  "alt": "Figura [fig-donde]: Dónde se ejecuta cada bloque: los de Python y JavaScript, en el propio navegador; los de Julia, en el servidor del códice que arrancas en tu ordenador (viene en el paquete de prácticas). Si no está en marcha, la página muestra el resultado guardado.",
+  "existe": true
  }
 }
