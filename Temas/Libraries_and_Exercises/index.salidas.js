@@ -1,0 +1,2 @@
+// Resultados guardados de los bloques ejecutables de index.html (Julia/Servidor/guardar_resultados.jl). No editar a mano.
+window.LIBRO_SALIDAS = {"bloques":[{"resultado":{"segundos":0.84,"salida":"","valor":"(55, 5050)","figuras":[],"error":null},"codigo":"include(\"Example.jl\")\n\nsum_up_to(10), sum_up_to(100)"},{"resultado":{"segundos":0.17,"salida":"","valor":"(5.5, 5.5, 5.0)","figuras":[],"error":null},"codigo":"include(\"Example.jl\")\n\nn = 10\narithmetic_mean(1:n), (n + 1) / 2, arithmetic_mean([2.0, 4.0, 9.0])"}]};

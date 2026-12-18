@@ -283,5 +283,20 @@
   ],
   "alt": "Figura [fig-escribir-pagina]: La misma página en el modo «Sobre la página»: solo la vista, y un doble clic en un párrafo lo abre en su sitio para retocarlo (al pulsar fuera, el cambio pasa al texto).",
   "existe": true
+ },
+ "Temas/Libraries_and_Exercises/img/ayuda.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Libraries_and_Exercises/index.html"
+  ],
+  "alt": "Figura [fig-ayuda]: La ayuda emergente de        , con el ratón sobre ella en el bloque de [Una función que usa\notra](#una_funci%C3%B3n_que_usa_otra): su firma, su docstring y el fichero y la línea donde está definida.",
+  "existe": true
  }
 }

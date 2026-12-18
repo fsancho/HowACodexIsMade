@@ -429,6 +429,51 @@
    "nivel": 1,
    "texto": "Libraries and exercises",
    "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "A library",
+   "ancla": "library"
+  },
+  {
+   "nivel": 3,
+   "texto": "The principles",
+   "ancla": "library/principles"
+  },
+  {
+   "nivel": 2,
+   "texto": "A function that uses another",
+   "ancla": "function_that_uses_another"
+  },
+  {
+   "nivel": 3,
+   "texto": "Libraries that load others",
+   "ancla": "function_that_uses_another/libraries_that_load_others"
+  },
+  {
+   "nivel": 2,
+   "texto": "Docstrings and pop-up help",
+   "ancla": "docstrings_and_popup_help"
+  },
+  {
+   "nivel": 2,
+   "texto": "Exercise scripts",
+   "ancla": "exercise_scripts"
+  },
+  {
+   "nivel": 2,
+   "texto": "Name clashes",
+   "ancla": "name_clashes"
+  },
+  {
+   "nivel": 2,
+   "texto": "Fingerprints",
+   "ancla": "fingerprints"
+  },
+  {
+   "nivel": 2,
+   "texto": "References",
+   "ancla": "references"
   }
  ],
  "Concept_Map/index.html": [

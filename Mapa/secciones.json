@@ -596,8 +596,71 @@
    "ancla": null,
    "titulo": "Libraries and exercises",
    "nivel": 1,
-   "cuerpo": "<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Librerias_y_Practicas/index.html: keep them in step -->\n<!-- CLAUDE: translate this chapter from Codicarium/Temas/Librerias_y_Practicas/index.html -->\n\n!!!note: This chapter is still being translated\n    Meanwhile, you can read it in Spanish, in the tutorial *Cómo se hace un códice*: [Librerias y Practicas](https://codicarium.eu/tutorial/Temas/Librerias_y_Practicas/index.html).",
-   "huella": "db7f4241481e"
+   "cuerpo": "<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Librerias_y_Practicas/index.html: keep them in step. Its library, Julia/Librerias/Example.jl, translates Ejemplo.jl, and its exercise script, Julia/Practicas/Libraries_and_Exercises/Examples.jl, Ejemplos.jl -->\n<!-- CLAUDE: redo the screenshot ayuda.png with this codex (the help of arithmetic_mean) -->\n\nThe code of a codex does not live only in its pages. What is used in several places goes in its **libraries**: code files loaded by the blocks of the pages and by the **exercise scripts** the reader works with on their computer.\n\nThis chapter tells how they are organised, with this codex's example library, `Example.jl`, and what the system does with them: the pop-up help, the exercise scripts, the name clashes and what is redone when they change. Bear in mind that it only explains how [Julia](https://julialang.org) is organised.",
+   "huella": "92f86fdd538c"
+  },
+  {
+   "ancla": "library",
+   "titulo": "A library",
+   "nivel": 2,
+   "cuerpo": "The libraries are in the folder given in `libro.toml` (`[codigo] librerias`; in this codex, `Julia/Librerias`). A block in a page loads one with `include` and its name, without a path: the server looks for it in that folder.\n\nThis codex's library starts with a simple idea:\n\n!!!definition:#suma Sum of the first numbers\n    The **sum of the first $n$ natural numbers** is $S(n) = 1 + 2 + \\dots + n$, which equals $\\frac{n(n+1)}{2}$.\n\nIn the library, the function `sum_up_to` computes it by adding one by one, as the definition says (and not with the formula): that way the algorithm can be seen.\n\n~~~~ Julia\n\"\"\"\n    sum_up_to(n) -> Int\n\nThe sum of the first `n` natural numbers, adding them one by one (and not with\nthe formula n(n+1)/2: that way the algorithm can be seen).\n\"\"\"\nfunction sum_up_to(n)\n    total = 0\n    for i in 1:n\n        total += i\n    end\n    return total\nend\n~~~~\n[Listing [lst-suma]: `sum_up_to`, in `Julia/Librerias/Example.jl`.]\n\nFrom a page, it is loaded and used:\n\n~~~~ Julia live\ninclude(\"Example.jl\")\n\nsum_up_to(10), sum_up_to(100)\n~~~~\n\nHover over `sum_up_to` in the block: that is the pop-up help, which comes from the docstring (we will see it in [Docstrings and pop-up help](#docstrings_and_popup_help)).",
+   "huella": "a9e644a2193f"
+  },
+  {
+   "ancla": "library/principles",
+   "titulo": "The principles",
+   "nivel": 3,
+   "cuerpo": "The system does not impose how code is written, but the libraries of its codices follow some principles, those of a book that teaches:\n\n* **Understanding before efficiency**: readable code, expressive names in the codex's language, explicit steps that reflect the text's pseudocode, and comments that connect each piece with the theory.\n* **Minimal dependencies**: the language as pure as possible; each added package is one more thing the reader has to install.\n* **Functions as arguments** (the neighbours, the heuristic, the energy…), so that the same algorithm serves many problems.\n* A library does not assume it is loaded in `Main` (it uses `@__MODULE__`), and it is compatible with Julia 1.10.\n\nListings of the libraries' code, such as [[#lst-suma]], are for reading; **usage examples**, on the other hand, go in runnable blocks, without hand-written output.",
+   "huella": "9a3c108d7387"
+  },
+  {
+   "ancla": "function_that_uses_another",
+   "titulo": "A function that uses another",
+   "nivel": 2,
+   "cuerpo": "!!!definition:#media Arithmetic mean\n    The **mean** of $x_1, \\dots, x_n$ is $\\bar{x} = \\frac{1}{n}\\sum_{i=1}^n x_i$: their sum divided by how many there are.\n\nThe mean of the first $n$ numbers is, by [[#suma]], $\\frac{(n+1)}{2}$. The library has a second function, `arithmetic_mean`, and we check it:\n\n~~~~ Julia live\ninclude(\"Example.jl\")\n\nn = 10\narithmetic_mean(1:n), (n + 1) / 2, arithmetic_mean([2.0, 4.0, 9.0])\n~~~~\n\nThe mean needs the sum. On the [concept map](../../Mapa/index.html), the mean has the sum as a PREREQUISITE (we will see it in [The concept map and paths](../Concept_Map/index.html)).\n\n!!!exercise:#ej-mediana The median\n    The **median** is the central value of some sorted data. Write `median(xs)` in the library, with its docstring, and compare it with the mean on `[1, 2, 3, 100]`. Which one describes those data better?",
+   "huella": "3167306fc4fb"
+  },
+  {
+   "ancla": "function_that_uses_another/libraries_that_load_others",
+   "titulo": "Libraries that load others",
+   "nivel": 3,
+   "cuerpo": "A library can load another one from the same folder without a path, `include(\"Other.jl\")`: they are loaded together in the session, and one that is already loaded is not loaded again (unless the file has changed).\n\nIf a library is large, or comes from another project, it can live in a **subfolder** (`Librerias/Package/src/…`). Then, above it, an ENTRY file (`Librerias/Package.jl`) loads it:\n\n~~~~none\ninclude(joinpath(@__DIR__, \"Package\", \"src\", \"Package.jl\"))\nusing .Package\n~~~~\n\nand that is what the pages and the exercise scripts load. The pop-up help, the fingerprints and the search for clashes follow the `include`s along the whole chain, as long as they are written like this: `include(\"x.jl\")` (relative to the file that does it) or `include(joinpath(@__DIR__, …))`.\n\nIf the library is a COPY from another project, the codex declares the copy (a `copias` piece in `herramientas/panel/piezas_libro.json`) and a task that synchronises it (`herramientas/comprobar/copiar.jl`): the panel warns when the original changes.",
+   "huella": "b42b6510fdb0"
+  },
+  {
+   "ancla": "docstrings_and_popup_help",
+   "titulo": "Docstrings and pop-up help",
+   "nivel": 2,
+   "cuerpo": "Each function and each type of a library carries its **docstring**, whose first indented line is the SIGNATURE, with what it returns:\n\n~~~~none\n\"\"\"\n    arithmetic_mean(xs) -> Float64\n\nThe arithmetic mean of the numbers `xs`: their sum divided by how many there are.\n\"\"\"\n~~~~\n\nThe pages' **pop-up help** comes from the docstrings: in the code blocks, the names of the libraries' functions and types are underlined with dots, and hovering over them shows their signature, their explanation and where they are defined. So do the names quoted in the text as code, if they belong to a library: `arithmetic_mean`. The index of that help (`md/ayuda_julia.js`) is redone by the task «Regenerate the tooltip help index», and also, by themselves, by the one that saves the blocks' results and the one that prepares the exercise package.\n\n![Figure [fig-ayuda]: The pop-up help of `media` (the Spanish example codex's `arithmetic_mean`), with the mouse over it in the block of [A function that uses another](#function_that_uses_another): its signature, its docstring and the file and line where it is defined.](img/ayuda.png)",
+   "huella": "f6eb2b9a117c"
+  },
+  {
+   "ancla": "exercise_scripts",
+   "titulo": "Exercise scripts",
+   "nivel": 2,
+   "cuerpo": "Exercise scripts are files for working in [VS Code](https://code.visualstudio.com), cell by cell. They go in the exercise folder given in `libro.toml`, in a subfolder with the SAME name as the chapter's: this one's, in `Julia/Practicas/Libraries_and_Exercises/`. They load the libraries with their relative path:\n\n~~~~none\n#=\nExamples.jl — exercise script for the chapter «Libraries and exercises»\n\nHOW TO USE IT IN VS CODE\n  Each piece that starts with «##» is a CELL: put the cursor in it and press Shift+Enter to run it.\n=#\n\n## Load the library (relative path from this folder)\ninclude(\"../../Librerias/Example.jl\")\n\n## Check the sum with the formula\nn = 100\nsum_up_to(n) == n * (n + 1) ÷ 2\n~~~~\n\n* A line that starts with `##` is a **new cell**: beware of drawings made with characters (a board, a maze) that start like that.\n* Explanations go between `#=` and `=#`. A string on its own right before another line is a docstring of what follows, not a comment.\n* `@which` and company need `using InteractiveUtils` outside the console.\n\nAfter touching a library, the task «**Run all exercise scripts**» checks that they still work. The exercise scripts reach the reader in the **exercise package**, with the libraries and the server (we will see it in [Publishing](../Publishing/index.html)).",
+   "huella": "c9089df2951a"
+  },
+  {
+   "ancla": "name_clashes",
+   "titulo": "Name clashes",
+   "nivel": 2,
+   "cuerpo": "The libraries are loaded together in the same session, so two of them can CLASH: define the same name. Types with the same name clash (or a type and a function), and so do methods with the SAME signature; two methods of a function with different signatures live together without trouble. Internal names, those starting with `_`, also clash.\n\n* Faced with a clash, the first thing is to **rename**.\n* A library goes in its own module only if it is large, or if it has a type that would clash with another and cannot be renamed naturally.\n\nWhen creating or extending a library, the task «**Look for name clashes between libraries**» searches for them among all of them.",
+   "huella": "8bd6c65d4dbe"
+  },
+  {
+   "ancla": "fingerprints",
+   "titulo": "Fingerprints",
+   "nivel": 2,
+   "cuerpo": "The panel knows which pages use each library (by their `include`s, following the chain), and keeps the **fingerprint** of the code: a digest of its text WITHOUT the comments. When the fingerprint changes, it warns that the saved results of those pages may be out of date, and «Bring up to date» redoes them. Changing a comment or a docstring does not change the fingerprint: it does not force anything to be redone (only the pop-up help, which comes from the docstrings).\n\nHence the rule when touching a library: check its exercise scripts and the blocks of the chapters that use it. The panel says which ones they are.",
+   "huella": "d8602c4fa7e9"
+  },
+  {
+   "ancla": "references",
+   "titulo": "References",
+   "nivel": 2,
+   "cuerpo": "<div class=\"referencias\" data-lecturas=\"\"></div>",
+   "huella": "07eb1baf4ba5"
   }
  ],
  "Concept_Map/index.html": [
