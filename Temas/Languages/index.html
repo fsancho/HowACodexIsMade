@@ -2,7 +2,95 @@
 # Languages
 
 <!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Idiomas/index.html: keep them in step -->
-<!-- CLAUDE: translate this chapter from Codicarium/Temas/Idiomas/index.html -->
 
-!!!note: This chapter is still being translated
-    Meanwhile, you can read it in Spanish, in the tutorial *Cómo se hace un códice*: [Idiomas](https://codicarium.eu/tutorial/Temas/Idiomas/index.html).
+Two languages live together in the system, and they need not be the same. One is the **codex's**: that of its readers, in which the buttons of the blocks, «Definición» or «Definition», the front page, the map and the courses come out. The other is the **author's**: that of whoever writes it, in which the Scriptorium, the panel and the tools speak to them. So an author who works in Spanish can write a codex in English —this very codex is one—, and an author who prefers English can maintain a codex in Spanish.
+
+What the author writes (the chapters, their titles, the descriptions in the contents, the concepts of the map) is in whatever language they write it in: the system does not translate it. What the system puts in by itself does come out in the right language.
+
+## The codex's language
+
+It is chosen when the codex is created, in the Scriptorium's form (by default, the author's), and it stays in `libro.toml`:
+
+~~~~none
+[libro]
+idioma = "en"
+~~~~
+
+It is changed on the **Settings** page of the panel; then «Apply the codex settings» and «Bring up to date», which redo the front page, the map and everything else that is generated. Each page repeats it in its first line, in the `lang` attribute (`<meta charset="utf-8" lang="en">`), which the browser uses (to hyphenate words, for instance, or to read the page aloud).
+
+With that, the reader sees in that language everything the system puts in the pages: the buttons and notices of the runnable blocks, the names of the `!!!` blocks («Definition 4», «Theorem 2»), the captions («Figure 3»), the references, the concept map, the paths, the courses, the self-assessment, the assistant (and the instructions it gives its language model) and the guide of the codex's server. A new codex in English is also born with its template in English: the read-me, the example chapter, the library and the exercise script, with their folders and functions in English (`First_Chapter`, `Example.jl`, `sum_up_to`).
+
+Today the possible languages are Spanish and English. A new one is a file of translations, without touching the code (as told at the end of the chapter).
+
+## Writing in the codex's language
+
+What the author writes in the pages and in the code also has its English version, so that a codex in English does not have to mix Spanish words into its text:
+
+| In Spanish | In English |
+|---|---|
+| `!!!def`, `!!!teorema`, `!!!lema`, `!!!proposicion`, `!!!corolario`, `!!!principio` | `!!!definition`, `!!!theorem`, `!!!lemma`, `!!!proposition`, `!!!corollary`, `!!!principle` |
+| `!!!observacion`, `!!!alg`, `!!!ejemplo`, `!!!ejercicio`, `!!!demo`, `!!!avanzado` | `!!!remark`, `!!!algorithm`, `!!!example`, `!!!exercise`, `!!!proof`, `!!!advanced` |
+| `## Título {avanzado}` | `## Title {advanced}` |
+| `:::tabs sincronizadas` | `:::tabs synced` |
+| `~~~~ Julia live interactivo` | `~~~~ Julia live interactive` |
+| `:::pieza` | `:::widget` |
+| `compartir`, `compartido` | `share`, `shared` |
+| `lienzo`, `deslizador`, `boton`, `cargar`, `figura` | `canvas`, `slider`, `button`, `load`, `figure` |
+| `ErrorDeJulia` (Python) | `JuliaError` |
+| `[Listado [x]: …]`, `Figura`, `Tabla` | `[Listing [x]: …]`, `Figure`, `Table` |
+
+Both forms are valid in any codex, whatever its language; what changes is how they look: a `!!!def` in a codex in English comes out as «Definition». The same block, in both versions:
+
+:::tabs synced
+:::tab:En español
+    ~~~~none
+    !!!def:#media Media aritmética
+        La suma de los valores dividida entre cuántos son.
+
+    ```Julia live
+    compartir(:muestra, [2, 3, 5, 7])
+    ```
+    ~~~~
+:::tab:In English
+    ~~~~none
+    !!!definition:#mean Arithmetic mean
+        The sum of the values divided by how many there are.
+
+    ```Julia live
+    share(:sample, [2, 3, 5, 7])
+    ```
+    ~~~~
+
+What does NOT have an English version are the configuration files and the registers (`libro.toml`, `Temas/indice.json`, `Mapa/conceptos.json`, `curso.json`…): their keys stay in Spanish, but the author hardly ever touches them by hand, because they are edited from the pages of the panel, which speak to them in their language.
+
+## Language models, in the codex's language
+
+What a language model proposes for the codex (the concepts of a chapter, the summaries, the glue texts of the paths, the self-assessment questions, the uses of the libraries) is asked of it in the codex's language, and it answers in that language. So are the notices it is sent back if its answer is not valid and it has to try again. So what reaches the **Review** queue is already in the readers' language, even if the panel that shows it is in the author's.
+
+(See [Language models](../Language_Models/index.html) for what each model proposes and how it is reviewed.)
+
+## The author's language
+
+It is a preference of each person, not of a codex: it is chosen in the 🌐 selector of the Scriptorium's bar and applies to all their codices. Panels that are open follow it without restarting. In that language come out the Scriptorium, the pages of the panel, the names and statuses of the pieces, the tasks and what they write in their console, and the messages of the tools.
+
+To try the system in another language without changing the preference, the environment variable `CODICE_IDIOMA_AUTOR` (`CODICE_IDIOMA_AUTOR=en`) imposes it for as long as the process lasts.
+
+## Translating the system {advanced}
+
+This section is for whoever wants to take the system to a new language, or bring a translation up to date. Each text the system shows is written in Spanish in the code, and that Spanish sentence is the key of its translation: one catalogue per language pairs it with its version. There are three catalogues, one for each kind of text:
+
+* `md/idiomas/<code>.js`: what the **reader** sees in the codex's pages (it travels with the codex and is published with its website);
+* `herramientas/idiomas/<code>.js`: what the **author** sees in the panel and in the tools;
+* `biblioteca/idiomas/<code>.js`: the **Scriptorium**.
+
+To these are added the instructions to the language models: those of the reader's assistant, in `md/idiomas/asistente_<code>.js`, and those of the tools that propose something for the codex, in `herramientas/idiomas/modelos_<code>.toml`.
+
+The **Translations** piece of the panel's Status page compares the code with the catalogues: if there are untranslated texts (a new text, or one that has been retouched in Spanish) or translations nobody uses any more, it becomes out of date and says so, language by language. The same, with a command:
+
+~~~~none
+julia --project=Julia/Servidor herramientas/idiomas/traducciones.jl
+~~~~
+
+The missing ones do not have to be written by hand: the task **Propose the missing translations (LLM)** (in the piece, the button «Propose them (LLM)») asks a language model for them, in batches, with what is already translated as a glossary so that it always uses the same words. It checks that each proposal keeps the gaps of the original (`{n}`, `{fichero}`…) and both forms of the plurals, and leaves them in the **Review** queue, with the Spanish text alongside. There they are accepted as they are, retouched before accepting them, or removed; when accepted, they go into the catalogue, and if one is accepted by mistake, it can be undone.
+
+For a new language, you create its empty reader catalogue (for example `md/idiomas/pt.js`, with the same header as `en.js` and an empty object) and the author one if you want the panel in that language; from that moment the piece counts it, the Scriptorium's form offers it for a new codex and the model can propose everything that is missing.

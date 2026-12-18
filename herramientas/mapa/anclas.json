@@ -738,6 +738,31 @@
    "nivel": 1,
    "texto": "Languages",
    "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "The codex's language",
+   "ancla": "codexs_language"
+  },
+  {
+   "nivel": 2,
+   "texto": "Writing in the codex's language",
+   "ancla": "writing_in_codexs_language"
+  },
+  {
+   "nivel": 2,
+   "texto": "Language models, in the codex's language",
+   "ancla": "language_models_in_codexs_language"
+  },
+  {
+   "nivel": 2,
+   "texto": "The author's language",
+   "ancla": "authors_language"
+  },
+  {
+   "nivel": 2,
+   "texto": "Translating the system",
+   "ancla": "translating_system"
   }
  ],
  "A_Library_of_Codices/index.html": [
