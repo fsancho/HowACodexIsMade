@@ -163,5 +163,80 @@
   ],
   "alt": "Figura [fig-lenguajes]: Los lenguajes de una página: cada uno tiene su sesión; lo que uno comparte lo leen los demás (lo que comparte Julia se guarda además con su resultado, para la web sin servidor), y desde JavaScript o Python se le puede pedir a Julia que calcule.",
   "existe": true
+ },
+ "Temas/Creating_a_Codex/img/panel_configuracion.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Creating_a_Codex/index.html"
+  ],
+  "alt": "Figura [fig-configuracion]: La página Configuración del panel: la sección           de              de este\ncódice. Debajo siguen las demás secciones y, aparte,           , que es de cada persona.",
+  "existe": true
+ },
+ "Temas/Creating_a_Codex/img/scriptorium.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Creating_a_Codex/index.html"
+  ],
+  "alt": "Figura [fig-scriptorium]: El Scriptorium, con un códice en la lista (el de Inteligencia Artificial): su título, su descripción, su autor, su carpeta y los enlaces a su web y a sus repositorios; el estado de su sistema; y sus botones. «⋯» despliega los demás: abrir su carpeta, abrirlo en VS Code, leerlo con el código en marcha y quitarlo de la lista. Arriba, las pestañas del Scriptorium.",
+  "existe": true
+ },
+ "Temas/Creating_a_Codex/img/scriptorium_mantenimiento.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Creating_a_Codex/index.html"
+  ],
+  "alt": "Figura [fig-mantenimiento]: La pestaña Mantenimiento del Scriptorium: arriba, el estado de cada códice de la lista (aquí, solo el de IA); debajo, lo que se puede hacer con los marcados, uno tras otro.",
+  "existe": true
+ },
+ "Temas/Creating_a_Codex/img/scriptorium_nuevo.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Creating_a_Codex/index.html"
+  ],
+  "alt": "Figura [fig-nuevo]: El formulario de «＋ Crear un códice nuevo», en el Scriptorium.",
+  "existe": true
+ },
+ "Temas/Creating_a_Codex/img/sistema_y_codices.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Own figure (the system and the codices), translated from the Spanish example codex.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Creating_a_Codex/index.html"
+  ],
+  "alt": "Figura [fig-sistema]: El sistema y los códices: cada códice lleva su contenido y una copia del sistema, que se pone al día desde el repositorio del sistema; un arreglo hecho en un códice vuelve al sistema, y desde allí llega a los demás.",
+  "existe": true
  }
 }

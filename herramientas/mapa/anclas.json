@@ -22,8 +22,8 @@
   },
   {
    "nivel": 3,
-   "texto": "An example of an advanced section {advanced}",
-   "ancla": "inside_chapter/example_of_advanced_section_advanced"
+   "texto": "An example of an advanced section",
+   "ancla": "inside_chapter/example_of_advanced_section"
   },
   {
    "nivel": 3,
@@ -173,6 +173,41 @@
    "nivel": 1,
    "texto": "Creating a codex",
    "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "The Scriptorium",
+   "ancla": "scriptorium"
+  },
+  {
+   "nivel": 2,
+   "texto": "A new codex",
+   "ancla": "new_codex"
+  },
+  {
+   "nivel": 2,
+   "texto": "The settings",
+   "ancla": "settings"
+  },
+  {
+   "nivel": 3,
+   "texto": "A look of its own",
+   "ancla": "settings/look_of_its_own"
+  },
+  {
+   "nivel": 2,
+   "texto": "System and content",
+   "ancla": "system_and_content"
+  },
+  {
+   "nivel": 2,
+   "texto": "Companion servers",
+   "ancla": "companion_servers"
+  },
+  {
+   "nivel": 2,
+   "texto": "References",
+   "ancla": "references"
   }
  ],
  "Writing_a_Chapter/index.html": [
