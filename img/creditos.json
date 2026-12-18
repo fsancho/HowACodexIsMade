@@ -238,5 +238,50 @@
   ],
   "alt": "Figura [fig-sistema]: El sistema y los códices: cada códice lleva su contenido y una copia del sistema, que se pone al día desde el repositorio del sistema; un arreglo hecho en un códice vuelve al sistema, y desde allí llega a los demás.",
   "existe": true
+ },
+ "Temas/Writing_a_Chapter/img/panel_contenido.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Writing_a_Chapter/index.html"
+  ],
+  "alt": "Figura [fig-contenido]: La página Contenido del panel, con las dos primeras partes de este códice. Cada fila es un\ncapítulo: su carpeta, su título, su línea de la portada y, a la derecha, sus botones (✎ lo abre en Escribir; «⋯», para\nrenombrarlo o retirarlo).",
+  "existe": true
+ },
+ "Temas/Writing_a_Chapter/img/panel_escribir.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Writing_a_Chapter/index.html"
+  ],
+  "alt": "Figura [fig-escribir]: La página Escribir del panel, con el principio del capítulo «Leer un códice»: el texto a la\nizquierda, con la barra de botones encima, y la página como la verá el lector a la derecha.",
+  "existe": true
+ },
+ "Temas/Writing_a_Chapter/img/panel_escribir_pagina.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Writing_a_Chapter/index.html"
+  ],
+  "alt": "Figura [fig-escribir-pagina]: La misma página en el modo «Sobre la página»: solo la vista, y un doble clic en un párrafo lo abre en su sitio para retocarlo (al pulsar fuera, el cambio pasa al texto).",
+  "existe": true
  }
 }

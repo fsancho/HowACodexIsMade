@@ -1,8 +1,282 @@
 <meta charset="utf-8" lang="en"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
 # Writing a chapter
 
-<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Escribir_un_Capitulo/index.html: keep them in step -->
-<!-- CLAUDE: translate this chapter from Codicarium/Temas/Escribir_un_Capitulo/index.html -->
+<!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Escribir_un_Capitulo/index.html (and its presentacion.html): keep them in step -->
+<!-- NOTA: links to the Showcase: the section «Figures and diagrams» (#figures_and_diagrams) and, from the presentation, the blocks labelled «triangular» and «gauss» -->
+<!-- CLAUDE: redo the screenshots (panel_contenido, panel_escribir, panel_escribir_pagina) with the panel in English and this codex -->
 
-!!!note: This chapter is still being translated
-    Meanwhile, you can read it in Spanish, in the tutorial *Cómo se hace un códice*: [Escribir un Capitulo](https://codicarium.eu/tutorial/Temas/Escribir_un_Capitulo/index.html).
+A chapter is a page written in [markdeep](https://casual-effects.com/markdeep): [Markdown](https://daringfireball.net/projects/markdown/) inside an `.html` file, which the browser draws by itself, without compiling anything. The system adds what a book needs: numbered blocks cited by their name, margin notes, tabs, bibliographic citations, runnable code…
+
+This chapter tells how each thing is written. The [Showcase](../Showcase/index.html), in the appendix, works as a cheat sheet: it has an example of everything, with its code alongside.
+
+## The page
+
+Each chapter is a folder in `Temas/` with its `index.html` (and its images in `img/`). It is created on the panel's «Contents» page, with «＋ New chapter», which sets up the folder, the header and its place in the index. Renaming or retiring it is also done from there (the «⋯» menu), never by hand: that way its paths change throughout the codex.
+
+![Figure [fig-contenido]: The panel's Contents page, with the first two parts of a codex. Each row is a chapter: its folder, its title, its line on the front page and, on the right, its buttons (✎ opens it in Write; «⋯», to rename or retire it).](img/panel_contenido.png)
+
+The page starts with a technical line that is not touched: it loads the codex's style and says where its libraries are. Then, the text:
+
+~~~~none
+<meta charset="utf-8" lang="en"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Title of the chapter
+
+An introduction: what it is about and what will be learnt.
+
+## A section
+
+Text with **bold**, *italics*, `code` and a formula, $\bar x = \frac1n \sum x_i$.
+
+### A subsection
+
+## References
+
+<div class="referencias" data-lecturas=""></div>
+~~~~
+
+A single `#`, the title; the sections, from `##` on. The list of references, at the end.
+
+### Where to write
+
+* On the panel's **Write** page: the text on the left and the page on the right, with buttons to insert each thing (a section, a block, a formula, a margin note, an image, a citation, a reference to a block), to mark a section as advanced and to **paste a piece of [LaTeX](https://www.latex-project.org)** and convert it. With the view alone, a double click on a piece opens it to retouch it. When saving, it warns about the known pitfalls, the citations that are not in the bibliography and the references to labels that do not exist; and it does not overwrite the file if another program has changed it in the meantime.
+* In **[VS Code](https://code.visualstudio.com)**, with the extension in `herramientas/vscode-markdeep`, which colours the pages: the blocks by their type, the formulas, the code by its language, the tabs.
+
+![Figure [fig-escribir]: The panel's Write page, with the beginning of the chapter «Reading a codex»: the text on the left, with the toolbar above it, and the page as the reader will see it on the right.](img/panel_escribir.png)
+
+![Figure [fig-escribir-pagina]: The same page in «On the page» mode: only the view, and a double click on a paragraph opens it in place to retouch it (when you click outside, the change goes to the text).](img/panel_escribir_pagina.png)
+
+## Blocks
+
+A block follows the conventions of Markdown (and markdeep): a box with its type, its colour and, if wanted, its number. It is written with `!!!`, the type and the title, and the content indented below:
+
+~~~~none
+!!!definition:#triangular Triangular number
+    The number $T_n = 1 + 2 + \dots + n$.
+
+!!!theorem:# Gauss's formula
+    $T_n = \frac{n(n+1)}{2}$.
+
+!!!note: A note
+    Without `#`: without a number.
+~~~~
+
+The supported types are: `definition`, `theorem` (and, with its look, `lemma`, `proposition`, `corollary` and `principle`), `remark`, `algorithm`, `example`, `exercise`, `proof`, `note`, `warn`, `att`, `code`, `advanced` and `side` (a margin note). Each one also has its Spanish name (`def`, `teorema`, `ejemplo`…), valid in any codex.
+
+* With `#`, the block is **numbered by itself**, each type with its own counter: «Definition 1», «Example 3».
+* With `#label`, it can also be **cited**: `[[#triangular]]` writes «Definition 1», with its link, and `[[##triangular]]` only «1».
+* Numbers are **never written by hand**: if a block is added before, they all change by themselves, and the citations with them.
+
+Markdeep's captions (figures, tables and listings, such as `[Table [widgets]: …]`) are numbered and cited in the same way.
+
+A long code block can be **folded**: with `<details>` as the first line of a `!!!code`, the reader sees it as a strip with its title and the beginning of its explanation, and opens it by clicking it.
+
+## Margin notes and tabs
+
+### Margin notes
+
+The short form, in the text itself: `text ^[the note]`. The note goes in the margin, at the height of its call, and can carry formulas, `code` and links, and take up several lines of the paragraph. It also works in the title of a block or of a section (the anchor and the contents do not carry its number).
+
+For a long note, a `!!!side:#label` block and, in the text, the call `$^{#label}$` (or `!!!side:#` and `$^#$` for the next one).
+
+### Tabs
+
+~~~~none
+:::tabs
+    :::tab:First way
+        The content, indented.
+    :::tab:Second way
+        Other content.
+~~~~
+
+They can go inside a `!!!` block (with its indentation) and carry runnable blocks. With `:::tabs synced`, choosing a tab chooses the one with the same title in the other synced blocks, and the browser remembers it in the other pages: it is meant for showing the same thing in several languages (`:::tab:Python`, `:::tab:Julia`) so that the reader chooses theirs once. Generic titles, such as «Example 1», are not synced.
+
+## Code
+
+A code block with the word `live` after the language runs in the page itself:
+
+~~~~none
+```Julia live
+include("Example.jl")
+sum_up_to(10)
+```
+~~~~
+
+Everything that can be done with them (the modes, the languages, the saved results, the live canvas, passing data between languages) is told in [Runnable code](../Runnable_Code/index.html). A block without `live` is shown highlighted, nothing more; and one that is not code (an output, a drawing in characters) goes with the word `none` after the fence.
+
+## Embedded pages
+
+A simulator or an application the reader uses without leaving the chapter goes embedded, in ONE line:
+
+~~~~none
+<div class="incrustado" data-src="incrustado/simulator.html" data-boton="Try it here" data-sobre-imagen></div>
+![Figure [fig-sim]: The simulator, before opening it.](img/simulator.png)
+~~~~
+
+It is not loaded until the button is pressed. With `data-sobre-imagen`, it takes the place of the image that follows it, which acts as a poster (and is what remains when printing or without JavaScript). If the embedded page announces its height (`parent.postMessage({alto: px}, '*')`), the frame adjusts to it. There is an example in the [Showcase](../Showcase/index.html#figures_and_diagrams).
+
+## Interactive widgets
+
+A figure the reader plays with (moving a slider changes the figure) needs no programming: it is a WIDGET from the system's library, placed with a single line. This one:
+
+~~~~none
+:::widget function f="a*sin(b*x)" g="a*cos(b*x)" a=0..2@1 b=1..4@1 x=-2pi..2pi y=-2.2..2.2
+~~~~
+
+draws this (hover over it to read its values):
+
+:::widget function f="a*sin(b*x)" g="a*cos(b*x)" a=0..2@1 b=1..4@1 x=-2pi..2pi y=-2.2..2.2
+
+After the widget's name come its data, `name=value`, separated by spaces:
+
+- **A formula**, in quotes, as it is written in mathematics: `+ - * / ^`, brackets, `2x` (the product can be omitted), `pi`, `e` and the usual functions (`sin`, `cos`, `tan`, `exp`, `ln`, `log`, `sqrt`, `abs`…).
+- **A range**, `min..max`, is a slider, which starts in the middle (or where `@` says: `a=0..2@1`). The ends can be calculations, `-2pi..2pi`. The one for the widget's variable (`x`) is the stretch that is drawn, and the one for `y`, the height (if not given, the one the formulas need).
+- **A number** is a named constant, `c=2`, which the formulas can use.
+
+The widgets in the library, for now (this table is sorted by clicking on its headers: it is the `table` widget):
+
+:::widget table
+| Widget | What it draws | Example |
+|---|---|---|
+| `function` | one or several functions of $x$ | `:::widget function f="x^2" g="2x - 1" x=-3..3` |
+| `sequence` | the terms of one or several sequences of $n$, and their limit | `:::widget sequence a="(1 + 1/n)^n" n=1..40 limit=e` |
+| `tangent` | a function and its tangent line at a point `a`, which moves (also by dragging it); with `h`, the secant through $a$ and $a + h$ | `:::widget tangent f="x^3 - 3x" x=-3..3 a=-2..2@1 h=0.01..2` |
+| `parametric` | a curve $(x(t), y(t))$, or in polar coordinates, $r(t)$ (also `:::widget polar`), traced with `t` or with «▶ Trace»; the axes, on the same scale | `:::widget parametric x="cos(3t)" y="sin(2t)" t=0..2pi` |
+| `slopefield` | the slope field of $y' = f(x, y)$ and the solution through a point that is clicked or dragged; with `h`, Euler's method as well | `:::widget slopefield f="x - y" x=-3..3 y=-3..3 h=0.1..1` |
+| `geometry` | a figure with points that are dragged (`A=(0,0)`), what is built with them (`midpoint`, `circumcenter`, `projection`, `intersection`…), polygons, segments, lines and circles, and their measures | `:::widget geometry A=(0,0) B=(4,0) C=(1,3) polygons="ABC" measures="angle(ABC)"` |
+| `graph` | a graph that is changed with the mouse (nodes that are dragged, added and deleted; edges that are joined and separated), with what it is: connected, with cycles, a tree, degrees; with `algorithm=`, a traversal, Dijkstra, Prim or Kruskal step by step | `:::widget graph nodes="A B C D" edges="A-B B-C C-D D-A"` |
+| `sort` | a sorting algorithm step by step (bubble, insertion, selection, merge, quick), with its bars and the count of comparisons and swaps | `:::widget sort data="5 2 8 1 9" algorithm=insertion` |
+| `scene` | a figure described in the line: points, segments, arrows, circles, polygons, graphs, curves and texts whose coordinates are formulas of the sliders; with `animate=t`, it moves by itself (▶) | `:::widget scene t=0..2pi animate=t O="point(0, 0)" P="point(cos(t), sin(t))" r="segment(O, P)"` |
+| `table` | makes the table that follows it sortable by clicking on a header (numbers, as numbers) and, if it is long, searchable; with `data="file.csv"`, the table comes from that file | `:::widget table`, on the line before the table |
+
+:::widget sequence a="r^n" r=-1.1..1.1@0.8 n=0..30 y=-2..2
+
+The tangent one, with its secant: as $h$ approaches 0, the secant becomes the tangent, and its slope, the derivative (drag the point along the curve to change $a$):
+
+:::widget tangent f="x^3 - 3x" x=-3..3 y=-4..4 a=-2.5..2.5@1.5 h=0.01..2@1.2
+
+And a curve in polar coordinates, the cardioid, with a parameter: «▶ Trace» draws it from $t = 0$, with the radius that draws it:
+
+:::widget polar r="1 + a*cos(t)" t=0..2pi a=0..2@1
+
+And a differential equation, the logistic one, with its slope field: click on the plot to choose the initial point, and move $h$ to see how far Euler strays from the solution:
+
+:::widget slopefield f="k*y*(1 - y)" k=0.5..3@1 x=0..6 y=-0.5..1.5 x0=0 y0=0.1 h=0.1..1@0.5
+
+And a geometry one: drag the vertices of the triangle and watch how its circumcentre $O$, its centroid $G$ and its orthocentre $H$ move, always on the same line (Euler's):
+
+:::widget geometry A=(0,0) B=(5,0) C=(1,3.5) O="circumcenter(A,B,C)" G="centroid(A,B,C)" H="orthocenter(A,B,C)" polygons="ABC" circles="OA" lines="OH" measures="angle(BAC) area(ABC)"
+
+In it, the FREE points carry their coordinates (`A=(0,0)`; `step=0.5` takes them to a grid) and the CONSTRUCTED ones, in quotes, how they are made: `midpoint(A,B)`, `centroid(A,B,C)`, `circumcenter(A,B,C)`, `incenter(A,B,C)`, `orthocenter(A,B,C)`, `projection(P,A,B)` (the foot of the perpendicular from $P$ to the line $AB$), `intersection(A,B,C,D)` (that of the lines $AB$ and $CD$) and `reflection(P,A,B)`. What is drawn goes in `polygons`, `segments`, `lines` and `circles` (`"OA"`: centre $O$, through $A$), each thing separated by spaces, and `measures` can carry lengths (`AB`), angles (`angle(ABC)`, at $B$), areas and perimeters.
+
+And a graph, to play with: drag its nodes, double-click on an empty spot to add one, click one node and then another to join them (or separate them) and look at what it says below:
+
+:::widget graph nodes="A B C D E F" edges="A-B B-C C-A C-D D-E E-F"
+
+Edges are written `A-B` (without direction), `A>B` (from $A$ to $B$) and, with a weight, `A-B:3`. For a graph that is only looked at, `editable=no`. And it serves to DRAW a chapter's graph: arrange it as you like and «Copy the line» gives you the widget's line with that graph, its positions included (`A@20,30`: in % of the width and the height), to paste into the text.
+
+With `algorithm=`, the same widget tells an algorithm STEP BY STEP: below, a player (⏮ ◀ ▶ and «▶ Animate») and, at each step, what it does in a sentence, its structure (the queue, the stack, the pending ones) and the colours of its state. This is the shortest path from $S$ to $T$, with Dijkstra (`algorithm=dijkstra from=S to=T`):
+
+:::widget graph nodes="S A B C T" edges="S-A:4 S-B:2 B-A:1 A-C:5 B-C:8 C-T:3 A-T:10" algorithm=dijkstra from=S to=T
+
+The ones there are: `bfs` and `dfs` (the traversals, breadth-first and depth-first), `dijkstra` (shortest paths), and `prim` and `kruskal` (the minimum spanning tree). If the reader changes the graph, the algorithm starts again on the new one. And the sorting ones, with their own widget, `sort` (without `data`, `n=12` shuffled numbers and a button for others):
+
+:::widget sort n=12 algorithm=quick
+
+And the scene, for a drawing that moves. The wheel that rolls without slipping and the point on its rim, which leaves its trail: the cycloid. Press ▶ next to $t$ (or move $t$ by hand):
+
+:::widget scene t=0..4pi@0.6 animate=t duration=8 x=-1..14 y=-1..3 C="point(t, 1)" P="point(t - sin(t), 1 - cos(t), trace, color=1)" wheel="circle(C, 1)" radius="segment(C, P)" ground="line((0, 0), (1, 0), color=#999)" legend="$t$ = {t}; $P$ = ({P.x}, {P.y})"
+
+Each object is a datum with its name and its construction in quotes, and they are drawn in the order of the line: `point(x, y)` (its coordinates, `P.x` and `P.y`, can be used in the formulas that follow), `segment(A, B)`, `arrow(A, B)`, `line(A, B)`, `circle(C, r)`, `polygon(A, B, C)`, `graph(sin(x + t))`, `curve(fx, fy, s, from, to)` and `text(A, 'P = ({P.x}, {P.y})')`. A point is given by its name or as a pair, `(P.x, 0)`. At the end of each one, its options: `color=1`, `width=3`, `dashed`, `fill=2`, `label` and `trace`. The axes, on the same scale (`scale=free`, not); `axes=no` removes them. `animate=` (with `duration=` in seconds and `loop=no`) works in any widget with sliders; the animation starts stopped, and when printing the initial value remains.
+
+They work the same in a chapter, inside a `!!!` block or a tab (with its indentation), and on a slide; they do not need the server (also on the published website), and when printing, the figure remains with the values of the moment. If a formula has an error, the widget says so in its place. The library will keep growing, widget by widget; a codex can add its own with a script of its own (`md/libro/`, in `[web] scripts` of `libro.toml`), as `md/piezas.js` explains. In a Spanish codex, `:::pieza` and the Spanish names (`funcion`, `sucesion`, `escena`…) do the same.
+
+## Citations and references
+
+The references live in the codex's register, `Bibliografia/referencias.json` (the panel's «References» page), and are cited by their key:
+
+| Written | Shown |
+|---|---|
+| `[@knuth1997]` | [@knuth1997] |
+| `[@knuth1997, ch. 1]` | [@knuth1997, ch. 1] |
+| `[@knuth1997; @graham1994]` | [@knuth1997; @graham1994] |
+| `{@graham1994}` | {@graham1994} |
+
+At the end of the chapter, `<div class="referencias" data-lecturas="id1,id2">` writes the list: the cited sources and, apart, the **recommended readings** in `data-lecturas` that are not cited. A key that is not in the register comes out in red. How references are added and verified, in [References and images](../References_and_Images/index.html).
+
+## Figures and diagrams
+
+A figure is a markdeep image with its numbered caption:
+
+~~~~none
+![Figure [fig-triangular]: The first four triangular numbers.](img/triangular.svg)
+~~~~
+
+Better OWN, reproducible figures: an `img/figuras.jl` in the chapter that draws them, so that they can be redone. Each image is recorded in the credits register (`img/creditos.json`: origin, author, licence); the image button on the «Write» page does it by itself.
+
+A simple diagram is drawn with characters, in a block with the word `diagram` after the fence, and markdeep turns it into a drawing:
+
+```diagram
++-------+     +--------------------+     +---------+
+| Write +---->| Bring up to date   +---->| Publish |
++-------+     +--------------------+     +---------+
+```
+
+## Presentations
+
+A presentation for class (or for a talk) is written like a chapter, not with another program: it is one more page of the codex, next to its chapter (`Temas/<Chapter>/presentacion.html`), with its images, its libraries and its style. Everything that works in a chapter works in it: the `!!!` blocks and their citations, the formulas, the figures, the tables and the runnable blocks, which run in class.
+
+Its first line is a chapter's, with one more thing, `presentacion = true`:
+
+~~~~none
+<meta charset="utf-8" lang="en"><script>libroLive = {folder: 'Julia/Librerias'}; presentacion = true;</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Title of the presentation
+
+Subtitle, author, date
+
+## The first slide
+
+- A point
+- Another point
+
+!!!notes
+    What only the speaker sees.
+
+---
+
+A slide without a title, after a rule.
+~~~~
+
+The title (`#`) and what follows it are the cover; each section (`##`), a slide with its title; a rule (`---`, with a blank line before it) starts another one without a title, and the subsections (`###`) stay inside theirs. The `!!!notes` block is not shown on the slide: it is for the speaker view (in a Spanish codex, `!!!notas`). There is nothing to measure: if what a slide carries does not fit, it shrinks just enough (and, beyond a limit, it scrolls inside: then it is better to split it in two). With `presentacion = {proporcion: '4:3'}`, for an old projector; otherwise, 16:9.
+
+What has to appear LITTLE BY LITTLE, when pressing →: a line on its own with `. . .` (three separate dots, between blank lines) is a pause, and what follows it on the slide appears when advancing; with `{steps}` at the end of the title (`## Title {steps}`), each point of its lists and each block appear one by one. What is still missing already takes up its place (the slide does not jump when advancing); the speaker sees it faint, and the overview and the PDF show everything. In a chapter, pauses are not shown.
+
+What is already in the book is not copied: it is BROUGHT. A line on its own with `[[> #label]]` puts in its place the `!!!` block, the figure, the table or the listing that carries that label in the presentation's chapter, with its number from there («Definition 4», even if it is the first one in the presentation); `[[> Other_Chapter#label]]`, from another chapter. It is read from the chapter every time the presentation is opened, so if the chapter changes, the slide changes. The citations in what is brought link to its chapter, as do those in the presentation to a label that is in the chapter and not in it. A runnable block arrives without `live`: it is shown, but it does not run (the ones that run in class are written in the presentation). It also works in a chapter, to recall a definition from another one.
+
+A draft of the slides can be proposed by a language model: the panel task «**Propose the slides of a chapter**» passes it each section and its labels, and the model writes its slides in this same format (short points, the brought blocks with `[[> #label]]`, the speaker's notes). They are checked by themselves (that what is brought exists and that it does not invent images, citations or code) and they wait in the «Review» tray, where they are retouched, accepted or removed: when accepted they go to the chapter's presentation (which is created if it does not have one), in the order of the sections.
+
+To present it: → or space, the next one; ←, the previous one; F, full screen; O, all of them as thumbnails; and P opens the **speaker view** in another window (the slide, the next one, the notes and a clock), which moves along with the presentation. For a PDF, print it («Save as PDF»): one slide per sheet, without the notes. Julia blocks save their result, like a chapter's, so it can be seen without the server.
+
+The chapter links its presentation under its title («▶ See the presentation»), and so do its card on the front page and on the page of each course that uses it («▶ Presentation»); the presentation goes back to it with ↩, in its bar. For that, the name is enough: `presentacion.html`, or `presentacion-<something>.html` if there are several (then each link carries its title); the panel records it in the codex's manifest when bringing it up to date. This chapter has its own, which tells it with slides: [A codex's presentations](presentacion.html).
+
+## Rules of the text
+
+* **Chapters, by their name**, with their link; never by their number, which changes when the index is reordered.
+* **Forward dependencies**: in a reading in order, a chapter does not take for granted what belongs to a later one. A preview goes in the future tense («we will see it in…»). If a section NEEDS a later chapter, it starts with `!!!advanced: ⏭ Requires the chapter on …`, and the later chapter warns with `!!!note: ⏮ Now you can go back to…` and the link.
+* **Advanced sections**: `{advanced}` at the end of the title (`## Title {advanced}`; in «Write», the «Advanced» button) marks it as dispensable on a first reading. It is shown as a label next to the title, and courses can remove it.
+* **References, verified**: none written from memory.
+
+## Known pitfalls
+
+Markdeep has its quirks. The known ones, and how to avoid them (the «Write» page warns about several):
+
+* A code fence with a **space at the end** (`~~~~Julia ` and a space) is not recognised.
+* A block **without a language** that looks like a drawing becomes a diagram: put `none` after the fence.
+* Inside your own HTML, **no headings** `h1`–`h6`: markdeep takes them for sections and breaks the layout.
+* In a formula, `<` and `>` go **with a space on each side** (`$0 < r < 1$`): stuck to a letter, the browser takes them for a tag and breaks the formula.
+* Markdeep **removes the number** written at the beginning of a title (`#### 2. Identify`); to keep it, an invisible character (U+2060) between the dot and the space.
+* To **show** a runnable block as an example (without it running), an outer `~~~~none` fence and the inner one with backticks: markdeep processes `~` fences even inside a quotation.
+* The **anchors** of a subsection are `#section/subsection`, in lower case, with `_` for spaces and accented letters encoded; in English, markdeep also drops articles such as «the» and «a» and hyphens (`#selfchecking_exercises`): check them in the browser before linking to them.
+
+## References
+
+<div class="referencias" data-lecturas=""></div>

@@ -215,6 +215,81 @@
    "nivel": 1,
    "texto": "Writing a chapter",
    "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "The page",
+   "ancla": "page"
+  },
+  {
+   "nivel": 3,
+   "texto": "Where to write",
+   "ancla": "page/where_to_write"
+  },
+  {
+   "nivel": 2,
+   "texto": "Blocks",
+   "ancla": "blocks"
+  },
+  {
+   "nivel": 2,
+   "texto": "Margin notes and tabs",
+   "ancla": "margin_notes_and_tabs"
+  },
+  {
+   "nivel": 3,
+   "texto": "Margin notes",
+   "ancla": "margin_notes_and_tabs/margin_notes"
+  },
+  {
+   "nivel": 3,
+   "texto": "Tabs",
+   "ancla": "margin_notes_and_tabs/tabs"
+  },
+  {
+   "nivel": 2,
+   "texto": "Code",
+   "ancla": "code"
+  },
+  {
+   "nivel": 2,
+   "texto": "Embedded pages",
+   "ancla": "embedded_pages"
+  },
+  {
+   "nivel": 2,
+   "texto": "Interactive widgets",
+   "ancla": "interactive_widgets"
+  },
+  {
+   "nivel": 2,
+   "texto": "Citations and references",
+   "ancla": "citations_and_references"
+  },
+  {
+   "nivel": 2,
+   "texto": "Figures and diagrams",
+   "ancla": "figures_and_diagrams"
+  },
+  {
+   "nivel": 2,
+   "texto": "Presentations",
+   "ancla": "presentations"
+  },
+  {
+   "nivel": 2,
+   "texto": "Rules of the text",
+   "ancla": "rules_of_text"
+  },
+  {
+   "nivel": 2,
+   "texto": "Known pitfalls",
+   "ancla": "known_pitfalls"
+  },
+  {
+   "nivel": 2,
+   "texto": "References",
+   "ancla": "references"
   }
  ],
  "Runnable_Code/index.html": [

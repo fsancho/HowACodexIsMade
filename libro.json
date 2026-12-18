@@ -21,7 +21,7 @@
   "conceptos": 0,
   "bloques_ejecutables": 33,
   "practicas": 0,
-  "imagenes": 16
+  "imagenes": 19
  },
  "bloques": [
   {
@@ -72,7 +72,13 @@
    "bloque": "part_ii_for_",
    "numero": "4",
    "pagina": "Temas/Writing_a_Chapter/index.html",
-   "descripcion": "Markdeep and what the system adds: numbered blocks, notes, tabs, embedded pages, interactive widgets, citations, figures and pitfalls"
+   "descripcion": "Markdeep and what the system adds: numbered blocks, notes, tabs, embedded pages, interactive widgets, citations, figures and pitfalls",
+   "presentaciones": [
+    {
+     "pagina": "Temas/Writing_a_Chapter/presentacion.html",
+     "titulo": "A codex's presentations"
+    }
+   ]
   },
   {
    "id": "runnable_code",

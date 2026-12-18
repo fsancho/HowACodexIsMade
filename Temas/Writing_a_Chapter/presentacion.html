@@ -1,0 +1,115 @@
+<meta charset="utf-8" lang="en"><script>libroLive = {folder: 'Julia/Librerias'}; presentacion = true;</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# A codex's presentations
+
+A presentation that explains itself
+
+Press → to go on
+
+<!-- NOTA: translation of the Spanish tutorial's Codicarium/Temas/Escribir_un_Capitulo/presentacion.html: keep them in step -->
+
+!!!notes
+    This is the speaker view: the slide, the next one, these notes and the clock. It opens with P (or with 🗒, at the
+    bottom right) in another window, which goes to the laptop while the presentation goes to the projector.
+
+## One more page of the codex {steps}
+
+- It is written like a chapter: markdeep and everything the system adds.
+- It lives next to its chapter: `Temas/<Chapter>/presentacion.html`.
+- It uses its images, its libraries and its style.
+- There is no other tool to learn and no separate copy to maintain.
+
+!!!notes
+    The first line is a chapter's with just one more thing: `presentacion = true`.
+
+## How it is split into slides
+
+~~~~none
+# Title                 ← the cover (with what follows it)
+
+## A slide              ← each section, with its title
+- a point
+- another point
+
+!!!notes                ← what only the speaker sees
+    Remember the example.
+
+---                     ← another slide, without a title
+~~~~
+
+!!!notes
+    Subsections (###) stay inside their slide. Before the rule, a blank line.
+
+## Brought from the book, without copying it
+
+[[> Showcase#triangular]]
+
+[[> Showcase#gauss]]
+
+!!!example:# The first ones
+    $T_1 = 1$, $T_2 = 3$, $T_3 = 6$, $T_4 = 10$, as [[#gauss]] says (it is cited like any block).
+
+!!!notes
+    These two blocks are not written here: `[[> Showcase#gauss]]` brings them from the Showcase, with their number
+    from there. If the chapter changes, the slide changes.
+
+## Code that runs in class
+
+~~~~ JS live
+// the first ten triangular numbers
+Array.from({length: 10}, (_, i) => (i + 1) * (i + 2) / 2)
+~~~~
+
+!!!notes
+    JavaScript and Python run in the browser, also on the published website. Julia, with the codex server
+    running; without it, the saved result is shown.
+
+## A figure to play with
+
+:::widget function f="a*sin(b*x)" a=0..2@1 b=1..4@1 x=-2pi..2pi y=-2.2..2.2
+
+!!!notes
+    An interactive widget, placed with one line: `:::widget function f="a*sin(b*x)" a=0..2 b=1..4`. Each range is a
+    slider. No server is needed: it also works on the published website and in the PDF (with the initial values).
+
+## Step by step
+
+A line with three separate dots is a pause:
+
+~~~~none
+What is seen on arrival.
+
+. . .
+
+What appears when pressing →.
+~~~~
+
+. . .
+
+And with `{steps}` at the end of the title, each point of the list appears one by one (as on the second slide).
+
+!!!notes
+    What is still to appear already takes up its place: the slide does not jump. Here it is shown faint; in the
+    overview and in the PDF, everything. The dot next to the number in the bar warns that there are steps left.
+
+## If it does not fit, it shrinks
+
+1. The author measures nothing: they write what the slide needs.
+2. If it is more than fits, the slide shrinks it just enough.
+3. The text rearranges itself in the width it gains.
+4. Up to a limit: beyond it, it scrolls inside.
+5. And then it is better to split it in two, with a rule.
+6. Formulas, $\sum_{k=1}^{n} k = T_n$, and code shrink with the text.
+7. What changes while presenting (a block's output) readjusts by itself.
+
+## Presenting it
+
+| Key | What it does |
+|---|---|
+| → space PgDn | the next one |
+| ← PgUp | the previous one |
+| Home, End | the first, the last |
+| F | full screen |
+| O, Esc | all of them, as thumbnails |
+| P | the speaker view |
+
+For a PDF: print (Ctrl+P), «Save as PDF». One slide per sheet, without the notes.
