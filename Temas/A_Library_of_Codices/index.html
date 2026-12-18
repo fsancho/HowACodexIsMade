@@ -2,7 +2,99 @@
 # A library of codices
 
 <!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Biblioteca_de_Codices/index.html: keep them in step -->
-<!-- CLAUDE: translate this chapter from Codicarium/Temas/Biblioteca_de_Codices/index.html -->
+<!-- CLAUDE: redo the screenshot img/scriptorium_portal.png with the Scriptorium in English -->
 
-!!!note: This chapter is still being translated
-    Meanwhile, you can read it in Spanish, in the tutorial *Cómo se hace un códice*: [Biblioteca de Codices](https://codicarium.eu/tutorial/Temas/Biblioteca_de_Codices/index.html).
+Codices can be gathered in a LIBRARY: a website that presents them together, with each one's card, and that links the concepts they share. This chapter is for whoever sets it up and looks after it, the **librarian**: what it is, how a codex gets into it, how the shared concepts are decided and how a new library is set up. The system's own, [codicarium.eu](https://codicarium.eu), is just one more: anyone can set up theirs (that of a department, of a subject, of a group of authors), and a codex can be in several at once.
+
+![Figure [fig-biblioteca]: How the codices of a library are connected: each one publishes its card and its concepts with its website; the library's action collects them and publishes its website; the librarian decides which concepts are the same or related, and each codex brings those links into its map.](img/biblioteca.svg)
+
+## What a library is
+
+A library of codices is a **static website**: some HTML pages that are generated and published, without a server, without accounts and without a database. It keeps nothing of anyone's. All it has is a LIST, that of the addresses of the **cards** of its codices: a codex's card is its `libro.json`, which the codex publishes with its website (title, author, description, licenses, subjects, keywords, cover, figures and courses; as told in [Publishing](../Publishing/index.html)). Every day, the library reads the cards again: what changes in a codex shows up by itself as soon as its author publishes it.
+
+Its website has some **tabs**. Every library has two:
+
+- *Bibliotheca*, the catalogue: one card per codex (its cover, its data, «Read», «Start here», its concept map, its courses), with a search box and a filter by subject.
+- *Index rerum*, the index of the concepts of all its codices: you look one up and see in which codices it is explained, and its neighbourhood in the graph of all of them (what comes before and after, even if it is in another codex).
+
+And each library can add its own: the system's has *Codicarium* (for authors) and *De codicibus* (what a codex is).
+
+![Figure [fig-portal]: The portal of the system's library, [codicarium.eu](https://codicarium.eu): its tabs and the cards of the codices, which can be filtered by subject.](img/portal.png)
+
+A library is made in two parts, like a codex with its system:
+
+- its **content**, a folder (and its GitHub repository) with its data, its list, its own tabs and its shared concepts. That of the system's library is the `portal/` folder of the system's repository;
+- the **engine**, which makes its website from that content: it is in the system's repository (`portal/motor/`), and the GitHub action of each library fetches it every time it publishes. So an improvement of the engine reaches all the libraries by itself, without propagating anything.
+
+## How a codex gets in
+
+Getting into a library means being on its list, and a request is all it takes:
+
+1. The author **publishes** their codex, so that its card is on the internet.
+2. On the «Settings» page of their panel, «Portal card», they choose what will be shown of it (subjects, keywords, cover) and which **libraries** they want to be in (their websites; with none, the system's).
+3. The «Publish» page tells them, for each one, whether it is already there; if not, it leaves the **request** ready: a form in the library's repository (a GitHub *issue*) with the address of its card.
+
+The librarian receives the request, checks that the card can be read and that the codex is appropriate, and adds its line to the list, `libros.toml`:
+
+```none
+[[libro]]
+ficha = "https://user.github.io/my-codex/libro.json"
+```
+
+It can be done on GitHub's own website (editing the file and saving it); when it is saved, the library's action redoes its website, and the codex's panel will see it as done. To remove a codex, its block is deleted.
+
+### A codex in several libraries
+
+A codex can be in as many libraries as its author wants: in `libro.toml`,
+
+```none
+[portal]
+bibliotecas = ["https://codicarium.eu/", "https://user.github.io/maths-library/"]
+```
+
+Each library publishes, next to its pages, who it is (`biblioteca.json`: its title, its website and its repository, where you ask to get in) and which codices it has (`libros.json`). With that, the «Publish» page of the panel shows one line per library, each with its request; and the task «Fetch the links to other codices» gathers the links of all of them.
+
+## Shared concepts
+
+Several codices can explain the same concept: a graph, a probability, recursion. The librarian decides which ones are **the same** concept and which, though different, are **related**, and those links reach two places: the library's *Index rerum* and the concept map of each codex, which, on a concept's card, says where else it is explained.
+
+It is decided in the Scriptorium, on the «Shared concepts» page, which works with one library at a time (chosen at the top):
+
+1. The library's codices are **added** to the shared map (their maps are read; none is changed).
+2. The Scriptorium **looks for** the pairs of concepts from different codices whose name or some alias match, ignoring accents and capitals.
+3. For each pair, the librarian decides: «same», «related» or «no» (a false match). A language model can propose the decisions, but it only proposes them; forms that are too generic («model», «network») are marked so that they propose nothing.
+
+What is decided is saved in `conceptos_comunes.json`, in the library's folder, which is public: it only carries names, descriptions and addresses that are already on the codices' websites. When the library is published, the engine writes the index of all the concepts with their links (`conceptos.json`), and each codex fetches its own with the task «Fetch the links to other codices» (or, for all codices at once, from the Scriptorium's «Portal and references» page). The order matters: first the library is published and then the links are fetched.
+
+![Figure [fig-scriptorium-portal]: The «Portal and references» tab of the Scriptorium: generating and publishing each library, bringing to each codex the links to the others and reviewing the references they share.](img/scriptorium_portal.png)
+
+## Setting up another library
+
+In the Scriptorium, «Portal and references» page, «**＋ New library**»: its title, its GitHub repository (if it has already been created; empty, on GitHub), its website (if not given, the repository's GitHub Pages one) and its folder. The Scriptorium creates it with everything it needs and adds it to its list, where it can be generated and viewed before publishing it. Without the Scriptorium, the same from the terminal:
+
+```none
+julia --project=Julia/Servidor portal/motor/nueva_biblioteca.jl <folder> --titulo="My library" --repositorio=https://github.com/user/repo
+```
+
+What is in its folder:
+
+| File | What it is |
+|---|---|
+| `biblioteca.toml` | Its title, its description (the catalogue's entry), its website, its repository and its header |
+| `libros.toml` | The list of its codices |
+| `paginas.toml` and `paginas/` | Its tabs: the engine's (*Bibliotheca*, *Index rerum*) and its own, in HTML (as an example, «About») |
+| `estilo.css` | Optional: a style sheet of its own, loaded after the common one |
+| `cabecera/` | Optional: the header image (without it, the title) |
+| `conceptos_comunes.json` | Its shared concepts |
+| `.github/workflows/biblioteca.yml` | The action that makes the website with the engine and publishes it on GitHub Pages |
+| `.github/ISSUE_TEMPLATE/anadir-libro.yml` | The form with which an author asks to get in |
+| `LEEME.md` | What follows, step by step |
+
+To publish it, once: push the folder to its GitHub repository (public) and, on GitHub, *Settings → Pages*, choose «GitHub Actions» as the source. From then on, the action runs when a change is pushed, every day (to collect the cards the codices have published again) and by hand: on GitHub, or with «Publish it now» in the Scriptorium. A library that already exists (that of another computer, a clone of its repository) is added to the Scriptorium's list with «Add an existing one».
+
+!!!note: The pages of a library
+    A tab of its own is a piece of HTML (without `<html>` or `<head>`): the common frame (the header, the tabs, the footer) is put in by the engine. It can use some gaps that the engine fills in: `{{biblioteca}}`, `{{sistema}}`, `{{n_libros}}`, `{{repositorio_biblioteca}}`… (the list, in the header of `portal/motor/plantilla.html`). If one of the engine's tabs is not enough, the library puts its own with the same name in `paginas/`, and its own wins.
+
+## References
+
+<div class="referencias" data-lecturas=""></div>

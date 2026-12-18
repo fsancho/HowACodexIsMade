@@ -525,5 +525,47 @@
    "Temas/Publishing/index.html"
   ],
   "existe": true
+ },
+ "Temas/A_Library_of_Codices/img/portal.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the system's portal (codicarium.eu).",
+  "revisado": true,
+  "paginas": [
+   "Temas/A_Library_of_Codices/index.html"
+  ],
+  "existe": true
+ },
+ "Temas/A_Library_of_Codices/img/scriptorium_portal.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/A_Library_of_Codices/index.html"
+  ],
+  "existe": true
+ },
+ "Temas/A_Library_of_Codices/img/biblioteca.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Translated from the Spanish tutorial's figure.",
+  "revisado": true,
+  "paginas": [
+   "Temas/A_Library_of_Codices/index.html"
+  ],
+  "existe": true
  }
 }

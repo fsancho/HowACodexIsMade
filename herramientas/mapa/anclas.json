@@ -770,6 +770,36 @@
    "nivel": 1,
    "texto": "A library of codices",
    "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "What a library is",
+   "ancla": "what_library_is"
+  },
+  {
+   "nivel": 2,
+   "texto": "How a codex gets in",
+   "ancla": "how_codex_gets_in"
+  },
+  {
+   "nivel": 3,
+   "texto": "A codex in several libraries",
+   "ancla": "how_codex_gets_in/codex_in_several_libraries"
+  },
+  {
+   "nivel": 2,
+   "texto": "Shared concepts",
+   "ancla": "shared_concepts"
+  },
+  {
+   "nivel": 2,
+   "texto": "Setting up another library",
+   "ancla": "setting_up_another_library"
+  },
+  {
+   "nivel": 2,
+   "texto": "References",
+   "ancla": "references"
   }
  ],
  "Showcase/index.html": [
