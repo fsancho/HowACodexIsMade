@@ -1,4 +1,4 @@
-// El mapa, con «Mediana» añadida al itinerario: el panel del itinerario, con sus requisitos en orden de estudio
+// The map, with «Median» added to the path: the path panel, with its prerequisites in study order
 await hasta(() => document.body.innerText.includes('Focus'), 20000); await esperar(2000);
 const ley = qq('summary, .leyenda h4, .leyenda-titulo, *').find(e => e.children.length === 0 && /^\s*▾?\s*Legend\s*$/i.test(e.textContent));
 if (ley) { ley.click(); await esperar(600); }

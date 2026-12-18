@@ -1,4 +1,4 @@
-// El asistente («Pregunta al libro»), sin modelo de lenguaje: la búsqueda en el códice, con un itinerario arriba
+// The assistant («Ask the book»), without a language model: the search in the codex, with a path at the top
 SIN_ASISTENTE = false;
 await hasta(() => q('.asis-boton'), 20000); await esperar(1500);
 pulsar(q('.asis-boton')); await esperar(1500);

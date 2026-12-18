@@ -1,4 +1,4 @@
-// El panel, página Tareas: las tareas de mantenimiento, una a una (hasta la consola de abajo)
+// The panel, Tasks page: the maintenance tasks, one by one (down to the console below)
 await esperar(3000); await hasta(() => !document.body.innerText.includes('Working'), 30000); await esperar(1000);
 const con = qq('*').find(e => e.children.length === 0 && /^Console:/.test(e.textContent.trim()));
 const caja = con ? (con.closest('[id*="consola"], [class*="consola"]') || con.parentElement) : null;

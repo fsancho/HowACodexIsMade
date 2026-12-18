@@ -1,4 +1,4 @@
-// JavaScript que llama a Julia: el atractor con deslizadores (necesita el servidor del códice)
+// JavaScript that calls Julia: the attractor with sliders (it needs the codex server)
 await hasta(() => qq('.ej-barra').length, 20000); await esperar(1500);
 const h = qq('h3').find(x => x.textContent.includes('The attractor'));
 const b = qq('.ej').find(x => (h.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING) && /slider/.test(x.textContent));

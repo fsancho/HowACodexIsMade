@@ -1,4 +1,4 @@
-// El panel, página Configuración: la sección [modelos] de libro.toml (qué modelo hace cada tarea). No la de llm.toml.
+// The panel, Settings page: the [modelos] section of libro.toml (which model does each task). Not that of llm.toml.
 await esperar(3000); await hasta(() => document.body.innerText.includes('[modelos]') || document.body.innerText.includes('Model for each tool'), 30000); await esperar(1000);
 const hs = qq('h2, h3, legend, summary');
 const i = hs.findIndex(x => /modelos|model for each/i.test(x.textContent) && !/llm/i.test(x.textContent));

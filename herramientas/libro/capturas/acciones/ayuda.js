@@ -1,4 +1,4 @@
-// La ayuda emergente: el ratón sobre una función de la librería, en un bloque
+// The pop-up help: the mouse over a library function, in a block
 await hasta(() => qq('pre .ayuda-nombre').length, 20000); await esperar(1000);
 const s = qq('pre .ayuda-nombre').find(e => e.textContent === 'arithmetic_mean');
 s.scrollIntoView({block: 'center'}); await esperar(300);

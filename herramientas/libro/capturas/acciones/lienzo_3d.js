@@ -1,4 +1,4 @@
-// El lienzo vivo en 3D (three.js): la barra del bloque ejecutado y su escena (el código está en la página)
+// The live 3D canvas (three.js): the bar of the block once run and its scene (the code is in the page)
 await hasta(() => qq('.ej-barra').length, 20000); await esperar(1500);
 const h = qq('h3').find(x => x.textContent.includes('three.js'));
 const b = qq('.ej').find(x => h.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);

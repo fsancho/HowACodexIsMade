@@ -1,13 +1,13 @@
-// ayudas.js — lo que comparten las acciones de capturas.jl (van, con la acción, dentro de una función asíncrona)
+// ayudas.js — what the actions of capturas.jl share (they go, with the action, inside an asynchronous function)
 //
-//   esperar(ms), hasta(condición, ms)   esperar un tiempo, o a que algo ocurra (devuelve su valor, o null)
-//   q(css), qq(css)                     un elemento, o la lista de todos
-//   pulsar(elemento | texto, [css])     un clic (por el texto: el primer botón o enlace que lo contiene)
-//   marco(x, y, ancho, alto)            el recuadro de la página que se captura (#__marco)
-//   marcoDe(elementos, {izq, der, arr, aba, max})   el recuadro que abarca esos elementos, con margen
+//   esperar(ms), hasta(condition, ms)  wait for a while, or until something happens (returns its value, or null)
+//   q(css), qq(css)                     an element, or the list of all of them
+//   pulsar(element | text, [css])      a click (by its text: the first button or link that contains it)
+//   marco(x, y, width, height)          the box of the page that is captured (#__marco)
+//   marcoDe(elements, {izq, der, arr, aba, max})   the box that spans those elements, with a margin
 //
-// navegador.mjs captura el elemento con 10 px de margen alrededor: marco() ya los descuenta.
-// (el botón flotante del asistente no sale en las capturas, salvo en la suya: SIN_ASISTENTE = false)
+// navegador.mjs captures the element with a 10 px margin around it: marco() already subtracts them.
+// (the assistant's floating button does not appear in the screenshots, except in its own: SIN_ASISTENTE = false)
 let SIN_ASISTENTE = true;
 const esperar = ms => new Promise(r => setTimeout(r, ms));
 async function hasta(cond, max = 60000) {
@@ -38,8 +38,8 @@ function marcoDe(els, o = {}) {
   const x2 = Math.max(...bs.map(b => b.right)) + (o.der || 0), y2 = Math.max(...bs.map(b => b.bottom)) + scrollY + (o.aba || 0);
   return marco(Math.max(0, x), Math.max(0, y), x2 - Math.max(0, x), Math.min(y2 - Math.max(0, y), o.max || 3000));
 }
-// Como marcoDe, pero el recuadro va DENTRO del contenedor (que pasa a position: relative): se mueve con él si lo de
-// encima cambia de alto después de medir (las salidas de los bloques anteriores, que se ejecutan antes)
+// Like marcoDe, but the box goes INSIDE the container (which becomes position: relative): it moves with it if what is
+// above changes height after measuring (the outputs of the earlier blocks, which run first)
 function marcoDentro(cont, els, o = {}) {
   if (SIN_ASISTENTE && !q('#__sin_asistente')) marco(0, 0, 0, 0);
   els = [].concat(els).filter(Boolean);

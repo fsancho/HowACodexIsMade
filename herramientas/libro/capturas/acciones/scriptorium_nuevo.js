@@ -1,4 +1,4 @@
-// El Scriptorium: el formulario de «＋ Crear un códice nuevo»
+// The Scriptorium: the «＋ Create a new codex» form
 await hasta(() => q('#b-crear'), 60000); await esperar(1500);
 pulsar(q('#b-crear')); await esperar(1000);
 const f = q('#f-crear');

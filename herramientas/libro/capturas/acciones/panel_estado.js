@@ -1,4 +1,4 @@
-// El panel, página Estado: la cadena de piezas (sin la tarjeta de Primeros pasos)
+// The panel, Status page: the chain of pieces (without the First steps card)
 await esperar(3000); await hasta(() => !document.body.innerText.includes('Working') && document.body.innerText.includes('What is published'), 90000); await esperar(800);
 const cerrar = q('#ocultar-primeros'); if (cerrar) { cerrar.click(); await esperar(800); }
 const ultima = qq('*').find(e => e.children.length === 0 && e.textContent.trim() === 'Images and credits');

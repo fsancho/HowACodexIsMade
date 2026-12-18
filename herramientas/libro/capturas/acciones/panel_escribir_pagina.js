@@ -1,9 +1,9 @@
-// El panel, página Escribir, modo «Sobre la página»: solo la página, con un párrafo abierto para retocarlo (doble clic)
+// The panel, Write page, «On the page» mode: only the page, with a paragraph open to touch it up (double click)
 await esperar(4000); await hasta(() => !document.body.innerText.includes('Working'), 30000); await esperar(2000);
 pulsar(q('.modos button[data-modo="pagina"]'));
 await esperar(4000);
 const d = q('#vista').contentDocument;
-// un párrafo del texto (no el primero, que es la entradilla): el primero tras la segunda sección
+// a paragraph of the text (not the first one, which is the lead): the first one after the second section
 const p = await hasta(() => [...d.querySelectorAll('h2 ~ p')].filter(x => x.querySelector('span[data-l]') && x.textContent.length > 200)[1], 20000);
 if (!p) throw new Error('No encuentro un párrafo');
 p.scrollIntoView({block: 'center'});
