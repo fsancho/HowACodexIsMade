@@ -371,5 +371,33 @@
    "Temas/Courses/index.html"
   ],
   "existe": true
+ },
+ "Temas/References_and_Images/img/panel_referencias.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/References_and_Images/index.html"
+  ],
+  "existe": true
+ },
+ "Temas/References_and_Images/img/panel_imagenes.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the Spanish example codex; to be redone with this codex in English.",
+  "revisado": true,
+  "paginas": [
+   "Temas/References_and_Images/index.html"
+  ],
+  "existe": true
  }
 }

@@ -555,6 +555,51 @@
    "nivel": 1,
    "texto": "References and images",
    "ancla": null
+  },
+  {
+   "nivel": 2,
+   "texto": "The bibliography",
+   "ancla": "bibliography"
+  },
+  {
+   "nivel": 3,
+   "texto": "The References page of the panel",
+   "ancla": "bibliography/references_page_of_panel"
+  },
+  {
+   "nivel": 3,
+   "texto": "Verifying",
+   "ancla": "bibliography/verifying"
+  },
+  {
+   "nivel": 3,
+   "texto": "References in the map",
+   "ancla": "bibliography/references_in_map"
+  },
+  {
+   "nivel": 2,
+   "texto": "Images",
+   "ancla": "images"
+  },
+  {
+   "nivel": 3,
+   "texto": "How an image comes in",
+   "ancla": "images/how_image_comes_in"
+  },
+  {
+   "nivel": 3,
+   "texto": "The visible credits",
+   "ancla": "images/visible_credits"
+  },
+  {
+   "nivel": 3,
+   "texto": "Better, your own figures",
+   "ancla": "images/better_your_own_figures"
+  },
+  {
+   "nivel": 2,
+   "texto": "References",
+   "ancla": "references"
   }
  ],
  "Language_Models/index.html": [

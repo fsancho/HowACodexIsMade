@@ -2,7 +2,109 @@
 # References and images
 
 <!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Referencias_e_Imagenes/index.html: keep them in step -->
-<!-- CLAUDE: translate this chapter from Codicarium/Temas/Referencias_e_Imagenes/index.html -->
+<!-- NOTA: the credits example names the Showcase figure as Temas/Showcase/img/triangular.svg: keep that name when Showcase is translated -->
+<!-- CLAUDE: redo the screenshots (img/panel_referencias.png, img/panel_imagenes.png) with the English panel and this codex -->
 
-!!!note: This chapter is still being translated
-    Meanwhile, you can read it in Spanish, in the tutorial *Cómo se hace un códice*: [Referencias e Imagenes](https://codicarium.eu/tutorial/Temas/Referencias_e_Imagenes/index.html).
+Two rules of a codex:
+1. nothing is cited from memory, and
+2. no image is used without knowing where it comes from.
+
+To keep them effortlessly, the codex has two registers, the one of the REFERENCES and the one of the CREDITS of the images, with their pages in the panel and some tools that check whatever can be checked automatically. How references are cited and figures placed in the text was told in [Writing a chapter](../Writing_a_Chapter/index.html#citations_and_references); this chapter tells how they are maintained.
+
+## The bibliography
+
+The codex's references are in a register, `Bibliografia/referencias.json`, in [CSL-JSON](https://citationstyles.org) (the format of [Zotero](https://www.zotero.org) and of many reference managers). Each entry has its **key** (surname and year: `graham1994`), by which it is cited, its data and, optionally, a **note** saying what it contributes (the one shown in «Further reading»):
+
+~~~~none
+{
+ "id": "graham1994",
+ "type": "book",
+ "author": [{"family": "Graham", "given": "Ronald L."}, {"family": "Knuth", "given": "Donald E."},
+            {"family": "Patashnik", "given": "Oren"}],
+ "title": "Concrete Mathematics: A Foundation for Computer Science",
+ "edition": "2",
+ "publisher": "Addison-Wesley",
+ "issued": {"date-parts": [[1994]]},
+ "ISBN": "9780201558029",
+ "nota": "Sums (chapter 2) and the triangular numbers, with many worked exercises.",
+ "revisado": true
+}
+~~~~
+
+The notes can be different in each chapter (`notas_por_capitulo`), and a reference can carry, besides its [DOI](https://www.doi.org), ISBN or [arXiv](https://arxiv.org) identifier, the address of an **open access** version (`url_abierta`), where its links lead. The fields the system adds to CSL-JSON have Spanish names (`nota`, `revisado`, `url_abierta`), the same in a codex in any language.
+
+### The References page of the panel
+
+* **＋ New reference**, by hand, or **Paste BibTeX**: the one given by Google Scholar, DBLP, arXiv or the publishers, which is converted automatically (and a key is suggested).
+* **Complete from the DOI**: fills in the missing data from [Crossref](https://www.crossref.org).
+* **✎ Edit** an entry and, once you have reviewed it, **✓ Reviewed**, with a review note if needed.
+* For each reference, where it is used: which chapters cite it or recommend it.
+
+When you save, the panel validates the register (repeated or malformed keys, citations of keys that do not exist) and brings up to date the copy the pages read. It also warns about the references no chapter uses.
+
+![Figure [fig-referencias]: The References page of the panel, with the two references of this codex. For each one, what the register says next to what the verification found (in orange, what does not match), the links to check it, where it is used and its review note.](img/panel_referencias.png)
+
+### Verifying
+
+**↻ Verify** (or the task «Verify all references») checks each reference against an external source, depending on what it has:
+
+| If it has | It is looked up in |
+|---|---|
+| DOI | Crossref |
+| arXiv | arXiv |
+| ISBN | [OpenLibrary](https://openlibrary.org) |
+| none of these | Crossref (articles) or OpenLibrary (books), by its title and first author; failing that, Semantic Scholar |
+
+And it compares the title, the year and the authors: the result is «matches», «discrepancies» or «not found», with what it found, and suggestions (the missing DOI, an open PDF). It also checks that its links respond. It is an aid: what decides is the author's review, which marks it «reviewed». Those of this codex, for instance, come out with «discrepancies» because OpenLibrary only gives the first author: they are checked by hand and marked as reviewed.
+
+!!!att: Why so much care
+    A reference written from memory (by a person or by a language model) can get the year, an author or the title wrong, or not exist at all. Hence: none without verification; better with a DOI or ISBN; better the open access version, if there is one; and an example or a figure that does not come from a source is not attributed to it.
+
+### References in the map
+
+The references cited in the section where a concept is explained are its **sources**: the concept's card, in the map, shows them. And the course of a path gathers the readings of the chapters it goes through.
+
+## Images
+
+Every image of the codex is in the register of credits, `img/creditos.json`, with its path as key:
+
+~~~~none
+"Temas/Showcase/img/triangular.svg": {
+  "tipo": "figura_libro",
+  "origen": "propia",
+  "autor": "…",
+  "fuente": "Temas/Showcase/img/figuras.jl",
+  "accion": "mantener",
+  "nota": "Generated with the chapter's script.",
+  "revisado": true,
+  "paginas": ["Temas/Showcase/index.html"]
+}
+~~~~
+
+* The **origin**: own, third-party with a free license, third-party, unknown. If it is third-party, its **author**, its **source** and its **license**.
+* The **action**: keep, attribute, replace, redo it with [Julia](https://julialang.org), redraw it, look for a free one in Wikimedia Commons…
+* **Where it is used** and its context, which the inventory fills in by itself.
+
+As in the bibliography, the field names and their values are the system's, in Spanish (`propia` is «own», `mantener` is «keep»); the panel shows them in English.
+
+![Figure [fig-imagenes]: The Images page of the panel: the credits card of an image, with its thumbnail, where it is used and its data, which are saved as reviewed.](img/panel_imagenes.png)
+
+### How an image comes in
+
+* From the **Write** page, with the image button: it is saved in the chapter's `img/` folder and noted in the register with what the author says (whose it is, where it comes from, under which license), already reviewed: it is their statement.
+* If it is copied by hand, the **inventory** (task «Image inventory», also in «Bring up to date») goes through the pages, notes the new images with their context and marks those nobody uses any more. What is already classified, it does not touch.
+* On the **Images** page of the panel, the missing ones are classified («✓ Save as reviewed»).
+
+In a codex that comes from elsewhere, with many unclassified images, they can be PRE-CLASSIFIED (a language model proposes the type, the likely origin and the action, with its confidence, in a file of proposals that is merged into the register); the proposal is only a guide, and the author decides on the same page.
+
+### The visible credits
+
+The third-party images that must be attributed get their **credits**: «Image: author · license», under the image (in its caption, if it has one) and in its tooltip, and the full list, chapter by chapter, in the codex's `LICENCIA.md`. They are redone automatically when the register is saved; the panel warns about those with no author or license.
+
+### Better, your own figures
+
+Better than a third-party image, a figure of your OWN that can be REPRODUCED: an `img/figuras.jl` in the chapter's folder that draws it, so you can redo it when something changes. The one in the Showcase, [the triangular numbers](../Showcase/index.html#figures_and_diagrams), is made this way. Third-party ones, only with a checked license.
+
+## References
+
+<div class="referencias" data-lecturas=""></div>
