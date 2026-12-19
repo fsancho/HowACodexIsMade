@@ -273,7 +273,7 @@ What it looks like, and how the reader uses it, is told in [Running the code](..
 
 JavaScript and Python tests run in the browser, also on the published website; Julia ones, in the codex server (without it, the exercise is shown with a note saying how to check it). If the reader's code does not pass them, the page offers a hint from a language model that does not give the solution away (with their model or, copying it, in a chat), and after the first attempt, the solution, if there is one.
 
-And what if the author's solution does not pass its own tests? In Julia, `guardar_resultados.jl` checks it every time it saves the page's results (in another session, with the solution in place of the exercise) and warns if it does not pass them; the panel knows it has to be done again when the tests or the solution change. JavaScript and Python ones, in the page: paste the solution into the exercise and press «✓ Check».
+And what if the author's solution does not pass its own tests? `guardar_resultados.jl` checks it every time it saves the page's results (in another session, with the solution in place of the exercise) and warns if it does not pass them; the panel knows it has to be done again when the tests or the solution change. Julia ones, with the server; Python ones, with its kernel, if the computer has uv; JavaScript ones, with [Node](https://nodejs.org), if it has it (without what only exists in the browser, like the canvas: if an exercise needs it, it is checked in the page, pasting the solution into the exercise and pressing «✓ Check»).
 
 !!!note
     The tests and the solution are in the page's source: a reader who looks at it can see them. The exercises are for learning, not for an exam.

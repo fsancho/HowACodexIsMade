@@ -626,25 +626,26 @@
      "conceptos": [
       "running_the_code.self_checking_exercise"
      ],
-     "correcta": 2,
-     "enunciado": "The author of a JavaScript exercise wants to make sure that its `solution` block passes its own `tests`. What should they do?",
+     "correcta": 3,
+     "enunciado": "The solution of a JavaScript exercise draws on a canvas with `canvas(…)` before returning its result. What happens when `guardar_resultados.jl` checks that it passes its tests?",
      "errores": [
-      "That automatic check by the panel is for Julia exercises, not JavaScript ones.",
+      "`guardar_resultados.jl` does not use the reader's browser: it checks JavaScript solutions with Node.",
+      "It also checks Python ones (with its kernel, if there is uv) and JavaScript ones (with Node).",
       "",
-      "`guardar_resultados.jl` only checks the solutions of Julia exercises.",
-      "Showing the solution to a reader does not check it against the tests."
+      "Node does not have what only exists in the browser, like the canvas: calling it gives an error."
      ],
-     "explicacion": "In Julia, `guardar_resultados.jl` checks the author's solution every time it saves the results, and the panel knows when to do it again. JavaScript and Python exercises are checked in the page: the author pastes the solution into the exercise and presses «✓ Check».",
+     "explicacion": "`guardar_resultados.jl` checks the solution of each exercise: JavaScript ones with Node, without what only exists in the browser. If the solution uses the canvas, it gives an error, and that exercise is checked in the page: paste the solution into the exercise and press «✓ Check».",
      "id": "04bd6c2474",
      "nivel": "analizar",
      "opciones": [
-      "Nothing: the panel checks it by itself whenever the tests or the solution change.",
-      "Paste the solution into the exercise, in the page, and press «✓ Check».",
-      "Run `guardar_resultados.jl`, which checks the solution against its tests.",
-      "Nothing: the page checks the solution when a reader asks to see it."
+      "It passes its tests: `guardar_resultados.jl` runs JavaScript exercises in the reader's browser.",
+      "It is not checked: `guardar_resultados.jl` only checks the solutions of Julia exercises.",
+      "It warns that the solution gives an error: it checks it with Node, which has no canvas, and that exercise has to be checked in the page.",
+      "It passes its tests: Node imitates the browser's canvas."
      ],
      "revisado": true,
-     "tipo": "opcion"
+     "tipo": "opcion",
+     "editada": true
     }
    ],
    "titulo": "Self-checking exercises"
