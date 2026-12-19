@@ -29,18 +29,85 @@
    "apariciones": []
   },
   "what_it_proposes": {
-   "titulo": "What it proposes",
-   "huella": "0b1379e6d25e",
-   "estado": "aceptada",
-   "fecha": "2026-12-18 15:23",
-   "modelo": "importado (mapa ya existente)",
+   "apariciones": [
+    {
+     "id": "running_the_code.self_checking_exercise",
+     "revisado": true,
+     "rol": "usa"
+    },
+    {
+     "id": "concept_map.concept",
+     "revisado": true,
+     "rol": "usa"
+    }
+   ],
+   "conceptos": [
+    {
+     "alias": [
+      "Propose self-checking exercises",
+      "proposed exercises"
+     ],
+     "avisos": [],
+     "codigo": [],
+     "descripcion": "One or two self-checking exercises per section (statement, starting code, tests and solution), proposed by a model and checked by running them: the solution has to pass its tests in a provisional page, after the earlier blocks of the chapter.",
+     "id": "language_models.proposed_exercises",
+     "nombre": "Exercises proposed by a model",
+     "requisitos": [
+      {
+       "fuerza": "necesario",
+       "id": "running_the_code.self_checking_exercise",
+       "por_que": "it is what the model proposes: an exercise with its tests and its solution"
+      },
+      {
+       "fuerza": "necesario",
+       "id": "language_models.model_proposes_author_reviews",
+       "por_que": "like everything a model proposes, it waits for the author's review before going into the chapter"
+      }
+     ],
+     "revisado": true,
+     "tipo": "herramienta"
+    },
+    {
+     "alias": [
+      "critical review"
+     ],
+     "avisos": [],
+     "codigo": [],
+     "descripcion": "A model reads each section like a demanding colleague and points out what should be fixed (what a reader who is starting out would not understand, forward dependencies, mistakes, inconsistent notation, saved results that do not match, statements without a source), each observation with the literal piece of text; it changes nothing.",
+     "id": "language_models.critical_review",
+     "nombre": "Critical review of a chapter",
+     "requisitos": [
+      {
+       "fuerza": "necesario",
+       "id": "language_models.model_proposes_author_reviews",
+       "por_que": "its observations wait for the author, like everything a model proposes"
+      },
+      {
+       "fuerza": "recomendable",
+       "id": "writing_a_chapter.forward_dependencies",
+       "por_que": "one of its lenses looks for forward dependencies"
+      },
+      {
+       "fuerza": "recomendable",
+       "id": "concept_map.concept",
+       "por_que": "it knows what the codex explains later from the concepts of the map"
+      }
+     ],
+     "revisado": true,
+     "tipo": "herramienta"
+    }
+   ],
    "definidos": [
     "language_models.question_checking",
     "language_models.author_mode",
     "language_models.uses_of_functions_and_concepts"
    ],
-   "conceptos": [],
-   "apariciones": []
+   "estado": "aceptada",
+   "fecha": "2026-12-19 10:17",
+   "huella": "7400f4649409",
+   "modelo": "claude-opus-5-5",
+   "titulo": "What it proposes",
+   "ya_no_estan": []
   },
   "what_it_proposes/how_they_work": {
    "titulo": "How they work",

@@ -1646,6 +1646,12 @@
      "seccion": "Self-checking exercises",
      "ancla": "selfchecking_exercises",
      "rol": "amplía"
+    },
+    {
+     "unidad": "language_models",
+     "seccion": "What it proposes",
+     "ancla": "what_it_proposes",
+     "rol": "usa"
     }
    ],
    "requisitos": [
@@ -4504,6 +4510,12 @@
      "seccion": "Shared concepts",
      "ancla": "shared_concepts",
      "rol": "usa"
+    },
+    {
+     "unidad": "language_models",
+     "seccion": "What it proposes",
+     "ancla": "what_it_proposes",
+     "rol": "usa"
     }
    ],
    "requisitos": [
@@ -6284,6 +6296,70 @@
      "id": "language_models.recorded_model",
      "fuerza": "necesario",
      "por_que": "What is recorded are the answers that ModeloGrabado replays."
+    }
+   ]
+  },
+  {
+   "id": "language_models.proposed_exercises",
+   "nombre": "Exercises proposed by a model",
+   "tipo": "herramienta",
+   "unidad": "language_models",
+   "descripcion": "One or two self-checking exercises per section (statement, starting code, tests and solution), proposed by a model and checked by running them: the solution has to pass its tests in a provisional page, after the earlier blocks of the chapter.",
+   "alias": [
+    "Propose self-checking exercises",
+    "proposed exercises"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "language_models",
+    "seccion": "What it proposes",
+    "ancla": "what_it_proposes"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "running_the_code.self_checking_exercise",
+     "por_que": "it is what the model proposes: an exercise with its tests and its solution"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "language_models.model_proposes_author_reviews",
+     "por_que": "like everything a model proposes, it waits for the author's review before going into the chapter"
+    }
+   ]
+  },
+  {
+   "id": "language_models.critical_review",
+   "nombre": "Critical review of a chapter",
+   "tipo": "herramienta",
+   "unidad": "language_models",
+   "descripcion": "A model reads each section like a demanding colleague and points out what should be fixed (what a reader who is starting out would not understand, forward dependencies, mistakes, inconsistent notation, saved results that do not match, statements without a source), each observation with the literal piece of text; it changes nothing.",
+   "alias": [
+    "critical review"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "language_models",
+    "seccion": "What it proposes",
+    "ancla": "what_it_proposes"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "language_models.model_proposes_author_reviews",
+     "por_que": "its observations wait for the author, like everything a model proposes"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "writing_a_chapter.forward_dependencies",
+     "por_que": "one of its lenses looks for forward dependencies"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "concept_map.concept",
+     "por_que": "it knows what the codex explains later from the concepts of the map"
     }
    ]
   },

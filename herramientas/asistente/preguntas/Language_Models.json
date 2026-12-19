@@ -66,7 +66,7 @@
   },
   "what_it_proposes": {
    "fecha": "2026-12-18 22:15",
-   "huella": "0b1379e6d25e",
+   "huella": "7400f4649409",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -120,6 +120,58 @@
       "None, until all the questions of the section are reviewed.",
       "The two reviewed questions.",
       "The two reviewed ones and the doubtful one with a warning."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "escrita y revisada por claude-opus-5-5 al ampliar la sección",
+     "conceptos": [
+      "language_models.proposed_exercises"
+     ],
+     "correcta": 3,
+     "enunciado": "A model proposes an exercise for a section. When it is checked, its solution does not pass one of its tests, and neither does the version the model corrects. What happens to the exercise?",
+     "errores": [
+      "It is not discarded: it reaches the author with what failed.",
+      "Nothing goes into the chapter without the author accepting it, and no tests are removed.",
+      "",
+      "«Doubtful» belongs to multiple-choice questions; exercises are checked by running them."
+     ],
+     "explicacion": "The solution of a proposed exercise is run with its tests, in a provisional page with the chapter up to the end of its section. If it does not pass them, the model gets one chance to correct it; if it is still wrong, it reaches Review with what failed.",
+     "id": "6f0ee8c77e",
+     "nivel": "aplicar",
+     "opciones": [
+      "It is discarded without the author seeing it.",
+      "It is added to the chapter without the failing test.",
+      "It reaches Review marked, with what failed, so that the author fixes it or removes it.",
+      "It is left as doubtful, and another model solves it without seeing the solution."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "escrita y revisada por claude-opus-5-5 al ampliar la sección",
+     "conceptos": [
+      "language_models.critical_review"
+     ],
+     "correcta": 2,
+     "enunciado": "The critical review of a section returns an observation whose «literal» piece of text is not in the section. What is done with it?",
+     "errores": [
+      "The critical review changes nothing in the text.",
+      "",
+      "That mark is for an observation whose piece was in the section and no longer is, because the author changed it afterwards.",
+      "It is not repeated: it is discarded (and counted)."
+     ],
+     "explicacion": "Each observation of the critical review carries the literal piece of text where the problem is; if that piece is not in the section, the observation is discarded: a model cannot point at what is not there.",
+     "id": "762f26dd53",
+     "nivel": "comprender",
+     "opciones": [
+      "The chapter's text is changed so that the piece appears.",
+      "It is discarded: an observation has to point at a piece that is in the section.",
+      "It reaches Review marked as «perhaps already dealt with».",
+      "The model is asked to repeat it with another piece."
      ],
      "revisado": true,
      "tipo": "opcion"
