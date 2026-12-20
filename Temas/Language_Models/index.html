@@ -49,6 +49,7 @@ In `libro.toml`, the `[modelos]` section can choose a different model for each t
 | Slides of a chapter | its presentation: short points, the chapter's blocks brought in (not copied) and the speaker notes | Review · Proposed slides (and they go to `presentacion.html`) |
 | Self-checking exercises | one or two per section: statement, starting code, tests and solution | Review · Proposed exercises (and they go to the end of their section) |
 | Critical review of a chapter | what should be fixed in the text, with the piece where it is (it changes nothing) | Review · Critical review |
+| Docstrings of the libraries | the pop-up help of whatever still lacks it (and the signature of the Julia ones that do not start with it) | Review · Proposed docstrings (and they go to their place in the library) |
 | Uses of functions and concepts | so the assistant finds «the shortest path in a maze» even if the codex says «A*» | (not published: it goes to the assistant's index) |
 
 How the concepts and the paths are made was told in [The concept map and paths](../Concept_Map/index.html). The **self-assessment questions** come from the text of each section (two or three: multiple choice, numerical and «what does this code return?») and are CHECKED before the author sees them:
@@ -61,6 +62,8 @@ On the chapter's page, with `?autor` in the address (**author mode**), you see a
 The **exercises** are also checked by RUNNING them, like the author's (as told in [Self-checking exercises](../Runnable_Code/index.html#selfchecking_exercises)): in a provisional page, with the chapter up to the end of its section and the exercise after it, the solution has to pass its tests; if it does not, the model gets one chance to correct it, and if it is still wrong, it reaches Review with what failed.
 
 The **critical review** does not propose text: it points things out. The model reads each section like a demanding colleague, through several lenses: what a reader who is starting out would not understand, what uses something the codex explains later (it knows from the concept map), mistakes and imprecisions, inconsistent notation, what the text says about a block that does not match its saved result, and what needs a source. Each observation carries the LITERAL piece of text where it is; if that piece is not in the section, it is discarded.
+
+The **docstrings** are checked without running anything: the Julia signature has to carry the arguments of the definition, the JavaScript `@param` have to be its parameters and the file, with the docstring in place, has to still be valid code. The model writes them in the style of the docstrings the library already has.
 
 ### How they work
 
@@ -84,6 +87,7 @@ The **Review** page of the panel gathers in one queue everything that is waiting
     3. In the summaries and the glue texts, that they say nothing the codex does not say.
     4. In the exercises, that they practise the idea of the section and that their tests really check it (passing is not enough).
     5. In the observations of the critical review, whether they are right: they are fixed in the text («Fix it in “Write” →») and marked as dealt with, or removed.
+    6. In the docstrings, that they say what the code does and nothing more (the model reads it, but it may assume).
 
 ## The reader's assistant
 

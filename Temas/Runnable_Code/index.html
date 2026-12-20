@@ -180,7 +180,7 @@ figure(svg.join(''));
 sides.length + ' regular polygons'
 ~~~~
 
-The codex's libraries are loaded with `load("Example.js")` (those in `[codigo.javascript] librerias`), and web modules with `import("url")`: if the last expression of the block is a promise, the block waits for it. There is no top-level `await` (a block is a script, not a module): chain it with `.then(…)`.
+The codex's libraries are loaded with `load("Example.js")` (those in `[codigo.javascript] librerias`; only once in the page's session, like a Python `import`: loading it again does nothing, and after editing it, «Restart»), and web modules with `import("url")`: if the last expression of the block is a promise, the block waits for it. There is no top-level `await` (a block is a script, not a module): chain it with `.then(…)`.
 
 ### The same example in several languages
 

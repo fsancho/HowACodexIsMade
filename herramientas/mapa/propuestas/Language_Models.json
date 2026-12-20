@@ -31,12 +31,7 @@
   "what_it_proposes": {
    "apariciones": [
     {
-     "id": "running_the_code.self_checking_exercise",
-     "revisado": true,
-     "rol": "usa"
-    },
-    {
-     "id": "concept_map.concept",
+     "id": "libraries_and_exercises.popup_help_index",
      "revisado": true,
      "rol": "usa"
     }
@@ -44,53 +39,24 @@
    "conceptos": [
     {
      "alias": [
-      "Propose self-checking exercises",
-      "proposed exercises"
+      "Propose the missing docstrings",
+      "proposed docstrings"
      ],
      "avisos": [],
      "codigo": [],
-     "descripcion": "One or two self-checking exercises per section (statement, starting code, tests and solution), proposed by a model and checked by running them: the solution has to pass its tests in a provisional page, after the earlier blocks of the chapter.",
-     "id": "language_models.proposed_exercises",
-     "nombre": "Exercises proposed by a model",
+     "descripcion": "The docstring of whatever still lacks one in the libraries (and the signature of the Julia ones that do not start with it), proposed by a model in the style of the library and checked without running anything: the signature carries the arguments of the definition and the file, with it, is still valid code.",
+     "id": "language_models.proposed_docstrings",
+     "nombre": "Docstrings proposed by a model",
      "requisitos": [
       {
        "fuerza": "necesario",
-       "id": "running_the_code.self_checking_exercise",
-       "por_que": "it is what the model proposes: an exercise with its tests and its solution"
+       "id": "libraries_and_exercises.docstring",
+       "por_que": "it is what the model proposes: the docstring, with its signature on the first line"
       },
       {
        "fuerza": "necesario",
        "id": "language_models.model_proposes_author_reviews",
-       "por_que": "like everything a model proposes, it waits for the author's review before going into the chapter"
-      }
-     ],
-     "revisado": true,
-     "tipo": "herramienta"
-    },
-    {
-     "alias": [
-      "critical review"
-     ],
-     "avisos": [],
-     "codigo": [],
-     "descripcion": "A model reads each section like a demanding colleague and points out what should be fixed (what a reader who is starting out would not understand, forward dependencies, mistakes, inconsistent notation, saved results that do not match, statements without a source), each observation with the literal piece of text; it changes nothing.",
-     "id": "language_models.critical_review",
-     "nombre": "Critical review of a chapter",
-     "requisitos": [
-      {
-       "fuerza": "necesario",
-       "id": "language_models.model_proposes_author_reviews",
-       "por_que": "its observations wait for the author, like everything a model proposes"
-      },
-      {
-       "fuerza": "recomendable",
-       "id": "writing_a_chapter.forward_dependencies",
-       "por_que": "one of its lenses looks for forward dependencies"
-      },
-      {
-       "fuerza": "recomendable",
-       "id": "concept_map.concept",
-       "por_que": "it knows what the codex explains later from the concepts of the map"
+       "por_que": "like everything a model proposes, it waits for the author's review before going into the library"
       }
      ],
      "revisado": true,
@@ -100,11 +66,13 @@
    "definidos": [
     "language_models.question_checking",
     "language_models.author_mode",
-    "language_models.uses_of_functions_and_concepts"
+    "language_models.uses_of_functions_and_concepts",
+    "language_models.proposed_exercises",
+    "language_models.critical_review"
    ],
    "estado": "aceptada",
-   "fecha": "2026-12-19 10:17",
-   "huella": "7400f4649409",
+   "fecha": "2026-12-20 11:03",
+   "huella": "3e5cfb92d726",
    "modelo": "claude-opus-5-5",
    "titulo": "What it proposes",
    "ya_no_estan": []

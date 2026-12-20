@@ -66,7 +66,7 @@
   },
   "what_it_proposes": {
    "fecha": "2026-12-18 22:15",
-   "huella": "7400f4649409",
+   "huella": "3e5cfb92d726",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -172,6 +172,32 @@
       "It is discarded: an observation has to point at a piece that is in the section.",
       "It reaches Review marked as «perhaps already dealt with».",
       "The model is asked to repeat it with another piece."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "written and reviewed by claude-opus-5-5 when extending the section",
+     "conceptos": [
+      "language_models.proposed_docstrings"
+     ],
+     "correcta": 0,
+     "enunciado": "A model proposes the docstring of a Julia function of a library of the codex. What is checked before it reaches Review?",
+     "errores": [
+      "",
+      "Docstrings are checked without running anything: the signature against the definition and the file, that it is still valid code.",
+      "They are checked automatically, although they are reviewed afterwards too: the signature and that the file is still valid.",
+      "The model imitates the style of the library's docstrings, but it is not compared with any of them."
+     ],
+     "explicacion": "The proposed docstrings are checked without running anything: in Julia, the first line has to be the signature, with the arguments of the definition (in JavaScript, the `@param` have to be its parameters), and the file, with the docstring in place, has to still be valid code.",
+     "id": "36b9488265",
+     "nivel": "recordar",
+     "opciones": [
+      "That its first line is the signature, with the arguments of the definition, and that the file, with the docstring in place, is still valid code.",
+      "That the function returns what the docstring says, by running it with several values.",
+      "Nothing: docstrings are not checked, only reviewed.",
+      "That the docstring is the same as that of the same function in another library."
      ],
      "revisado": true,
      "tipo": "opcion"

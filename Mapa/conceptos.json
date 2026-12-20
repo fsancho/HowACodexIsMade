@@ -4257,6 +4257,12 @@
      "rol": "amplía"
     },
     {
+     "unidad": "language_models",
+     "seccion": "What it proposes",
+     "ancla": "what_it_proposes",
+     "rol": "usa"
+    },
+    {
      "unidad": "where_everything_is",
      "seccion": "What is derived automatically",
      "ancla": "what_is_derived_automatically",
@@ -6360,6 +6366,36 @@
      "fuerza": "recomendable",
      "id": "concept_map.concept",
      "por_que": "it knows what the codex explains later from the concepts of the map"
+    }
+   ]
+  },
+  {
+   "id": "language_models.proposed_docstrings",
+   "nombre": "Docstrings proposed by a model",
+   "tipo": "herramienta",
+   "unidad": "language_models",
+   "descripcion": "The docstring of whatever still lacks one in the libraries (and the signature of the Julia ones that do not start with it), proposed by a model in the style of the library and checked without running anything: the signature carries the arguments of the definition and the file, with it, is still valid code.",
+   "alias": [
+    "Propose the missing docstrings",
+    "proposed docstrings"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "language_models",
+    "seccion": "What it proposes",
+    "ancla": "what_it_proposes"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "libraries_and_exercises.docstring",
+     "por_que": "it is what the model proposes: the docstring, with its signature on the first line"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "language_models.model_proposes_author_reviews",
+     "por_que": "like everything a model proposes, it waits for the author's review before going into the library"
     }
    ]
   },

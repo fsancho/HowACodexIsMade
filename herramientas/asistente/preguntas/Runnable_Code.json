@@ -376,7 +376,7 @@
   },
   "languages/javascript": {
    "fecha": "2026-12-18 22:17",
-   "huella": "7e4e0033b1fc",
+   "huella": "7781c8d8ff4d",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 3,
@@ -429,6 +429,32 @@
       "import(url).then(m => m.f(3))",
       "const m = import(url); m.f(3)",
       "import {f} from url; f(3)"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "written and reviewed by claude-opus-5-5 when extending the section",
+     "conceptos": [
+      "runnable_code.javascript_in_browser"
+     ],
+     "correcta": 1,
+     "enunciado": "Two JavaScript blocks of the same page start with `load(\"Example.js\")`, a library of the codex that defines `const mean = …` at its top level. What happens when the second one runs?",
+     "errores": [
+      "That would happen if it were loaded twice; `load` loads each library only once in the page's session.",
+      "",
+      "To load it again after editing it there is «Restart», which starts a new session.",
+      "The blocks of the same language in a page share their session."
+     ],
+     "explicacion": "`load` loads each library only once in the page's session, like a Python `import`: asking for it again does nothing (loading it again would fail with the `const` declarations at its top level). After editing it, «Restart» loads it again.",
+     "id": "5b50e8223d",
+     "nivel": "comprender",
+     "opciones": [
+      "An error: `mean` was already declared in the page's session.",
+      "Nothing special: the library is already loaded in the session, so that `load` does nothing and the block uses the `mean` that was already there.",
+      "It loads the library again, with whatever changed in the file since the first block.",
+      "The second block does not see `mean`: each JavaScript block has its own session."
      ],
      "revisado": true,
      "tipo": "opcion"
