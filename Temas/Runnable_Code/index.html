@@ -618,7 +618,7 @@ Promise.all([
 
 ### A fit with the mouse
 
-Each click on the canvas adds a point; JavaScript sends them to Julia, which looks for the polynomial of the chosen degree closest to them by **least squares** (`fit_polynomial`, in the library, looks for the $a$ that makes $A\,a$ as close as possible to $y$: it solves the normal equations, $A^T\!A\,a = A^T y$), and draws the curve with the coefficients that come back. The points reach Julia as an $n \times 2$ matrix, one row per point.
+Each click on the canvas adds a point; JavaScript sends them to Julia, which looks for the polynomial of the chosen degree closest to them by **least squares** (`fit_polynomial`, in the library: if $A$ is the matrix with one row $(1, x_i, x_i^2, \dots)$ per point, up to the chosen degree, and $\mathbf{y}$ the vector of the heights $y_i$, it looks for the vector of coefficients $\mathbf{a}$ that makes $A\mathbf{a}$ as close as possible to $\mathbf{y}$: it solves the normal equations, $A^T\!A\,\mathbf{a} = A^T\mathbf{y}$), and draws the curve with the coefficients that come back. The points reach Julia as an $n \times 2$ matrix, one row per point.
 
 ~~~~ JS live
 {   // (between braces: its names are its own, see the note)

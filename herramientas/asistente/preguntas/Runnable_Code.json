@@ -1193,7 +1193,7 @@
   },
   "from_javascript_and_python_to_julia/fit_with_mouse": {
    "fecha": "2026-12-18 22:18",
-   "huella": "7b3f15449f84",
+   "huella": "c3db122a4fe9",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 3,
@@ -1233,7 +1233,7 @@
       "runnable_code.least_squares_fit"
      ],
      "enunciado": "With degree 0, the polynomial is a constant $a_0$ and each row of $A$ is $[1]$. What value of $a_0$ does the least-squares fit give for the points $(0, 1)$, $(1, 2)$ and $(2, 6)$?",
-     "explicacion": "With $A$ a column of ones, the normal equations $A^T\\!A\\,a = A^T y$ become $3\\,a_0 = 1 + 2 + 6 = 9$, so $a_0 = 3$: the mean of the $y$ values.",
+     "explicacion": "With $A$ a column of ones, the normal equations $A^T\\!A\\,\\mathbf{a} = A^T\\mathbf{y}$ become $3\\,a_0 = 1 + 2 + 6 = 9$, so $a_0 = 3$: the mean of the $y$ values.",
      "id": "345762170c",
      "nivel": "aplicar",
      "respuesta": 3.0,
