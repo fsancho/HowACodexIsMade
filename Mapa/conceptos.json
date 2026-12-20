@@ -6400,6 +6400,43 @@
    ]
   },
   {
+   "id": "language_models.write_assistant",
+   "nombre": "Assistant of the Write page",
+   "tipo": "herramienta",
+   "unidad": "language_models",
+   "descripcion": "On the text selected in the Write page, a model clarifies it, proposes an example, revises the wording or the notation, or does what it is asked. The answer is an editable suggestion, checked without a model (new warnings, lost citations, references and labels, markdeep pitfalls, valid code), that only goes into the text when the author puts it there; without a model through the API, the request is copied to any chat.",
+   "alias": [
+    "Write assistant",
+    "assistant suggestion"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "language_models",
+    "seccion": "What it proposes",
+    "ancla": "what_it_proposes"
+   },
+   "aparece_en": [
+    {
+     "unidad": "writing_a_chapter",
+     "seccion": "Where to write",
+     "ancla": "page/where_to_write",
+     "rol": "se anticipa"
+    }
+   ],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "writing_a_chapter.write_page",
+     "por_que": "the assistant is a button of that page and works on the text edited in it"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "language_models.model_proposes_author_reviews",
+     "por_que": "like everything a model proposes, its suggestion does not go into the text without the author reviewing it"
+    }
+   ]
+  },
+  {
    "id": "panel_and_maintenance.piece",
    "nombre": "Piece",
    "tipo": "definicion",

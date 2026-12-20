@@ -66,7 +66,7 @@
   },
   "what_it_proposes": {
    "fecha": "2026-12-18 22:15",
-   "huella": "3e5cfb92d726",
+   "huella": "a612386b8d81",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -198,6 +198,32 @@
       "That the function returns what the docstring says, by running it with several values.",
       "Nothing: docstrings are not checked, only reviewed.",
       "That the docstring is the same as that of the same function in another library."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "written and reviewed by claude-opus-5-5 when extending the section",
+     "conceptos": [
+      "language_models.write_assistant"
+     ],
+     "correcta": 0,
+     "enunciado": "On the Write page, an author asks the assistant to «Revise the wording» of a paragraph that cites a reference with `[@id]`. The model returns the paragraph well corrected, but without the citation. What happens?",
+     "errores": [
+      "",
+      "Nothing from the assistant goes into the text by itself, and it is not saved until «Save»; nor does it go through Review: it is reviewed in its dialog.",
+      "The checks do not discard the suggestion: they warn, and the author decides.",
+      "They are checked, without a model: among other things, that the citations, references and labels of the selection are not lost."
+     ],
+     "explicacion": "The assistant's answer is a suggestion that is checked without a model before it is shown: the new warnings it would add to the chapter, what would be lost from the selection (citations, references, labels), the markdeep pitfalls and the code. The author touches it up if they want, and it only goes into the text when they press «Put it in the text».",
+     "id": "f2633cde08",
+     "nivel": "aplicar",
+     "opciones": [
+      "The suggestion arrives with a warning that the citation is lost, and it does not go into the text until the author puts it there (they can touch it up first).",
+      "It goes into the text by itself and is saved; the author reviews it later in Review.",
+      "It is discarded without being shown, because it does not pass the checks.",
+      "Nothing special: the assistant's suggestions are not checked, because the author reviews them."
      ],
      "revisado": true,
      "tipo": "opcion"
