@@ -130,6 +130,8 @@ sum_up_to(n) == n * (n + 1) ÷ 2
 * Explanations go between `#=` and `=#`. A string on its own right before another line is a docstring of what follows, not a comment.
 * `@which` and company need `using InteractiveUtils` outside the console.
 
+The exercise script of a chapter can be BUILT from its own blocks: the task «**Propose the exercise script of a chapter**» puts one cell per block (Julia, Python or JavaScript), in their order, with the paths of the libraries already relative to the script's folder and the header for VS Code. It leaves in the chapter the exercises, what uses data from another language and, in JavaScript, what only exists on the page (the canvas, the figures, the controls), and puts what fails on purpose inside a `try`. A language model writes the title and the explanation of each cell (without a model, each cell gets the title of its section), and the script is checked by RUNNING IT before the author reviews it (we will see it in [Language models](../Language_Models/index.html#what_it_proposes)).
+
 After touching a library, the task «**Run all exercise scripts**» checks that they still work. The exercise scripts reach the reader in the **exercise package**, with the libraries and the server (we will see it in [Publishing](../Publishing/index.html)).
 
 ## Python and JavaScript libraries

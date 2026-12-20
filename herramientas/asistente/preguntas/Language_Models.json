@@ -66,7 +66,7 @@
   },
   "what_it_proposes": {
    "fecha": "2026-12-18 22:15",
-   "huella": "a612386b8d81",
+   "huella": "e985e14d92cd",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -182,7 +182,7 @@
      "conceptos": [
       "language_models.proposed_docstrings"
      ],
-     "correcta": 0,
+     "correcta": 1,
      "enunciado": "A model proposes the docstring of a Julia function of a library of the codex. What is checked before it reaches Review?",
      "errores": [
       "",
@@ -208,7 +208,7 @@
      "conceptos": [
       "language_models.write_assistant"
      ],
-     "correcta": 0,
+     "correcta": 1,
      "enunciado": "On the Write page, an author asks the assistant to «Revise the wording» of a paragraph that cites a reference with `[@id]`. The model returns the paragraph well corrected, but without the citation. What happens?",
      "errores": [
       "",
@@ -224,6 +224,58 @@
       "It goes into the text by itself and is saved; the author reviews it later in Review.",
       "It is discarded without being shown, because it does not pass the checks.",
       "Nothing special: the assistant's suggestions are not checked, because the author reviews them."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "written and reviewed by claude-opus-5-5 when extending the section",
+     "conceptos": [
+      "language_models.proposed_exercise_script"
+     ],
+     "correcta": 1,
+     "enunciado": "An author runs «Propose the exercise script of a chapter» on a chapter with five Julia blocks: one fails on purpose (the chapter shows that error) and another is a self-checking exercise. What reaches Review?",
+     "errores": [
+      "",
+      "The code is not written by the model: it is the chapter's blocks, and the script is run before reaching Review; the model only writes the explanations.",
+      "The exercises stay in the chapter, where they check themselves; and what fails on purpose is not removed: it goes in a `try`, so the error shows without stopping the script.",
+      "What fails on purpose is recognised by its saved result and goes in a `try`: it does not prevent the script."
+     ],
+     "explicacion": "The exercise script is built from the chapter's blocks, in their order and with the paths already relative to its folder. The exercises and what uses data from another language are left out, and what fails on purpose (its saved result is an error) goes in a `try`. The model only writes the header and the explanation of each cell, and the script is run whole before the author sees it.",
+     "id": "5f9c889185",
+     "nivel": "aplicar",
+     "opciones": [
+      "An exercise script with one cell per block, except the exercise, which stays in the chapter; the block that fails goes inside a `try`, and the script has been run whole to check it.",
+      "An exercise script written entirely by the model, code included, which the author has to run to know whether it works.",
+      "An exercise script with the five blocks, the exercise included; the one that fails is removed, because it would stop the script.",
+      "Nothing: a chapter with a block that fails cannot have a proposed exercise script."
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "written and reviewed by claude-opus-5-5 when extending the section",
+     "conceptos": [
+      "language_models.search_the_codex"
+     ],
+     "correcta": 1,
+     "enunciado": "In the panel's Search page, an author types `mean` and then asks the free question «do I use the mean before explaining it?». What needs a language model?",
+     "errores": [
+      "",
+      "Without a model, the page finds the concepts of the map, the functions of the libraries and the sections that contain those words.",
+      "A free question is answered by the author's model, with the most related sections, citing them with [n].",
+      "The functions come from the pop-up help index, without a model; it is the free question that needs one."
+     ],
+     "explicacion": "The Search page finds without a model the concepts of the map, the functions of the libraries (with their signature and who uses them) and the sections that contain some words. Only a free question goes to the model, with the most related sections, numbered; it answers citing them with [n], and each citation leads to its section.",
+     "id": "e5e0ae3c08",
+     "nivel": "aplicar",
+     "opciones": [
+      "Only the free question: the search for `mean` finds, without a model, the concept, the function with who uses it and the sections where it appears.",
+      "Both: without a model, the Search page finds nothing.",
+      "Neither: the free question is also answered without a model, by putting together the results of the search.",
+      "Only the search for `mean`, because the functions are found by the model reading the libraries."
      ],
      "revisado": true,
      "tipo": "opcion"

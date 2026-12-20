@@ -6437,6 +6437,85 @@
    ]
   },
   {
+   "id": "language_models.proposed_exercise_script",
+   "nombre": "Proposed exercise script of a chapter",
+   "tipo": "herramienta",
+   "unidad": "language_models",
+   "descripcion": "The exercise script of a chapter built from its Julia, Python or JavaScript blocks, one cell per block and in their order, with the paths of the libraries relative to its folder; the exercises, what uses data from another language and, in JavaScript, what only exists on the page stay in the chapter, and what fails on purpose goes in a try. A model only writes the header and the explanation of each cell; it is checked by running it whole and reviewed in the tray.",
+   "alias": [
+    "proposed exercise script",
+    "Propose the exercise script of a chapter"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "language_models",
+    "seccion": "What it proposes",
+    "ancla": "what_it_proposes"
+   },
+   "aparece_en": [
+    {
+     "unidad": "libraries_and_exercises",
+     "seccion": "Exercise scripts",
+     "ancla": "exercise_scripts",
+     "rol": "se anticipa"
+    }
+   ],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "libraries_and_exercises.exercise_script",
+     "por_que": "what is proposed is an exercise script, with its cells and its header for VS Code"
+    },
+    {
+     "fuerza": "necesario",
+     "id": "language_models.model_proposes_author_reviews",
+     "por_que": "the explanations are written by a model, and the script does not go into the codex without the author reviewing it"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "libraries_and_exercises.run_all_exercise_scripts",
+     "por_que": "it is checked by running it, as that task does with all of them"
+    }
+   ]
+  },
+  {
+   "id": "language_models.search_the_codex",
+   "nombre": "Search the codex",
+   "tipo": "herramienta",
+   "unidad": "language_models",
+   "descripcion": "The panel's Search page: without a model, it finds the concepts of the map, the functions of the libraries with who uses them and the sections that contain some words; a free question goes to the author's model with the most related sections, numbered, and it answers citing them with [n], which lead to their section.",
+   "alias": [
+    "Search page",
+    "free question about the codex"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "language_models",
+    "seccion": "What it proposes",
+    "ancla": "what_it_proposes"
+   },
+   "aparece_en": [
+    {
+     "unidad": "panel_and_maintenance",
+     "seccion": "The pages of the panel",
+     "ancla": "pages_of_panel",
+     "rol": "también se presenta aquí"
+    }
+   ],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "concept_map.concept",
+     "por_que": "the first thing it finds are the concepts of the map, with where they are explained and what they need"
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "libraries_and_exercises.popup_help_index",
+     "por_que": "the functions it finds, with their signature and their help, come from that index"
+    }
+   ]
+  },
+  {
    "id": "panel_and_maintenance.piece",
    "nombre": "Piece",
    "tipo": "definicion",

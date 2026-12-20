@@ -50,8 +50,10 @@ In `libro.toml`, the `[modelos]` section can choose a different model for each t
 | Self-checking exercises | one or two per section: statement, starting code, tests and solution | Review · Proposed exercises (and they go to the end of their section) |
 | Critical review of a chapter | what should be fixed in the text, with the piece where it is (it changes nothing) | Review · Critical review |
 | Docstrings of the libraries | the pop-up help of whatever still lacks it (and the signature of the Julia ones that do not start with it) | Review · Proposed docstrings (and they go to their place in the library) |
+| The exercise script of a chapter | its blocks as VS Code cells: the model only writes the header and the explanation of each cell | Review · Proposed exercise scripts (and they go to the chapter's exercise folder) |
 | Suggestions of the «Write» assistant | on the selected text: clarify it, an example, the wording, the notation or whatever it is asked | in its dialog, before putting it in the text |
 | Uses of functions and concepts | so the assistant finds «the shortest path in a maze» even if the codex says «A*» | (not published: it goes to the assistant's index) |
+| Answers about the codex | a free question from the author in the panel's Search page, answered with the sections it cites | on the same page (not saved) |
 
 How the concepts and the paths are made was told in [The concept map and paths](../Concept_Map/index.html). The **self-assessment questions** come from the text of each section (two or three: multiple choice, numerical and «what does this code return?») and are CHECKED before the author sees them:
 
@@ -66,7 +68,11 @@ The **critical review** does not propose text: it points things out. The model r
 
 The **docstrings** are checked without running anything: the Julia signature has to carry the arguments of the definition, the JavaScript `@param` have to be its parameters and the file, with the docstring in place, has to still be valid code. The model writes them in the style of the docstrings the library already has.
 
-The **«Write» assistant** works while you write, on the selected text (or the paragraph at the cursor): it **clarifies** it for a beginner reader, proposes **an example** to go after it, **revises the wording** with the smallest changes, **checks the notation** against the rest of the chapter or carries out **another request** written for it. The model receives the selection with its section (for the notation, the whole chapter) and the concepts the codex explains later, so that it does not take them for granted. Its answer is a SUGGESTION, which can be touched up and arrives already checked, without a model: the warnings it would add to the chapter, the citations, references and labels of the selection that would be lost, a formula markdeep would break, an unindented block, code that is not valid. It only goes into the text when you press «Put it in the text» (instead of the selection or after it), and it is not saved until «Save». While the model is thinking you can keep writing. And without a model through the API, the assistant gives the request to copy into the chat of any model, and checks the pasted answer the same way.
+The **«Write» assistant** works while you write, on the selected text (or the paragraph at the cursor): it **clarifies** it for a beginner reader, proposes **an example** to go after it, **revises the wording** with the smallest changes, **checks the notation** against the rest of the chapter or carries out **another request** written for it. The model receives the selection with its section (for the notation, also the headings and the paragraphs with formulas or blocks of the rest of the chapter) and the concepts the codex explains later, so that it does not take them for granted. Its answer is a SUGGESTION, which can be touched up and arrives already checked, without a model: the warnings it would add to the chapter, the citations, references and labels of the selection that would be lost, a formula markdeep would break, an unindented block, code that is not valid. It only goes into the text when you press «Put it in the text» (instead of the selection or after it), and it is not saved until «Save». While the model is thinking you can keep writing. And without a model through the API, the assistant gives the request to copy into the chat of any model, and checks the pasted answer the same way.
+
+The **exercise script of a chapter** is built by the system on its own, from its blocks (as told in [Libraries and exercises](../Libraries_and_Exercises/index.html#exercise_scripts)): the model only has to say what each cell does. The form of what it writes is checked (that it does not close the comment or split a cell) and, above all, the whole script is RUN from its folder. It reaches Review with what it gave: «it runs entirely without errors», or the error and the cell where it failed.
+
+In the panel's **Search** page, the author asks about their codex. Without a model it finds the concepts of the map, the functions of the libraries (with who uses them) and the sections that contain some words. A **free question** («where do I explain complexity?», «do I use the mean before defining it?») goes to the model with the sections most related to it, numbered: it answers citing them with [n], and each citation leads to its section. If it cites something it was not given, the page warns about it.
 
 ### How they work
 
@@ -92,6 +98,7 @@ The **Review** page of the panel gathers in one queue everything that is waiting
     5. In the observations of the critical review, whether they are right: they are fixed in the text («Fix it in “Write” →») and marked as dealt with, or removed.
     6. In the docstrings, that they say what the code does and nothing more (the model reads it, but it may assume).
     7. In the suggestions of the «Write» assistant, what they say: their checks look at the form (that it breaks nothing and loses nothing of the selection), not at whether the content is right.
+    8. In the exercise scripts, that each explanation tells what its cell does (running to the end does not guarantee it).
 
 ## The reader's assistant
 
