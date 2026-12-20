@@ -1,7 +1,7 @@
 {
  "descripcion": "Los ficheros del SISTEMA tal como los recibió este libro (los escribe nuevo_libro.jl y actualizar_sistema.jl): así se sabe qué ha cambiado el autor y qué el sistema. No editar.",
- "origen_commit": "6670f69",
- "fecha": "2026-12-20T13:08",
+ "origen_commit": "6a9700d",
+ "fecha": "2026-12-20T13:32",
  "ficheros": {
   ".claude/skills/codice-figuras-y-piezas/SKILL.en.md": "9dee895dc9ec78aea5e1",
   ".claude/skills/codice-figuras-y-piezas/SKILL.md": "02bc2f29a42449ccc141",
@@ -175,7 +175,7 @@
   "herramientas/nuevo_libro/nombres.toml": "addfb13fd1187aac0880",
   "herramientas/nuevo_libro/nuevo_libro.jl": "a4ee5346e4f0226d8b29",
   "herramientas/nuevo_libro/plantilla.jl": "a9e231018f6d743e2b87",
-  "herramientas/nuevo_libro/sistema_libro.jl": "3624c0a3f0567538107f",
+  "herramientas/nuevo_libro/sistema_libro.jl": "e032a5923f97878763fb",
   "herramientas/panel/acerca.html": "2632d62d01d6daa54070",
   "herramientas/panel/autoevaluacion.html": "22a880669d4244bc8b13",
   "herramientas/panel/bandeja.jl": "a0d298561423493145d0",
