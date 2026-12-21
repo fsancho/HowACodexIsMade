@@ -1,434 +1,5 @@
 {
- "Temas/Reading_a_Codex/img/mapa.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Reading_a_Codex/index.html"
-  ],
-  "alt": "Figura [fig-mapa]: El mapa de este códice, enfocado en «Media aritmética»: encima, lo que necesita (la suma); debajo, lo que la necesita (la mediana, con flecha discontinua: solo es recomendable). A la derecha, su ficha: dónde se explica, sus requisitos con su porqué y el código que la implementa.",
-  "existe": true
- },
- "Temas/Reading_a_Codex/img/portada.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Reading_a_Codex/index.html"
-  ],
-  "alt": "Figura [fig-portada]: La portada de este códice: el título, el autor y el principio del contenido, con las tres partes y una tarjeta por capítulo.",
-  "existe": true
- },
- "Temas/Reading_a_Codex/img/asistente.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Reading_a_Codex/index.html"
-  ],
-  "alt": "Figura [fig-asistente]: «Pregunta al libro», sin modelo de lenguaje: lo que encuentra en el códice (los conceptos, las secciones donde se habla de ello), cada resultado con su enlace, y arriba «Copiar para un chat».",
-  "existe": true
- },
- "Temas/Reading_a_Codex/img/mapa_itinerario.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Reading_a_Codex/index.html"
-  ],
-  "alt": "Figura [fig-mapa-itinerario]: El itinerario de «Mediana», en el mapa: sus requisitos (también los recomendables) en orden de estudio, cada uno completo o en resumen, y los botones para verlo como curso o como grafo, guardarlo o compartirlo.",
-  "existe": true
- },
- "Temas/Reading_a_Codex/img/recorridos.svg": {
-  "tipo": "diagrama",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Own figure (a diagram of the ways of reading a codex), translated from the Spanish example codex.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Reading_a_Codex/index.html"
-  ],
-  "alt": "Figura [fig-recorridos]: Cinco formas de recorrer un mismo códice (aquí, cuatro capítulos de tres secciones): en orden; un curso, que deja fuera un capítulo y una sección avanzada; un itinerario hacia un objetivo, con sus requisitos completos o en resumen; el mapa, de un concepto hacia lo que necesita; y el asistente, de una pregunta a las secciones que la responden.",
-  "existe": true
- },
- "Temas/Running_the_Code/img/cascada.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Running_the_Code/index.html"
-  ],
-  "alt": "Figura [fig-cascada]: Los dos bloques de arriba, con el servidor del códice: se ejecutaron los dos y después, otra vez, el primero. El segundo conserva su resultado, apagado y con el aviso, y el primero ofrece volver a ejecutarlo.",
-  "existe": true
- },
- "Temas/Running_the_Code/img/empieza.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Running_the_Code/index.html"
-  ],
-  "alt": "Figura [fig-empieza]: La página «Empieza aquí» de este códice: los cinco pasos para preparar el ordenador del lector, de instalar Julia a trabajar con las prácticas en VS Code.",
-  "existe": true
- },
- "Temas/Running_the_Code/img/lienzo_3d.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Running_the_Code/index.html"
-  ],
-  "alt": "Figura [fig-lienzo]: Un lienzo vivo, del capítulo [El código ejecutable](../Codigo_Ejecutable/index.html#el_lienzo_vivo/en_3d_con_threejs): una escena en 3D que gira sola y se mueve con el ratón, dibujada por un bloque de JavaScript en el navegador.",
-  "existe": true
- },
- "Temas/Running_the_Code/img/donde_se_ejecuta.svg": {
-  "tipo": "diagrama",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Own figure (where each block runs), translated from the Spanish example codex.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Running_the_Code/index.html"
-  ],
-  "alt": "Figura [fig-donde]: Dónde se ejecuta cada bloque: los de Python y JavaScript, en el propio navegador; los de Julia, en el servidor del códice que arrancas en tu ordenador (viene en el paquete de prácticas). Si no está en marcha, la página muestra el resultado guardado.",
-  "existe": true
- },
- "Temas/Runnable_Code/img/atractor.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Runnable_Code/index.html"
-  ],
-  "alt": "Figura [fig-atractor]: Una de las cosas que se pueden hacer: el atractor de Lorenz, que calcula Julia y dibuja JavaScript en 3D, con dos deslizadores que piden a Julia una trayectoria nueva a cada cambio (en [El atractor, con deslizadores](#de_javascript_y_python_julia/el_atractor_con_deslizadores)).",
-  "existe": true
- },
- "Temas/Runnable_Code/img/lenguajes_juntos.svg": {
-  "tipo": "diagrama",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Own figure (the languages of a page together), translated from the Spanish example codex.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Runnable_Code/index.html"
-  ],
-  "alt": "Figura [fig-lenguajes]: Los lenguajes de una página: cada uno tiene su sesión; lo que uno comparte lo leen los demás (lo que comparte Julia se guarda además con su resultado, para la web sin servidor), y desde JavaScript o Python se le puede pedir a Julia que calcule.",
-  "existe": true
- },
- "Temas/Creating_a_Codex/img/panel_configuracion.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Creating_a_Codex/index.html"
-  ],
-  "alt": "Figura [fig-configuracion]: La página Configuración del panel: la sección           de              de este\ncódice. Debajo siguen las demás secciones y, aparte,           , que es de cada persona.",
-  "existe": true
- },
- "Temas/Creating_a_Codex/img/scriptorium.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Creating_a_Codex/index.html"
-  ],
-  "alt": "Figura [fig-scriptorium]: El Scriptorium, con un códice en la lista (el de Inteligencia Artificial): su título, su descripción, su autor, su carpeta y los enlaces a su web y a sus repositorios; el estado de su sistema; y sus botones. «⋯» despliega los demás: abrir su carpeta, abrirlo en VS Code, leerlo con el código en marcha y quitarlo de la lista. Arriba, las pestañas del Scriptorium.",
-  "existe": true
- },
- "Temas/Creating_a_Codex/img/scriptorium_mantenimiento.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Creating_a_Codex/index.html"
-  ],
-  "alt": "Figura [fig-mantenimiento]: La pestaña Mantenimiento del Scriptorium: arriba, el estado de cada códice de la lista (aquí, solo el de IA); debajo, lo que se puede hacer con los marcados, uno tras otro.",
-  "existe": true
- },
- "Temas/Creating_a_Codex/img/scriptorium_nuevo.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Creating_a_Codex/index.html"
-  ],
-  "alt": "Figura [fig-nuevo]: El formulario de «＋ Crear un códice nuevo», en el Scriptorium.",
-  "existe": true
- },
- "Temas/Creating_a_Codex/img/sistema_y_codices.svg": {
-  "tipo": "diagrama",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Own figure (the system and the codices), translated from the Spanish example codex.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Creating_a_Codex/index.html"
-  ],
-  "alt": "Figura [fig-sistema]: El sistema y los códices: cada códice lleva su contenido y una copia del sistema, que se pone al día desde el repositorio del sistema; un arreglo hecho en un códice vuelve al sistema, y desde allí llega a los demás.",
-  "existe": true
- },
- "Temas/Writing_a_Chapter/img/panel_contenido.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Writing_a_Chapter/index.html"
-  ],
-  "alt": "Figura [fig-contenido]: La página Contenido del panel, con las dos primeras partes de este códice. Cada fila es un\ncapítulo: su carpeta, su título, su línea de la portada y, a la derecha, sus botones (✎ lo abre en Escribir; «⋯», para\nrenombrarlo o retirarlo).",
-  "existe": true
- },
- "Temas/Writing_a_Chapter/img/panel_escribir.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Writing_a_Chapter/index.html"
-  ],
-  "alt": "Figura [fig-escribir]: La página Escribir del panel, con el principio del capítulo «Leer un códice»: el texto a la\nizquierda, con la barra de botones encima, y la página como la verá el lector a la derecha.",
-  "existe": true
- },
- "Temas/Writing_a_Chapter/img/panel_escribir_pagina.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Writing_a_Chapter/index.html"
-  ],
-  "alt": "Figura [fig-escribir-pagina]: La misma página en el modo «Sobre la página»: solo la vista, y un doble clic en un párrafo lo abre en su sitio para retocarlo (al pulsar fuera, el cambio pasa al texto).",
-  "existe": true
- },
- "Temas/Libraries_and_Exercises/img/ayuda.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Libraries_and_Exercises/index.html"
-  ],
-  "alt": "Figura [fig-ayuda]: La ayuda emergente de        , con el ratón sobre ella en el bloque de [Una función que usa\notra](#una_funci%C3%B3n_que_usa_otra): su firma, su docstring y el fichero y la línea donde está definida.",
-  "existe": true
- },
- "Temas/Concept_Map/img/itinerario.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Concept_Map/index.html"
-  ],
-  "alt": "Figura [fig-itinerario]: El curso de ese itinerario: lo que reúne y cómo leerlo y, después, sus secciones en orden\nde estudio, cada una con el enlace a su capítulo.",
-  "existe": true
- },
- "Temas/Concept_Map/img/panel_itinerarios.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Concept_Map/index.html"
-  ],
-  "alt": "Figura [fig-panel-itinerarios]: La página Itinerarios del panel, con el itinerario del catálogo de este códice: su título, sus objetivos, los enlaces a su curso y a su mapa, y su texto de enlace, que aún no se ha generado.",
-  "existe": true
- },
- "Temas/Concept_Map/img/del_texto_al_mapa.svg": {
-  "tipo": "diagrama",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Own figure (from the text to the concept map), translated from the Spanish example codex.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Concept_Map/index.html"
-  ],
-  "alt": "Figura [fig-del-texto]: Del texto al mapa: las secciones salen de los capítulos; un modelo propone sus conceptos, sección a sección; el autor los acepta en Revisiones, y de ese registro salen el mapa, los itinerarios y sus cursos, las respuestas del asistente y los enlaces a otros códices.",
-  "existe": true
- },
- "Temas/Courses/img/curso.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Courses/index.html"
-  ],
-  "existe": true
- },
- "Temas/Courses/img/panel_cursos.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Courses/index.html"
-  ],
-  "existe": true
- },
- "Temas/References_and_Images/img/panel_referencias.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/References_and_Images/index.html"
-  ],
-  "existe": true
- },
- "Temas/References_and_Images/img/panel_imagenes.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/References_and_Images/index.html"
-  ],
-  "existe": true
- },
- "Temas/Language_Models/img/panel_modelos.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Language_Models/index.html"
-  ],
-  "existe": true
- },
- "Temas/Language_Models/img/panel_revisiones.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Language_Models/index.html"
-  ],
-  "existe": true
- },
- "Temas/Language_Models/img/ciclo_revision.svg": {
+ "Temas/A_Library_of_Codices/img/biblioteca.svg": {
   "tipo": "diagrama",
   "origen": "propia",
   "autor": "Fernando Sancho Caparrini",
@@ -438,93 +9,13 @@
   "nota": "Translated from the Spanish tutorial's figure.",
   "revisado": true,
   "paginas": [
-   "Temas/Language_Models/index.html"
+   "Temas/A_Library_of_Codices/index.html"
   ],
-  "existe": true
- },
- "Temas/Panel_and_Maintenance/img/panel_estado.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Panel_and_Maintenance/index.html"
+  "existe": true,
+  "contexto": [
+   "Codices can be gathered in a LIBRARY: a website that presents them together, with each one's card, and that links the concepts they share. This chapter is for whoever sets it up and looks after it, the **librarian**: what it is, how a codex gets into it, how the shared concepts are decided and how a new library is set up. The system's own, [codicarium.eu](https://codicarium.eu), is just one more: "
   ],
-  "existe": true
- },
- "Temas/Panel_and_Maintenance/img/panel_tareas.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Panel_and_Maintenance/index.html"
-  ],
-  "existe": true
- },
- "Temas/Panel_and_Maintenance/img/si_cambias_libreria.svg": {
-  "tipo": "diagrama",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Translated from the Spanish tutorial's figure.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Panel_and_Maintenance/index.html"
-  ],
-  "existe": true
- },
- "Temas/Publishing/img/panel_publicar.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Publishing/index.html"
-  ],
-  "existe": true
- },
- "Temas/Publishing/img/panel_guardar.png": {
-  "tipo": "captura",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "herramientas/libro/capturas/capturas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Publishing/index.html"
-  ],
-  "existe": true
- },
- "Temas/Publishing/img/del_ordenador_a_la_web.svg": {
-  "tipo": "diagrama",
-  "origen": "propia",
-  "autor": "Fernando Sancho Caparrini",
-  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
-  "licencia": "",
-  "accion": "mantener",
-  "nota": "Translated from the Spanish tutorial's figure.",
-  "revisado": true,
-  "paginas": [
-   "Temas/Publishing/index.html"
-  ],
-  "existe": true
+  "alt": "Figure [fig-biblioteca]: How the codices of a library are connected: each one publishes its card and its concepts with its website; the library's action collects them and publishes its website; the librarian decides which concepts are the same or related, and each codex brings those links into its map."
  },
  "Temas/A_Library_of_Codices/img/portal.png": {
   "tipo": "captura",
@@ -538,7 +29,11 @@
   "paginas": [
    "Temas/A_Library_of_Codices/index.html"
   ],
-  "existe": true
+  "existe": true,
+  "contexto": [
+   "And each library can add its own: the system's has *Codicarium* (for authors) and *De codicibus* (what a codex is). ![Figure [fig-portal]: The portal of the system's library, [codicarium.eu](https://codicarium.eu): its tabs and the cards of the codices, which can be filtered by subject.](img/portal.png) A library is made in two parts, like a codex with its system:"
+  ],
+  "alt": "Figure [fig-portal]: The portal of the system's library, [codicarium.eu](https://codicarium.eu): its tabs and the cards of the codices, which can be filtered by subject."
  },
  "Temas/A_Library_of_Codices/img/scriptorium_portal.png": {
   "tipo": "captura",
@@ -552,9 +47,193 @@
   "paginas": [
    "Temas/A_Library_of_Codices/index.html"
   ],
-  "existe": true
+  "existe": true,
+  "contexto": [
+   "What is decided is saved in `conceptos_comunes.json`, in the library's folder, which is public: it only carries names, descriptions and addresses that are already on the codices' websites. When the library is published, the engine writes the index of all the concepts with their links (`conceptos.json`), and each codex fetches its own with the task «Fetch the links to other codices» (or, for all co"
+  ],
+  "alt": "Figure [fig-scriptorium-portal]: The «Portal and references» tab of the Scriptorium: generating and publishing each library, bringing to each codex the links to the others and reviewing the references they share."
  },
- "Temas/A_Library_of_Codices/img/biblioteca.svg": {
+ "Temas/Concept_Map/img/del_texto_al_mapa.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Own figure (from the text to the concept map), translated from the Spanish example codex.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Concept_Map/index.html"
+  ],
+  "alt": "Figure [fig-del-texto]: From the text to the map: the sections come from the chapters; a model proposes their concepts, section by section; the author accepts them in Review, and from that register come the map, the paths and their courses, the assistant's answers and the links to other codices.",
+  "existe": true,
+  "contexto": [
+   "## Proposing and accepting ![Figure [fig-del-texto]: From the text to the map: the sections come from the chapters; a model proposes their concepts, section by section; the author accepts them in Review, and from that register come the map, the paths and their courses, the assistant's answers and the links to other codices.](img/del_texto_al_mapa.svg) A map can be made by hand, in the JSON. But th"
+  ]
+ },
+ "Temas/Concept_Map/img/itinerario.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Concept_Map/index.html"
+  ],
+  "alt": "Figure [fig-itinerario]: The course of that path: what it brings together and how to read it and, then, its sections in study order, each one with the link to its chapter.",
+  "existe": true,
+  "contexto": [
+   "![Figure [fig-panel-itinerarios]: The panel's Paths page, with the path in a codex's catalogue: its title, its goals, the links to its course and its map, and its link text, not yet generated.](img/panel_itinerarios.png) ![Figure [fig-itinerario]: The course of that path: what it brings together and how to read it and, then, its sections in study order, each one with the link to its chapter.](img/"
+  ]
+ },
+ "Temas/Concept_Map/img/panel_itinerarios.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Concept_Map/index.html"
+  ],
+  "alt": "Figure [fig-panel-itinerarios]: The panel's Paths page, with the path in a codex's catalogue: its title, its goals, the links to its course and its map, and its link text, not yet generated.",
+  "existe": true,
+  "contexto": [
+   "The reader makes their own on the map. The author also prepares a **catalogue** of paths, with a title and a description, on the panel's **Paths** page (`Mapa/itinerarios.json`). This codex has one: [The minimum to compute a mean](../../Mapa/curso.html#o=libraries_and_exercises.mean), which studies in full both the mean and the sum, since the mean needs it. ![Figure [fig-panel-itinerarios]: The pa"
+  ]
+ },
+ "Temas/Courses/img/curso.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Courses/index.html"
+  ],
+  "existe": true,
+  "contexto": [
+   "* If the codex offers [annotations with Hypothesis](../Reading_a_Codex/index.html#annotations_with_other_readers) and the course has its **Hypothesis group** (its invitation link, in the panel), the annotations open in that group: the subject's own, which only its members see. ![Figure [fig-curso]: The page of the example course: its path, with the cards of its chapters in their groups («Without: "
+  ],
+  "alt": "Figure [fig-curso]: The page of the example course: its path, with the cards of its chapters in their groups («Without: …», what it removes), and its information in tabs."
+ },
+ "Temas/Courses/img/panel_cursos.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Courses/index.html"
+  ],
+  "existe": true,
+  "contexto": [
+   "* **Recommended paths**: paths from the map's catalogue that the course suggests; the course page links them under its path. ![Figure [fig-panel-cursos]: The Courses page of the panel, with the example course: its details and, below, its path in three groups. On the right, the chapters that are not included; in «Reading a codex», the label «without 1 of 21 sections».](img/panel_cursos.png) When yo"
+  ],
+  "alt": "Figure [fig-panel-cursos]: The Courses page of the panel, with the example course: its details and, below, its path in three groups. On the right, the chapters that are not included; in «Reading a codex», the label «without 1 of 21 sections»."
+ },
+ "Temas/Creating_a_Codex/img/panel_configuracion.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Creating_a_Codex/index.html"
+  ],
+  "alt": "Figure [fig-configuracion]: The panel's Settings page: the           section of this codex's             . The other sections follow below and, apart,           , which belongs to each person.",
+  "existe": true,
+  "contexto": [
+   "When you save on the Settings page, the changes reach the pages by themselves: the title and the data, to `md/tema.js` (which all of them read, as `window.LIBRO`) and to the front page. If it is edited by hand, the task «Apply the codex settings» does the same. ![Figure [fig-configuracion]: The panel's Settings page: the `[libro]` section of this codex's `libro.toml`. The other sections follow bel"
+  ]
+ },
+ "Temas/Creating_a_Codex/img/scriptorium.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Creating_a_Codex/index.html"
+  ],
+  "alt": "Figure [fig-scriptorium]: The Scriptorium, with one codex in the list (the one on Artificial Intelligence): its title, its description, its author, its folder and the links to its website and its repositories; the state of its system; and its buttons. «⋯» unfolds the others: open its folder, open it in VS Code, read it with the code running and remove it from the list. At the top, the Scriptorium's tabs.",
+  "existe": true,
+  "contexto": [
+   "The **Scriptorium** is the author's application: a page on your computer with your codices, from which they are created, opened and brought up to date. To have it, download the system (as a zip, from the codex portal) and open `scriptorium.bat` (on Windows) or `scriptorium.sh` (on macOS and Linux). The first time it prepares its Julia environment, which takes a few minutes. ![Figure [fig-scriptori"
+  ]
+ },
+ "Temas/Creating_a_Codex/img/scriptorium_mantenimiento.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Creating_a_Codex/index.html"
+  ],
+  "alt": "Figure [fig-mantenimiento]: The Maintenance tab of the Scriptorium: at the top, the state of each codex in the list (here, only the AI one); below, what can be done with the ticked ones, one after the other.",
+  "existe": true,
+  "contexto": [
+   "These last two tabs serve, above all, whoever looks after a library of codices: we will see them in [A library of codices](../A_Library_of_Codices/index.html). ![Figure [fig-mantenimiento]: The Maintenance tab of the Scriptorium: at the top, the state of each codex in the list (here, only the AI one); below, what can be done with the ticked ones, one after the other.](img/scriptorium_mantenimiento"
+  ]
+ },
+ "Temas/Creating_a_Codex/img/scriptorium_nuevo.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Creating_a_Codex/index.html"
+  ],
+  "alt": "Figure [fig-nuevo]: The «＋ Create a new codex» form, in the Scriptorium.",
+  "existe": true,
+  "contexto": [
+   "## A new codex ![Figure [fig-nuevo]: The «＋ Create a new codex» form, in the Scriptorium.](img/scriptorium_nuevo.png) The «＋ Create a new codex» form asks for the title, the subtitle, the authors and the folder (all of it can be changed later, on the panel's «Settings» page), and how to start:"
+  ]
+ },
+ "Temas/Creating_a_Codex/img/sistema_y_codices.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Own figure (the system and the codices), translated from the Spanish example codex.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Creating_a_Codex/index.html"
+  ],
+  "alt": "Figure [fig-sistema]: The system and the codices: each codex carries its content and a copy of the system, which is brought up to date from the system repository; a fix made in a codex goes back to the system, and from there reaches the others.",
+  "existe": true,
+  "contexto": [
+   "The other way round, if a fix to the system is made while working on a codex, it is taken to the system with `devolver_al_sistema.jl <codex> [--aplicar]` (from the system repository) and from there it is handed out to the others. ![Figure [fig-sistema]: The system and the codices: each codex carries its content and a copy of the system, which is brought up to date from the system repository; a fix"
+  ]
+ },
+ "Temas/Language_Models/img/ciclo_revision.svg": {
   "tipo": "diagrama",
   "origen": "propia",
   "autor": "Fernando Sancho Caparrini",
@@ -564,9 +243,427 @@
   "nota": "Translated from the Spanish tutorial's figure.",
   "revisado": true,
   "paginas": [
-   "Temas/A_Library_of_Codices/index.html"
+   "Temas/Language_Models/index.html"
   ],
+  "existe": true,
+  "contexto": [
+   "The tasks with a model are in the panel like the others, marked «(LLM)». «Bring up to date» does not launch them by itself: it lists them, and they are done when you tick it. ![Figure [fig-ciclo]: The cycle of what a model proposes: it comes from the text of a section (with its fingerprint), it is checked if possible, the author reviews it and only then is it published. If the text changes, what w"
+  ],
+  "alt": "Figure [fig-ciclo]: The cycle of what a model proposes: it comes from the text of a section (with its fingerprint), it is checked if possible, the author reviews it and only then is it published. If the text changes, what was proposed becomes stale and only that is redone."
+ },
+ "Temas/Language_Models/img/panel_modelos.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Language_Models/index.html"
+  ],
+  "existe": true,
+  "contexto": [
+   "In `libro.toml`, the `[modelos]` section can choose a different model for each task (`generar`, to generate; `juez`, the judge; `pegamento`, the glue texts; `asistente`, the assistant); left empty, the one in `llm.toml`. And `[asistente]` says how the codex introduces itself to the assistant's model. ![Figure [fig-modelos]: The `[modelos]` section of `libro.toml`, on the Settings page of the panel"
+  ],
+  "alt": "Figure [fig-modelos]: The             section of             , on the Settings page of the panel: left empty, every task uses the model in           ."
+ },
+ "Temas/Language_Models/img/panel_revisiones.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Language_Models/index.html"
+  ],
+  "existe": true,
+  "contexto": [
+   "The **Review** page of the panel gathers in one queue everything that is waiting for the author, from all the registers: proposed concepts, questions, summaries, glue texts, and also the references and images not yet reviewed. For each item: read it, «**✓ Reviewed**», «**Remove**» (if it can be removed) or «**Edit →**», which opens its usual editor at that item. The last action can be undone. ![Fi"
+  ],
+  "alt": "Figure [fig-revisiones]: The Review page of the panel: what is waiting for the author, by type (in this codex, nothing)."
+ },
+ "Temas/Libraries_and_Exercises/img/ayuda.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Libraries_and_Exercises/index.html"
+  ],
+  "alt": "Figure [fig-ayuda]: The pop-up help of         (the Spanish example codex's                  ), with the mouse over it in the block of [A function that uses another](#function_that_uses_another): its signature, its docstring and the file and line where it is defined.",
+  "existe": true,
+  "contexto": [
+   "The pages' **pop-up help** comes from the docstrings: in the code blocks, the names of the libraries' functions and types are underlined with dots, and hovering over them shows their signature, their explanation and where they are defined. So do the names quoted in the text as code, if they belong to a library: `arithmetic_mean`. The index of that help (`md/ayuda_julia.js`) is redone by the task «"
+  ]
+ },
+ "Temas/Panel_and_Maintenance/img/panel_estado.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Panel_and_Maintenance/index.html"
+  ],
+  "existe": true,
+  "contexto": [
+   "Each piece has its **status**: *up to date*, *out of date* (something it depends on changed afterwards), *to review* (waiting for the author), *maybe* (a file changed, but perhaps only in its comments), *not checked* or *error*. Clicking a piece shows its card (what it is, what it depends on, what redoes it) and, in the drawing, everything that depends on it. ![Figure [fig-estado]: The Status page"
+  ],
+  "alt": "Figure [fig-estado]: The Status page of this codex's panel. At the top, the summary (how many pieces are in each status), the problems to go through one by one and «Bring up to date»; below, the four columns, with the lines of what depends on each piece."
+ },
+ "Temas/Panel_and_Maintenance/img/panel_tareas.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Panel_and_Maintenance/index.html"
+  ],
+  "existe": true,
+  "contexto": [
+   "Everything the panel can RUN is a CLOSED list of tasks, declared in `herramientas/panel/tareas.json`: each with its title, when it is needed, how long it takes, its parameters (a page, a checkbox, a text) and the program it launches. The panel validates it at start-up and does not run arbitrary commands: a button cannot do anything that is not on the list. The **Tasks** page shows them all, groupe"
+  ],
+  "alt": "Figure [fig-tareas]: The Tasks page of the panel: at the top, the pages with runnable blocks and the status of their outputs; below, each task on its card, by groups."
+ },
+ "Temas/Panel_and_Maintenance/img/si_cambias_libreria.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Translated from the Spanish tutorial's figure.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Panel_and_Maintenance/index.html"
+  ],
+  "existe": true,
+  "contexto": [
+   "The **⟳ Bring up to date** button of the Status page redoes what is out of date, in order: first what other pieces need (the map's sections before the courses, the libraries before the outputs of the blocks). What needs a language model is not done unless you tick it: it is listed apart. What only the author can do (saving to the repository, publishing), it tells you. ![Figure [fig-cascada-libreri"
+  ],
+  "alt": "Figure [fig-cascada-libreria]: What is redone if a library changes, drawn from the dependencies in                                 : each piece, in the column of its longest path from the library and with the colour of its layer. «⟳ Bring up to date» redoes it in that order, from left to right."
+ },
+ "Temas/Publishing/img/del_ordenador_a_la_web.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Translated from the Spanish tutorial's figure.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Publishing/index.html"
+  ],
+  "existe": true,
+  "contexto": [
+   "Everything is done from the **Publish** page of the panel, in three steps. ![Figure [fig-publicar]: From the computer to the website: the three steps of the Publish page and where each thing goes: the history, to the repository; the pages, to the website; the code, to the exercise package; and the codex's card, to the portal.](img/del_ordenador_a_la_web.svg) ## Before publishing"
+  ],
+  "alt": "Figure [fig-publicar]: From the computer to the website: the three steps of the Publish page and where each thing goes: the history, to the repository; the pages, to the website; the code, to the exercise package; and the codex's card, to the portal."
+ },
+ "Temas/Publishing/img/panel_guardar.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Publishing/index.html"
+  ],
+  "existe": true,
+  "contexto": [
+   "What is published is what is in [git](https://git-scm.com). The second step saves the codex in its repository: it shows which files go in, asks for a message (what has changed and why), and makes the commit and pushes it, after checking that no file carries a secret. (The details, in [The panel and maintenance](../Panel_and_Maintenance/index.html#saving_and_backups).) ![Figure [fig-guardar]: «Save"
+  ],
+  "alt": "Figure [fig-guardar]: «Save to the repository», on the Publish page of the panel: the branch, what is left to save, push or pull, the warning if there are pieces out of date, and the commit message."
+ },
+ "Temas/Publishing/img/panel_publicar.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Publishing/index.html"
+  ],
+  "existe": true,
+  "contexto": [
+   "The first step of the page is to see whether it passes a **checklist**: that everything is up to date (nothing out of date in Status, the Review queue empty), that the website is configured (`[web] url` in `libro.toml`, the address where it will be published) and that the exercise package is ready. What is not right, it says, with its link to fix it. Publishing something out of date is a warning, "
+  ],
+  "alt": "Figure [fig-lista-previa]: The checklist of this codex before its first publication: what is right, in green; what is missing, in red, each with its link or its button to fix it."
+ },
+ "Temas/Reading_a_Codex/img/asistente.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Reading_a_Codex/index.html"
+  ],
+  "alt": "Figure [fig-asistente]: «Ask the book», without a language model: what it finds in the codex (the concepts, the sections that talk about it), each result with its link, and at the top «Copy for a chat».",
+  "existe": true,
+  "contexto": [
+   "On every page you will find, at the bottom right, the **«Ask the book»** button (or Ctrl+K; on a Mac, ⌘+K). Write a question and the assistant looks in the codex for what best answers it: concepts, sections, functions of the libraries, exercises, each result with its link. If the question asks for a route («what do I need for…») and names a concept, a path that leads you to settle your question ap"
+  ]
+ },
+ "Temas/Reading_a_Codex/img/asistente_explica.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex, with a recorded answer of a real model (herramientas/libro/capturas/grabadas/); it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Reading_a_Codex/index.html"
+  ],
+  "contexto": [
+   "* under an error in a code block, the assistant shows **🛟 Why does it fail?** (in [Running the code](../Running_the_Code/index.html)). ![Figure [fig-explicame]: «Explain this to me» on the definition of the mean in [Libraries and exercises](../Libraries_and_Exercises/index.html#a_function_that_uses_another), with a real model: at the top, the selected passage; the explanation cites by their number"
+  ],
+  "alt": "Figure [fig-explicame]: «Explain this to me» on the definition of the mean in [Libraries and exercises](../Libraries_and_Exercises/index.html#a_function_that_uses_another), with a real model: at the top, the selected passage; the explanation cites by their number the excerpts of the book it relies on (below, in «Sources», with their link) and sets apart what does not come from it; at the end, who wrote it and how long it took, and the buttons to follow up.",
   "existe": true
+ },
+ "Temas/Reading_a_Codex/img/mapa.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Reading_a_Codex/index.html"
+  ],
+  "alt": "Figure [fig-mapa]: The map of a codex, focused on «Arithmetic mean»: above, what it needs (the sum); below, what needs it (the median, with a dashed arrow: it is only recommended). On the right, its card: where it is explained, its prerequisites with their why and the code that implements it.",
+  "existe": true,
+  "contexto": [
+   "* **My progress**, on the left, colours what you already master and what you have read (further down, in [Your progress](#your_progress)), and each concept's card says what you **still need** to understand it. ![Figure [fig-mapa]: The map of a codex, focused on «Arithmetic mean»: above, what it needs (the sum); below, what needs it (the median, with a dashed arrow: it is only recommended). On the "
+  ]
+ },
+ "Temas/Reading_a_Codex/img/mapa_itinerario.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Reading_a_Codex/index.html"
+  ],
+  "alt": "Figure [fig-mapa-itinerario]: The path to «Median», on the map: its prerequisites (also the recommended ones) in study order, each one in full or in summary, and the buttons to view it as a course or as a graph, save it or share it.",
+  "existe": true,
+  "contexto": [
+   "* **🔗 Copy link** shares it, and **💾 Save** keeps it in «My paths» (only in your browser; it does not change the original codex). ![Figure [fig-mapa-itinerario]: The path to «Median», on the map: its prerequisites (also the recommended ones) in study order, each one in full or in summary, and the buttons to view it as a course or as a graph, save it or share it.](img/mapa_itinerario.png) The map's"
+  ]
+ },
+ "Temas/Reading_a_Codex/img/portada.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Reading_a_Codex/index.html"
+  ],
+  "alt": "Figure [fig-portada]: The front page of a codex: the title, the author and the beginning of the contents, with its parts and a card per chapter.",
+  "existe": true,
+  "contexto": [
+   "The [front page](../../index.html) presents the codex (title, author and what it is about) and its **contents**: the chapters, grouped in parts, each one on a card with its number, its title and a line saying what it is about. Clicking a card opens the chapter. ![Figure [fig-portada]: The front page of a codex: the title, the author and the beginning of the contents, with its parts and a card per "
+  ]
+ },
+ "Temas/Reading_a_Codex/img/recorridos.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Own figure (a diagram of the ways of reading a codex), translated from the Spanish example codex.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Reading_a_Codex/index.html"
+  ],
+  "alt": "Figure [fig-recorridos]: Five ways of going through the same codex (here, four chapters of three sections): in order; a course, which leaves out a chapter and an advanced section; a path towards a goal, with its prerequisites in full or in summary; the map, from a concept towards what it needs; and the assistant, from a question to the sections that answer it.",
+  "existe": true,
+  "contexto": [
+   "A codex is a book that can be read in many ways: in order, from the first page to the last; along a **path**, which brings together only what is needed to understand something; following a **course**, the route a teacher has prepared for their subject; or jumping from a concept to what it needs. Moreover, when it uses program code in examples and demonstrations, that code can be run in the page it"
+  ]
+ },
+ "Temas/References_and_Images/img/panel_imagenes.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/References_and_Images/index.html"
+  ],
+  "existe": true,
+  "contexto": [
+   "As in the bibliography, the field names and their values are the system's, in Spanish (`propia` is «own», `mantener` is «keep»); the panel shows them in English. ![Figure [fig-imagenes]: The Images page of the panel: the credits card of an image, with its thumbnail, where it is used and its data, which are saved as reviewed.](img/panel_imagenes.png) ### How an image comes in"
+  ],
+  "alt": "Figure [fig-imagenes]: The Images page of the panel: the credits card of an image, with its thumbnail, where it is used and its data, which are saved as reviewed."
+ },
+ "Temas/References_and_Images/img/panel_referencias.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/References_and_Images/index.html"
+  ],
+  "existe": true,
+  "contexto": [
+   "When you save, the panel validates the register (repeated or malformed keys, citations of keys that do not exist) and brings up to date the copy the pages read. It also warns about the references no chapter uses. ![Figure [fig-referencias]: The References page of the panel, with the two references of this codex. For each one, what the register says next to what the verification found (in orange, w"
+  ],
+  "alt": "Figure [fig-referencias]: The References page of the panel, with the two references of this codex. For each one, what the register says next to what the verification found (in orange, what does not match), the links to check it, where it is used and its review note."
+ },
+ "Temas/Runnable_Code/img/atractor.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Runnable_Code/index.html"
+  ],
+  "alt": "Figure [fig-atractor]: One of the things that can be done: the Lorenz attractor, computed by Julia and drawn by JavaScript in 3D, with two sliders that ask Julia for a new trajectory at each change (in [The attractor, with sliders](#from_javascript_and_python_to_julia/attractor_with_sliders)).",
+  "existe": true,
+  "contexto": [
+   "How the reader uses them (the buttons, the server, the exercise scripts) is told in [Running the code](../Running_the_Code/index.html). ![Figure [fig-atractor]: One of the things that can be done: the Lorenz attractor, computed by Julia and drawn by JavaScript in 3D, with two sliders that ask Julia for a new trajectory at each change (in [The attractor, with sliders](#from_javascript_and_python_to"
+  ]
+ },
+ "Temas/Runnable_Code/img/lenguajes_juntos.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Own figure (the languages of a page together), translated from the Spanish example codex.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Runnable_Code/index.html"
+  ],
+  "alt": "Figure [fig-lenguajes]: The languages of a page: each one has its session; what one shares, the others read (what Julia shares is also saved with its result, for the website without a server), and from JavaScript or Python, Julia can be asked to calculate.",
+  "existe": true,
+  "contexto": [
+   "Each language at what it does best: **Julia calculates** and **JavaScript draws**, or JavaScript attends to the reader and Julia recalculates. Blocks in different languages do not see each other's variables, but they pass DATA to each other through a _board_ provided by the page's system. ![Figure [fig-lenguajes]: The languages of a page: each one has its session; what one shares, the others read "
+  ]
+ },
+ "Temas/Running_the_Code/img/cascada.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Running_the_Code/index.html"
+  ],
+  "alt": "Figure [fig-cascada]: The two blocks above, with the codex server: both were run and then, once more, the first one. The second keeps its result, faded and with the warning, and the first one offers to run it again.",
+  "existe": true,
+  "contexto": [
+   "If you run a block without having run the previous ones, the page runs them first, in order. But there is no **cascading** update: if you change `n` above and run that block again, this one is NOT redone by itself. The page warns about it (its output fades, with «this output may be out of date») and offers **▶ Run them**, which runs the following blocks again, in order. While you edit a block, its"
+  ]
+ },
+ "Temas/Running_the_Code/img/donde_se_ejecuta.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: herramientas/libro/diagramas/diagramas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Own figure (where each block runs), translated from the Spanish example codex.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Running_the_Code/index.html"
+  ],
+  "alt": "Figure [fig-donde]: Where each block runs: Python and JavaScript blocks, in the browser itself; Julia blocks, in the codex server that you start on your computer (it comes in the exercise package). If it is not running, the page shows the saved result.",
+  "existe": true,
+  "contexto": [
+   "**Julia** blocks need the codex server to run (what follows). Without it, each block shows the **saved result** from when the page was prepared: you can see what it does, but you cannot change it or run it again. ![Figure [fig-donde]: Where each block runs: Python and JavaScript blocks, in the browser itself; Julia blocks, in the codex server that you start on your computer (it comes in the exerci"
+  ]
+ },
+ "Temas/Running_the_Code/img/empieza.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Running_the_Code/index.html"
+  ],
+  "alt": "Figure [fig-empieza]: The «Start here» page of a codex: the five steps to prepare the reader's computer, from installing Julia to working with the exercise scripts in VS Code.",
+  "existe": true,
+  "contexto": [
+   "The details, step by step, are on the [Start here](../../Julia/empieza.html) page, in the resources of the codices' front pages. ![Figure [fig-empieza]: The «Start here» page of a codex: the five steps to prepare the reader's computer, from installing Julia to working with the exercise scripts in VS Code.](img/empieza.png) The **first time**, the server installs the Julia packages the codex uses: "
+  ]
+ },
+ "Temas/Running_the_Code/img/lienzo_3d.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Running_the_Code/index.html"
+  ],
+  "alt": "Figure [fig-lienzo]: A live canvas, from the chapter [Runnable code](../Runnable_Code/index.html#live_canvas/in_3d_with_threejs): a 3D scene that rotates by itself and moves with the mouse, drawn by a JavaScript block in the browser.",
+  "existe": true,
+  "contexto": [
+   "* **JavaScript** is the browser's own language: it downloads nothing. Its blocks can draw on a **live canvas**, with animations, 3D scenes and the mouse (there are examples in [Runnable code](../Runnable_Code/index.html)). ![Figure [fig-lienzo]: A live canvas, from the chapter [Runnable code](../Runnable_Code/index.html#live_canvas/in_3d_with_threejs): a 3D scene that rotates by itself and moves w"
+  ]
  },
  "Temas/Showcase/img/triangular.svg": {
   "tipo": "figura_libro",
@@ -580,7 +677,11 @@
   "paginas": [
    "Temas/Showcase/index.html"
   ],
-  "existe": true
+  "existe": true,
+  "contexto": [
+   "## Figures and diagrams ![Figure [fig-triangular]: The first four triangular numbers. It is drawn by `img/figuras.jl`, which generates it again; like every image, it is in the register of credits.](img/triangular.svg) A diagram is drawn with characters, in a block of three backticks with the word `diagram`:"
+  ],
+  "alt": "Figure [fig-triangular]: The first four triangular numbers. It is drawn by                 , which generates it again; like every image, it is in the register of credits."
  },
  "Temas/Where_Everything_Is/img/codice_por_capas.svg": {
   "tipo": "diagrama",
@@ -594,7 +695,65 @@
   "paginas": [
    "Temas/Where_Everything_Is/index.html"
   ],
-  "existe": true
+  "existe": true,
+  "contexto": [
+   "The names of the folders and files are the system's, in Spanish, the same in a codex in any language: `Temas` are the chapters, `Librerias` the libraries, `Practicas` the exercise scripts, `Proyectos` the projects, `Mapa` the map, `Cursos` the courses, `Bibliografia` the bibliography, `herramientas` the tools, `descargas` the downloads and `publicar` what is published. ![Figure [fig-capas]: The co"
+  ],
+  "alt": "Figure [fig-capas]: The codex in layers: what the author writes; what is derived from it («⟳ Bring up to date»); what a language model proposes, which goes back to the author for review; and what is published. Below, the system, which comes from its own repository, and each person's own things, which never leave their computer. The colours are those of the panel's Status page."
+ },
+ "Temas/Writing_a_Chapter/img/panel_contenido.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Writing_a_Chapter/index.html"
+  ],
+  "alt": "Figure [fig-contenido]: The panel's Contents page, with the first two parts of a codex. Each row is a chapter: its folder, its title, its line on the front page and, on the right, its buttons (✎ opens it in Write; «⋯», to rename or retire it).",
+  "existe": true,
+  "contexto": [
+   "Each chapter is a folder in `Temas/` with its `index.html` (and its images in `img/`). It is created on the panel's «Contents» page, with «＋ New chapter», which sets up the folder, the header and its place in the index. Renaming or retiring it is also done from there (the «⋯» menu), never by hand: that way its paths change throughout the codex. ![Figure [fig-contenido]: The panel's Contents page, "
+  ]
+ },
+ "Temas/Writing_a_Chapter/img/panel_escribir.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Writing_a_Chapter/index.html"
+  ],
+  "alt": "Figure [fig-escribir]: The panel's Write page, with the beginning of the chapter «Reading a codex»: the text on the left, with the toolbar above it, and the page as the reader will see it on the right.",
+  "existe": true,
+  "contexto": [
+   "* In **[VS Code](https://code.visualstudio.com)**, with the extension in `herramientas/vscode-markdeep`, which colours the pages: the blocks by their type, the formulas, the code by its language, the tabs. ![Figure [fig-escribir]: The panel's Write page, with the beginning of the chapter «Reading a codex»: the text on the left, with the toolbar above it, and the page as the reader will see it on t"
+  ]
+ },
+ "Temas/Writing_a_Chapter/img/panel_escribir_pagina.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/libro/capturas/capturas.jl",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of this codex; it is redone with herramientas/libro/capturas/capturas.jl.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Writing_a_Chapter/index.html"
+  ],
+  "alt": "Figure [fig-escribir-pagina]: The same page in «On the page» mode: only the view, and a double click on a paragraph opens it in place to retouch it (when you click outside, the change goes to the text).",
+  "existe": true,
+  "contexto": [
+   "![Figure [fig-escribir]: The panel's Write page, with the beginning of the chapter «Reading a codex»: the text on the left, with the toolbar above it, and the page as the reader will see it on the right.](img/panel_escribir.png) ![Figure [fig-escribir-pagina]: The same page in «On the page» mode: only the view, and a double click on a paragraph opens it in place to retouch it (when you click outsi"
+  ]
  },
  "img/portada.jpg": {
   "tipo": "ilustracion",

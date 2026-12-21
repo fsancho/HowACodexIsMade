@@ -26,6 +26,12 @@
 # The portal's screenshot (A_Library_of_Codices/img/portal.png) is not taken here: it is codicarium.eu, which looks
 # the same in any language (Codicarium's tool takes it).
 #
+# The screenshots that show an ANSWER OF THE ASSISTANT (address :servidor_modelo) use another server of the codex
+# (8118) whose model is the fake one of the system's pruebas/modelo_falso.jl (18779) with the RECORDED answers of
+# grabadas/ (from a real model, once: each file says how it is recorded): they come out the same without a model,
+# without spending and without anybody's configuration. The page names the model that recorded them (the `modelo` of
+# the recordings) and how long it took.
+#
 # To try a new action without starting the server and the panel every time: start them by hand on 8117 and 8217 (with
 # the same environment variables as arrancar(), below) and run this with CAPTURAS_REUSAR=1.
 #
@@ -38,10 +44,13 @@ const SISTEMA = normpath(get(ENV, "CODICARIUM", joinpath(RAIZ, "..", "Codicarium
 const ACCIONES = joinpath(@__DIR__, "acciones")
 const SERVIDOR = 8117
 const PANEL = 8217
+const SERVIDOR_MODELO = 8118                           # (the one with the fake model and the recorded answers)
+const MODELO_FALSO = 18779
+const GRABADAS = joinpath(@__DIR__, "grabadas")
 const SCRIPTORIUM = Ref(0)                             # (its port, while it is running)
 const IDIOMA = "CODICE_IDIOMA_AUTOR" => "en"
 
-# name => (chapter where it goes, address —:servidor, :panel or :scriptorium— and path, width and height of the window)
+# name => (chapter where it goes, address —:servidor, :panel, :scriptorium or :servidor_modelo— and path, width and height of the window)
 const CAPTURAS = [
     "scriptorium"        => ("Creating_a_Codex",        :scriptorium, "/", 1000, 700),
     "portada"            => ("Reading_a_Codex",         :servidor, "/index.html", 1200, 3200),
@@ -61,6 +70,7 @@ const CAPTURAS = [
     "panel_publicar"     => ("Publishing",              :panel,    "/publicar", 1200, 3200),
     "mapa_itinerario"    => ("Reading_a_Codex",         :servidor, "/Mapa/index.html#c=libraries_and_exercises.median", 1200, 700),
     "asistente"          => ("Reading_a_Codex",         :servidor, "/Temas/Concept_Map/index.html", 1200, 800),
+    "asistente_explica"  => ("Reading_a_Codex",         :servidor_modelo, "/Temas/Libraries_and_Exercises/index.html", 1200, 1300),
     "empieza"            => ("Running_the_Code",        :servidor, "/Julia/empieza.html", 1100, 800),
     "lienzo_3d"          => ("Running_the_Code",        :servidor, "/Temas/Runnable_Code/index.html", 1100, 1400),
     "atractor"           => ("Runnable_Code",           :servidor, "/Temas/Runnable_Code/index.html", 1100, 1400),
@@ -74,7 +84,7 @@ const CAPTURAS = [
     "scriptorium_portal" => ("A_Library_of_Codices",    :scriptorium, "/comun", 1200, 900),
 ]
 
-using Sockets, JSON
+using Sockets, JSON, TOML
 libre(p) = try close(Sockets.connect("127.0.0.1", p)); false catch; true end
 
 function esperar_a(url; segundos = 240)
@@ -106,6 +116,29 @@ function arrancar()
     esperar_a("http://127.0.0.1:$SERVIDOR/api/salud")
     esperar_a("http://127.0.0.1:$PANEL/")
     return [servidor, panel]
+end
+
+# The codex's server for the screenshots with recorded answers (:servidor_modelo): its model is the fake one, which
+# answers what is recorded in grabadas/, with the name of the model that recorded it
+function arrancar_con_modelo()
+    get(ENV, "CAPTURAS_REUSAR", "") == "1" && return Base.Process[]
+    for p in (SERVIDOR_MODELO, MODELO_FALSO)
+        libre(p) || error("Port $p is in use: close whatever uses it (or change SERVIDOR_MODELO and MODELO_FALSO in capturas.jl)")
+    end
+    modelos = unique(TOML.parsefile(f)["modelo"] for f in readdir(GRABADAS; join = true) if endswith(f, ".toml"))
+    length(modelos) == 1 || error("The answers in grabadas/ must come from a single model (there are: $(join(modelos, ", ")))")
+    tmp = mktempdir()
+    config = joinpath(tmp, "llm.toml")
+    write(config, "url = \"http://127.0.0.1:$MODELO_FALSO/v1\"\nclave = \"falsa\"\nmodelo = \"$(only(modelos))\"\n")
+    jl = Base.julia_cmd()
+    falso = run(pipeline(Cmd(`$jl --startup-file=no --project=Julia/Servidor $(joinpath(SISTEMA, "pruebas", "modelo_falso.jl")) $(joinpath(tmp, "eco")) $MODELO_FALSO $GRABADAS`;
+                             dir = RAIZ); stdout = devnull, stderr = devnull); wait = false)
+    entorno = ["CODICE_LLM_CONFIG" => config, "CODICE_NO_NAVEGADOR" => "1", "CODICE_SIN_ACOMPANANTES" => "1", IDIOMA,
+               "CODICE_CUADERNO" => joinpath(tmp, "cuaderno")]
+    servidor = run(pipeline(addenv(Cmd(`$jl --startup-file=no Julia/Servidor/arrancar.jl $SERVIDOR_MODELO`; dir = RAIZ), entorno...);
+                            stdout = devnull, stderr = devnull); wait = false)
+    esperar_a("http://127.0.0.1:$SERVIDOR_MODELO/api/salud")
+    return [falso, servidor]
 end
 
 function arrancar_scriptorium()
@@ -145,7 +178,8 @@ function capturar(nombre, (capitulo, donde, ruta, ancho, alto))
     carpeta = joinpath(RAIZ, "Temas", capitulo, "img")
     mkpath(carpeta)
     foto = joinpath(carpeta, nombre * ".png")
-    url = "http://127.0.0.1:$(donde === :panel ? PANEL : donde === :scriptorium ? SCRIPTORIUM[] : SERVIDOR)$ruta"
+    puerto = donde === :panel ? PANEL : donde === :scriptorium ? SCRIPTORIUM[] : donde === :servidor_modelo ? SERVIDOR_MODELO : SERVIDOR
+url = "http://127.0.0.1:$puerto$ruta"
     navegador = joinpath(SISTEMA, "pruebas", "navegador.mjs")
     salida = read(Cmd(`node $navegador $url @$tmp --espera=1500 --ancho=$ancho --alto=$alto --foto=$foto '--elemento=#__marco'`;
                       dir = RAIZ), String)
@@ -161,7 +195,8 @@ function main(pedidas)
     desconocidas = setdiff(pedidas, first.(CAPTURAS))
     isempty(desconocidas) || error("There are no screenshots with those names: $(join(desconocidas, ", "))")
     lista = isempty(pedidas) ? CAPTURAS : filter(c -> first(c) in pedidas, CAPTURAS)
-    procesos = any(c -> last(c)[2] !== :scriptorium, lista) ? arrancar() : Base.Process[]
+    procesos = any(c -> last(c)[2] in (:servidor, :panel), lista) ? arrancar() : Base.Process[]
+    any(c -> last(c)[2] === :servidor_modelo, lista) && append!(procesos, arrancar_con_modelo())
     temporal = ""
     if any(c -> last(c)[2] === :scriptorium, lista)
         proceso, SCRIPTORIUM[], temporal = arrancar_scriptorium()
