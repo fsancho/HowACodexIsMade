@@ -52,10 +52,10 @@
      "id": "3a10fd696c",
      "nivel": "aplicar",
      "opciones": [
-      "«as [[#gauss]] says», which gives the type and the number",
+      "«as `[[#gauss]]` says», which gives the type and the number",
       "«as Theorem 1 says», with the current number written by hand",
-      "«as !!!theorem:#gauss says», repeating the label of the block",
-      "«as [[##gauss]] says», which gives the type and the number"
+      "«as `!!!theorem:#gauss` says», repeating the label of the block",
+      "«as `[[##gauss]]` says», which gives the type and the number"
      ],
      "revisado": true,
      "tipo": "opcion"

@@ -177,9 +177,9 @@
      "id": "3355327abe",
      "nivel": "aplicar",
      "opciones": [
-      "Definitions [[#a]] and [[#b]] are equivalent",
-      "Definitions [[##a]] and [[##b]] are equivalent",
-      "[[#a]] and [[#b]] are equivalent definitions",
+      "Definitions `[[#a]]` and `[[#b]]` are equivalent",
+      "Definitions `[[##a]]` and `[[##b]]` are equivalent",
+      "`[[#a]]` and `[[#b]]` are equivalent definitions",
       "Definitions 1 and 2 are equivalent"
      ],
      "revisado": true,
