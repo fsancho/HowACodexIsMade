@@ -72,7 +72,7 @@
    ],
    "estado": "aceptada",
    "fecha": "2026-12-20 11:03",
-   "huella": "3e5cfb92d726",
+   "huella": "e985e14d92cd",
    "modelo": "claude-opus-5-5",
    "titulo": "What it proposes",
    "ya_no_estan": []
@@ -93,7 +93,7 @@
   },
   "reviewing": {
    "titulo": "Reviewing",
-   "huella": "173f4eb5795d",
+   "huella": "b75b1470d73e",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",

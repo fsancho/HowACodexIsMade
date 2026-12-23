@@ -111,7 +111,7 @@
   },
   "references": {
    "titulo": "The references",
-   "huella": "0a61e7c0ba6b",
+   "huella": "d1957e91eeb8",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -119,7 +119,13 @@
     "reading_a_codex.verified_references"
    ],
    "conceptos": [],
-   "apariciones": []
+   "apariciones": [
+    {
+     "id": "publishing.citing_codex",
+     "revisado": true,
+     "rol": "se anticipa"
+    }
+   ]
   },
   "concept_map": {
    "titulo": "The concept map",
@@ -136,7 +142,7 @@
   },
   "concept_map/popup_glossary": {
    "titulo": "The pop-up glossary",
-   "huella": "052a87c4ecc7",
+   "huella": "13bb18674235",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -148,7 +154,7 @@
   },
   "paths_and_courses": {
    "titulo": "Paths and courses",
-   "huella": "b7689bc44793",
+   "huella": "b9c3fd28e0c2",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -173,7 +179,7 @@
   },
   "review": {
    "titulo": "Review",
-   "huella": "7f6718aa6f7b",
+   "huella": "1346681f5616",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -185,7 +191,7 @@
   },
   "your_progress": {
    "titulo": "Your progress",
-   "huella": "1ea61f952842",
+   "huella": "79a992ee7f42",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -197,7 +203,7 @@
   },
   "my_notes": {
    "titulo": "My notes",
-   "huella": "16f226609852",
+   "huella": "263882a937b4",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -209,7 +215,7 @@
   },
   "annotations_with_other_readers": {
    "titulo": "Annotations with other readers",
-   "huella": "7155cba2225e",
+   "huella": "2935ae695f3f",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -221,7 +227,7 @@
   },
   "my_notebook": {
    "titulo": "My notebook",
-   "huella": "c283a0aadd78",
+   "huella": "dcafea6a4d5e",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -233,7 +239,7 @@
   },
   "assistant": {
    "titulo": "The assistant",
-   "huella": "687e405a9009",
+   "huella": "b970408699fd",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",

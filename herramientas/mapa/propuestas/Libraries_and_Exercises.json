@@ -4,7 +4,7 @@
  "secciones": {
   "library": {
    "titulo": "A library",
-   "huella": "por-proponer",
+   "huella": "a9e644a2193f",
    "estado": "aceptada",
    "fecha": "2026-12-18 11:12",
    "modelo": "a mano (los tres conceptos de ejemplo; el resto de la sección, por proponer)",
@@ -16,7 +16,7 @@
   },
   "function_that_uses_another": {
    "titulo": "A function that uses another",
-   "huella": "por-proponer",
+   "huella": "3167306fc4fb",
    "estado": "aceptada",
    "fecha": "2026-12-18 11:12",
    "modelo": "a mano (los tres conceptos de ejemplo; el resto de la sección, por proponer)",
@@ -29,7 +29,7 @@
   },
   "_introduccion": {
    "titulo": "Libraries and exercises",
-   "huella": "bed9b9d3a716",
+   "huella": "04365f1baaee",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -79,7 +79,7 @@
   },
   "exercise_scripts": {
    "titulo": "Exercise scripts",
-   "huella": "c9089df2951a",
+   "huella": "0f73f7ce2941",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",

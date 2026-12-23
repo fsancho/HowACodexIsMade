@@ -47,7 +47,7 @@
   },
   "languages": {
    "titulo": "The languages",
-   "huella": "cf024b523b3d",
+   "huella": "a3df67b29a46",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -59,7 +59,7 @@
   },
   "languages/julia": {
    "titulo": "Julia",
-   "huella": "a5b47ec05d99",
+   "huella": "42f4993af445",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -71,7 +71,7 @@
   },
   "languages/python": {
    "titulo": "Python",
-   "huella": "af31c9364e15",
+   "huella": "b011b2716aed",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -81,7 +81,7 @@
   },
   "languages/javascript": {
    "titulo": "JavaScript",
-   "huella": "7e4e0033b1fc",
+   "huella": "7781c8d8ff4d",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -106,7 +106,7 @@
   },
   "saved_results": {
    "titulo": "Saved results",
-   "huella": "c7077b6a0607",
+   "huella": "50fbfbc6e4c8",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -119,7 +119,7 @@
   },
   "selfchecking_exercises": {
    "titulo": "Self-checking exercises",
-   "huella": "e98d634773ca",
+   "huella": "d805f0f6d4c7",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -220,7 +220,7 @@
   },
   "from_javascript_and_python_to_julia": {
    "titulo": "From JavaScript (and Python) to Julia",
-   "huella": "b7c2bc91070e",
+   "huella": "bbe969b4f7fb",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -243,7 +243,7 @@
   },
   "from_javascript_and_python_to_julia/fit_with_mouse": {
    "titulo": "A fit with the mouse",
-   "huella": "7b3f15449f84",
+   "huella": "c3db122a4fe9",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -279,7 +279,7 @@
   },
   "what_does_not_fit_in_browser": {
    "titulo": "What does not fit in the browser",
-   "huella": "cf9147436539",
+   "huella": "5b64c614388d",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",

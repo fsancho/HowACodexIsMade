@@ -27,7 +27,7 @@
  },
  "cifras": {
   "capitulos": 16,
-  "conceptos": 221,
+  "conceptos": 220,
   "bloques_ejecutables": 45,
   "practicas": 1,
   "imagenes": 44
@@ -151,7 +151,7 @@
    "bloque": "part_ii_for_",
    "numero": "12",
    "pagina": "Temas/Publishing/index.html",
-   "descripcion": "The website, the exercise package, the PDF and EPUB, and a codex library"
+   "descripcion": "The website, the exercise package and a codex library"
   },
   {
    "id": "languages",

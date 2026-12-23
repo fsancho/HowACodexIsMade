@@ -731,7 +731,7 @@
    "nombre": "Your progress",
    "tipo": "herramienta",
    "unidad": "reading_a_codex",
-   "descripcion": "The sections read (on reaching their end after a while in them; ✓ in the contents, a count at the end of the chapter and a small bar on the front page) and, on the map, «My progress»: each concept mastered (one of its questions answered correctly or its review card remembered), read or not read, and on its card what you still need to understand it (its required prerequisites not yet mastered). In the reader's notebook, downloadable in Markdown.",
+   "descripcion": "The sections read (on reaching their end after a while in them; ✓ in the contents, a count at the end of the chapter and a small bar on the front page) and, on the map, «My progress»: each concept mastered (one of its questions answered correctly, its review card remembered or an exercise of its section solved), read or not read, and on its card what you still need to understand it (its required prerequisites not yet mastered). In the reader's notebook, downloadable in Markdown.",
    "alias": [
     "My progress",
     "read sections"
@@ -792,7 +792,14 @@
     "seccion": "Annotations with other readers",
     "ancla": "annotations_with_other_readers"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "courses",
+     "seccion": "What the student sees",
+     "ancla": "what_student_sees",
+     "rol": "amplía"
+    }
+   ],
    "requisitos": [
     {
      "id": "reading_a_codex.my_notes",
@@ -1183,7 +1190,7 @@
    "nombre": "Pyodide",
    "tipo": "herramienta",
    "unidad": "running_the_code",
-   "descripcion": "Python compiled for the browser: the first time it downloads Python and the packages used (with a connection) and afterwards they stay stored; the usual packages work, and so do PyPI packages written only in Python, but not those with compiled code that has no version for the browser.",
+   "descripcion": "Python compiled for the browser: the first time it downloads Python and the packages used (with a connection) and afterwards they stay stored; the usual packages work, and so do PyPI packages written only in Python, but not those with compiled code that has no version for the browser (those, with uv, on the codex server).",
    "alias": [
     "Python compiled for the browser"
    ],
@@ -1299,7 +1306,7 @@
    "nombre": "Saved result",
    "tipo": "definicion",
    "unidad": "running_the_code",
-   "descripcion": "What a Julia block shows when the server is not running: the output obtained when the page was prepared; you can see what it does, but you cannot change it or run it again.",
+   "descripcion": "What a Julia block (or a Python one, if its packages do not fit in the browser) shows when the server is not running: the output obtained when the page was prepared; you can see what it does, but you cannot change it or run it again.",
    "alias": [
     "prerecorded output"
    ],
@@ -1336,7 +1343,7 @@
    "nombre": "Codex server",
    "tipo": "herramienta",
    "unidad": "running_the_code",
-   "descripcion": "A small Julia program the reader starts on their computer (arrancar.bat or arrancar.sh, in the exercise package; the steps, in «Start here») that runs the Julia blocks of every page while its window is open; the first time it installs the packages; it only listens on the computer itself and accepts code from its pages.",
+   "descripcion": "A small Julia program the reader starts on their computer (arrancar.bat or arrancar.sh, in the exercise package; the steps, in «Start here») that runs the Julia blocks of every page (and the Python ones, if the computer has uv) while its window is open; the first time it installs the packages; it only listens on the computer itself and accepts code from its pages.",
    "alias": [
     "arrancar.bat",
     "arrancar.sh",
@@ -2378,10 +2385,11 @@
    "nombre": "Creating, renaming and retiring chapters (Contents page)",
    "tipo": "tecnica",
    "unidad": "writing_a_chapter",
-   "descripcion": "A new chapter is created on the panel's «Contents» page, with «＋ New chapter», which sets up the folder, the header and its place in the index; renaming or retiring it is also done there (the «⋯» menu), never by hand, so that its paths change throughout the codex.",
+   "descripcion": "A new chapter is created on the panel's «Contents» page, with «＋ New chapter», which sets up the folder, the header and its place in the index; renaming or retiring it is also done there (the «⋯» menu), never by hand, so that its paths change throughout the codex. Below, «Other pages of the codex» lists those that are not chapters (the front page, those of «Resources», those of the courses).",
    "alias": [
     "＋ New chapter",
-    "Contents page"
+    "Contents page",
+    "Other pages of the codex"
    ],
    "codigo": [],
    "definido_en": {
@@ -2671,7 +2679,7 @@
    "nombre": "Interactive widget",
    "tipo": "herramienta",
    "unidad": "writing_a_chapter",
-   "descripcion": "A figure the reader plays with, from the system's library, placed without programming with a single line (:::widget function f=\"a*sin(b*x)\" a=0..2): formulas go in quotes, as in mathematics; each min..max range is a slider, and a number, a constant. It works in a chapter and on a slide, without the server.",
+   "descripcion": "A figure the reader plays with, from the system's library, placed without programming with a single line (:::widget function f=\"a*sin(b*x)\" a=0..2): formulas go in quotes, as in mathematics; each min..max range is a slider, and a number, a constant. There are widgets for functions, sequences, tangents, curves, slope fields, geometry, graphs, sorting, tables and scenes that move by themselves. It works in a chapter and on a slide, without the server.",
    "alias": [
     "interactive widgets"
    ],
@@ -2853,7 +2861,7 @@
    "nombre": "Presentation of a codex",
    "tipo": "herramienta",
    "unidad": "writing_a_chapter",
-   "descripcion": "A page of the codex written like a chapter (presentacion = true in its first line, next to its chapter) that is seen as slides: the cover is the title, each section (##) a slide, a rule starts another one; !!!notes is for the speaker view; a line . . . is a pause and {steps} in the title makes the points appear one by one; what does not fit shrinks by itself, and it prints one slide per sheet.",
+   "descripcion": "A page of the codex written like a chapter (presentacion = true in its first line, next to its chapter) that is seen as slides: the cover is the title, each section (##) a slide, a rule starts another one; !!!notes is for the speaker view; a line . . . is a pause and {steps} in the title makes the points appear one by one; [[> #label]] brings a block, a figure or a table from the chapter without copying it; what does not fit shrinks by itself, and it prints one slide per sheet.",
    "alias": [
     "slides",
     "speaker view"
@@ -3045,7 +3053,7 @@
    "nombre": "Language and runner of a block",
    "tipo": "definicion",
    "unidad": "runnable_code",
-   "descripcion": "The language is the first word of the fence (Julia, Python, JS); each one has its own session and its runner: Julia, the codex server (without it, the saved result); Python and JavaScript, the browser itself (they also work on the published website). A block in a language without a runner is shown with its code, its saved result if it has one, and a warning.",
+   "descripcion": "The language is the first word of the fence (Julia, Python, JS); each one has its own session and its runner: Julia, the codex server (without it, the saved result); Python, the browser with Pyodide or, if the computer has uv, the server; JavaScript, always the browser (both also work on the published website). A block in a language without a runner is shown with its code, its saved result if it has one, and a warning.",
    "alias": [
     "runner"
    ],
@@ -3250,7 +3258,7 @@
    "nombre": "Saving the results (index.salidas.js)",
    "tipo": "herramienta",
    "unidad": "runnable_code",
-   "descripcion": "Without the server, Julia blocks show the result from the last time the author ran them, saved next to the page in index.salidas.js by guardar_resultados.jl, which runs the whole page, in order and from scratch. The panel knows when it has become stale (the block changed, or the code of a library it uses; a comment does not count) and redoes it with «Bring up to date». Python and JavaScript do not save a result.",
+   "descripcion": "Without the server, Julia blocks show the result from the last time the author ran them, saved next to the page in index.salidas.js by guardar_resultados.jl, which runs the whole page, in order and from scratch. The panel knows when it has become stale (the block changed, or the code of a library it uses; a comment does not count) and redoes it with «Bring up to date». Python also saves its own if the author runs it on the server (with uv); JavaScript does not save a result.",
    "alias": [
     "index.salidas.js",
     "Bring up to date"
@@ -3717,7 +3725,7 @@
    "nombre": "Canvas controls: slider and button",
    "tipo": "herramienta",
    "unidad": "runnable_code",
-   "descripcion": "slider(name, {min, max, value, step}, onChange) and button(name, onPress) put controls over a block's canvas: small applications in which JavaScript attends to the reader and draws, and Julia calculates. While Julia calculates, the changes that arrive are merged into one.",
+   "descripcion": "slider(name, {min, max, value, step}, onChange) and button(name, onPress) put controls over a block's canvas: small applications in which JavaScript attends to the reader and draws, and Julia calculates. With buttons: true, the slider has ◀ and ▶ to go step by step. While Julia calculates, the changes that arrive are merged into one.",
    "alias": [
     "sliders"
    ],
@@ -3874,7 +3882,7 @@
    "nombre": "What does not fit in the browser",
    "tipo": "problema",
    "unidad": "runnable_code",
-   "descripcion": "Limits of running in the browser: Python packages with native code that have no WebAssembly version (PyTorch, TensorFlow, numba, cvxpy…) cannot be installed in Pyodide (Python on the server is planned); JavaScript has no npm nor access to the reader's files; julia(…) needs the codex server.",
+   "descripcion": "Limits of running in the browser: Python packages with native code that have no WebAssembly version (PyTorch, TensorFlow, numba, cvxpy…) cannot be installed in Pyodide: the server's Python runs them (with uv), and the published website shows their saved result; JavaScript has no npm nor access to the reader's files; julia(…) needs the codex server.",
    "alias": [],
    "codigo": [],
    "definido_en": {
@@ -6130,7 +6138,7 @@
    "nombre": "Review queue",
    "tipo": "herramienta",
    "unidad": "language_models",
-   "descripcion": "The panel's Review page: a queue with everything waiting for the author, from all the registers (proposed concepts, questions, summaries, glue texts, references and images not reviewed). For each item, «✓ Reviewed», «Remove» or «Edit →»; the last action can be undone.",
+   "descripcion": "The panel's Review page: a queue with everything waiting for the author, from all the registers (proposed concepts, questions, summaries, glue texts, exercises, docstrings, exercise scripts, remarks of the critical review, references and images not reviewed). For each item, «✓ Reviewed», «Remove» or «Edit →»; the last action can be undone.",
    "alias": [
     "Review page"
    ],
@@ -6720,7 +6728,7 @@
    "nombre": "The pages of the panel",
    "tipo": "herramienta",
    "unidad": "panel_and_maintenance",
-   "descripcion": "The work areas of the panel's top bar: Status, Contents (and Write), Review, Courses, Publish, Settings, Tools (Tasks and the editors of the registers), Help and View, which opens the codex as the reader would see it.",
+   "descripcion": "The work areas of the panel's top bar: Status, Contents (and Write), Search, Review, Courses, Publish, Settings, Tools (Tasks and the editors of the registers), Help and View, which opens the codex as the reader would see it.",
    "alias": [],
    "codigo": [],
    "definido_en": {
@@ -7290,38 +7298,6 @@
    ]
   },
   {
-   "id": "publishing.pdf_and_epub",
-   "nombre": "The codex as PDF and EPUB",
-   "tipo": "herramienta",
-   "unidad": "publishing",
-   "descripcion": "The whole codex in a PDF to print it and in an EPUB for an e-reader, taken from the chapters as they look on the website; they are requested in libro.toml, the front page offers them and publishing redoes them if they are out of date.",
-   "alias": [
-    "PDF and EPUB of the codex",
-    "Print"
-   ],
-   "codigo": [
-    "libro.toml: [web] edicion"
-   ],
-   "definido_en": {
-    "unidad": "publishing",
-    "seccion": "The codex as PDF and EPUB",
-    "ancla": "codex_as_pdf_and_epub"
-   },
-   "aparece_en": [],
-   "requisitos": [
-    {
-     "id": "publishing.static_website",
-     "fuerza": "recomendable",
-     "por_que": "The PDF and the EPUB are a copy of the website, without what only works there."
-    },
-    {
-     "id": "creating_a_codex.libro_toml",
-     "fuerza": "necesario",
-     "por_que": "They are requested in libro.toml ([web] edicion)."
-    }
-   ]
-  },
-  {
    "id": "publishing.library_of_codices",
    "nombre": "Library of codices",
    "tipo": "definicion",
@@ -7456,7 +7432,14 @@
     "seccion": "Citing the codex",
     "ancla": "citing_codex"
    },
-   "aparece_en": [],
+   "aparece_en": [
+    {
+     "unidad": "reading_a_codex",
+     "seccion": "The references",
+     "ancla": "references",
+     "rol": "se anticipa"
+    }
+   ],
    "requisitos": [
     {
      "id": "creating_a_codex.libro_toml",
@@ -7589,7 +7572,7 @@
    "nombre": "The syntax in English",
    "tipo": "tecnica",
    "unidad": "languages",
-   "descripcion": "What the author writes in the pages and the code has its English version (!!!definition, {advanced}, :::tabs synced, share/shared, canvas, slider, JuliaError, Figure…); both forms are valid in any codex and are shown in its language. The configuration files and the registers keep their keys in Spanish.",
+   "descripcion": "What the author writes in the pages and the code has its English version (!!!definition, {advanced}, :::tabs synced, :::widget, share/shared, canvas, slider, JuliaError, Figure…); both forms are valid in any codex and are shown in its language. The configuration files and the registers keep their keys in Spanish.",
    "alias": [
     "!!!definition",
     ":::tabs synced",

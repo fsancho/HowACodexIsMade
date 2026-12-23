@@ -78,18 +78,6 @@
    "conceptos": [],
    "apariciones": []
   },
-  "codex_as_pdf_and_epub": {
-   "titulo": "The codex as PDF and EPUB",
-   "huella": "a4313fce97de",
-   "estado": "aceptada",
-   "fecha": "2026-12-18 15:23",
-   "modelo": "importado (mapa ya existente)",
-   "definidos": [
-    "publishing.pdf_and_epub"
-   ],
-   "conceptos": [],
-   "apariciones": []
-  },
   "in_library_of_codices": {
    "titulo": "In a library of codices",
    "huella": "ac15febf90a9",
@@ -106,7 +94,7 @@
   },
   "citing_codex": {
    "titulo": "Citing the codex",
-   "huella": "dae2d8cbc8a3",
+   "huella": "09c9c91ebf5a",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",

@@ -719,11 +719,6 @@
   },
   {
    "nivel": 2,
-   "texto": "The codex as PDF and EPUB",
-   "ancla": "codex_as_pdf_and_epub"
-  },
-  {
-   "nivel": 2,
    "texto": "In a library of codices",
    "ancla": "in_library_of_codices"
   },

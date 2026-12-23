@@ -126,68 +126,6 @@
    ],
    "titulo": "The exercise package"
   },
-  "codex_as_pdf_and_epub": {
-   "fecha": "2026-12-18 22:19",
-   "huella": "9d39640f7642",
-   "juez": "claude-opus-5-5",
-   "modelo": "claude-opus-5-5",
-   "nivel": 2,
-   "preguntas": [
-    {
-     "comprobacion_estado": "ok",
-     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
-     "conceptos": [
-      "publishing.pdf_and_epub"
-     ],
-     "correcta": 2,
-     "enunciado": "A chapter has a runnable Julia block and a set of tabs. How do they appear in the codex's PDF?",
-     "errores": [
-      "The saved outputs are kept, and all the tabs appear unfolded.",
-      "",
-      "The block itself is kept, with its saved output; only the cover leads to the website.",
-      "Running the code is not in the PDF, and the tabs are unfolded, not reduced to the first."
-     ],
-     "explicacion": "The PDF and the EPUB come out as the chapters look on the website, keeping what Chrome would print: the tabs unfolded and the saved outputs of the runnable blocks, without the buttons. Running the code only lives in the page.",
-     "id": "7625da409d",
-     "nivel": "analizar",
-     "opciones": [
-      "The block's code without any output, and only the tab the author chose",
-      "The block with its saved output and no buttons, and the tabs unfolded",
-      "A link to the website in place of the block, and the tabs unfolded",
-      "The block with its Run button working, and only the first tab of each set"
-     ],
-     "revisado": true,
-     "tipo": "opcion"
-    },
-    {
-     "comprobacion_estado": "ok",
-     "comprobacion_nota": "the judge (claude-opus-5-5) answers it correctly",
-     "conceptos": [
-      "publishing.pdf_and_epub"
-     ],
-     "correcta": 4,
-     "enunciado": "A codex has `edicion = [\"pdf\", \"epub\"]`. After the PDF and EPUB were made, the author edits a chapter and then prepares the publication. What happens with those files?",
-     "errores": [
-      "There is no need to redo them by hand: publishing does it when they are out of date.",
-      "The front page keeps offering them; they are simply redone.",
-      "Both formats are treated alike: both are redone when out of date.",
-      ""
-     ],
-     "explicacion": "The panel's «PDF and EPUB» piece knows when a chapter is newer than the files, and preparing the publication redoes them when they are out of date, so there is no need to redo them by hand.",
-     "id": "6f79bc0e3d",
-     "nivel": "aplicar",
-     "opciones": [
-      "The old ones are published, unless she runs «Prepare the PDF and EPUB» by hand first",
-      "They are removed from «Resources» until she asks for them again in Settings",
-      "Only the PDF is redone; the EPUB is redone only when a new chapter is added",
-      "Preparing the publication redoes them, since a chapter is newer than they are"
-     ],
-     "revisado": true,
-     "tipo": "opcion"
-    }
-   ],
-   "titulo": "The codex as PDF and EPUB"
-  },
   "in_library_of_codices": {
    "fecha": "2026-12-18 22:19",
    "huella": "ac15febf90a9",

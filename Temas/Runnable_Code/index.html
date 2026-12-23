@@ -228,7 +228,7 @@ Without the codex server (on the published website, or if the reader has not sta
 julia --project=. Julia/Servidor/guardar_resultados.jl Temas/<Chapter>/index.html
 ~~~~
 
-There is no need to remember it: the panel knows when a result has become stale (the block has changed, or the code of a library it uses; a comment does not count) and redoes it with «Bring up to date». Python and JavaScript blocks do not save a result: they always run in the reader's browser.
+There is no need to remember it: the panel knows when a result has become stale (the block has changed, or the code of a library it uses; a comment does not count) and redoes it with «Bring up to date». Python blocks also save theirs when the author runs them on the codex server (with [uv](https://docs.astral.sh/uv/)), and the reader can run them again in their browser. JavaScript blocks do not save a result: they always run in the reader's browser.
 
 Some criteria for a block to work well everywhere:
 

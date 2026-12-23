@@ -38,7 +38,13 @@
     "courses.course_navigation"
    ],
    "conceptos": [],
-   "apariciones": []
+   "apariciones": [
+    {
+     "id": "reading_a_codex.hypothesis_annotations",
+     "revisado": true,
+     "rol": "amplía"
+    }
+   ]
   },
   "removing_sections": {
    "titulo": "Removing sections",
