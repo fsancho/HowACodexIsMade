@@ -1,7 +1,7 @@
 {
  "descripcion": "Los ficheros del SISTEMA tal como los recibió este libro (los escribe nuevo_libro.jl y actualizar_sistema.jl): así se sabe qué ha cambiado el autor y qué el sistema. No editar.",
- "origen_commit": "9ea0cc9",
- "fecha": "2026-12-23T21:15",
+ "origen_commit": "4cbaec9",
+ "fecha": "2026-12-23T21:38",
  "ficheros": {
   ".claude/skills/codice-figuras-y-piezas/SKILL.en.md": "742359d394d0a0d44741",
   ".claude/skills/codice-figuras-y-piezas/SKILL.md": "3ab846bd4d55620651ea",
@@ -90,7 +90,7 @@
   "herramientas/editor/asistente_escribir.jl": "0e7fdfb6f2d2008e7678",
   "herramientas/editor/editor.jl": "220f8fafa2ccfb63f9b7",
   "herramientas/ejercicios/proponer_ejercicios.jl": "a5d3ffe26c95c39d5ac0",
-  "herramientas/idiomas/en.js": "7f7d453eb43a0200df3c",
+  "herramientas/idiomas/en.js": "5fc9822c25204321562b",
   "herramientas/idiomas/modelos_en.toml": "f9c8e2f69dd81fa5ab45",
   "herramientas/idiomas/proponer_traducciones.jl": "459d3345e76aac49240f",
   "herramientas/idiomas/traducciones.jl": "d9784151f04c96d433a1",
@@ -196,7 +196,7 @@
   "herramientas/panel/indice.html": "30fff17e091cdf793577",
   "herramientas/panel/itinerarios.html": "9a3b127f4a31446f61f3",
   "herramientas/panel/migracion.html": "ca817fd37b298d8eedfa",
-  "herramientas/panel/nav.js": "7a41ae10e15e63ba3f6b",
+  "herramientas/panel/nav.js": "b443a6ca4f73b4880e3b",
   "herramientas/panel/panel.bat": "1caa77f5370ef5a60963",
   "herramientas/panel/panel.jl": "3f85036a2b4743481a68",
   "herramientas/panel/piezas.json": "0316e7469613888ffb5e",
