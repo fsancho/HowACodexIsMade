@@ -1805,7 +1805,7 @@
    "nombre": "Scriptorium",
    "tipo": "herramienta",
    "unidad": "creating_a_codex",
-   "descripcion": "The author's application: a page on their computer (scriptorium.bat or scriptorium.sh) with the list of their codices, from which they are created, added, opened (panel, folder, VS Code) and brought up to date; the list is kept in ~/.libros-vivos/.",
+   "descripcion": "The author's application: a page on their computer (opened with scriptorium.bat or scriptorium.sh and, on Windows, also with its icon, in a window of its own) with the list of their codices, from which they are created, added, opened (panel, folder, VS Code) and brought up to date; the list is kept in ~/.libros-vivos/.",
    "alias": [
     "Add a codex I already have"
    ],
