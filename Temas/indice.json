@@ -102,6 +102,7 @@
   },
   {
    "titulo": "Appendices",
+   "banda": true,
    "capitulos": [
     {
      "carpeta": "Showcase",
