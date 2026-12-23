@@ -545,8 +545,8 @@
    "ancla": "from_javascript_and_python_to_julia",
    "titulo": "From JavaScript (and Python) to Julia",
    "nivel": 2,
-   "cuerpo": "The way back: `julia(code, variables)`, in a JavaScript block, asks the page's Julia session to run the code, with the `variables` (an object, `{name: value}`) already defined, and gives a promise with its value as data. If the previous Julia blocks (those that load the library) are missing, the page runs them first. With `slider(name, {min, max, value, step}, onChange)` and `button(name, onPress)`, the block puts controls over its canvas: that is how to make a small application in which **JavaScript attends to the reader and draws, and Julia calculates**.\n\n!!!warn: It needs the codex server\n    `julia(…)` calculates in the codex server: on the published website there is none. Without it, the attractor is drawn with the saved data, but moving a slider brings up the warning; and the fit is not calculated.",
-   "huella": "b7c2bc91070e"
+   "cuerpo": "The way back: `julia(code, variables)`, in a JavaScript block, asks the page's Julia session to run the code, with the `variables` (an object, `{name: value}`) already defined, and gives a promise with its value as data. If the previous Julia blocks (those that load the library) are missing, the page runs them first. With `slider(name, {min, max, value, step}, onChange)` and `button(name, onPress)`, the block puts controls over its canvas (with `buttons: true`, the slider has ◀ and ▶ on its sides, which move it one step: to go through a computation step by step): that is how to make a small application in which **JavaScript attends to the reader and draws, and Julia calculates**.\n\n!!!warn: It needs the codex server\n    `julia(…)` calculates in the codex server: on the published website there is none. Without it, the attractor is drawn with the saved data, but moving a slider brings up the warning; and the fit is not calculated.",
+   "huella": "bbe969b4f7fb"
   },
   {
    "ancla": "from_javascript_and_python_to_julia/attractor_with_sliders",

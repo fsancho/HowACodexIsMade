@@ -566,7 +566,7 @@ shared.histogram ? drawHistogram(shared.histogram)
 
 ## From JavaScript (and Python) to Julia
 
-The way back: `julia(code, variables)`, in a JavaScript block, asks the page's Julia session to run the code, with the `variables` (an object, `{name: value}`) already defined, and gives a promise with its value as data. If the previous Julia blocks (those that load the library) are missing, the page runs them first. With `slider(name, {min, max, value, step}, onChange)` and `button(name, onPress)`, the block puts controls over its canvas: that is how to make a small application in which **JavaScript attends to the reader and draws, and Julia calculates**.
+The way back: `julia(code, variables)`, in a JavaScript block, asks the page's Julia session to run the code, with the `variables` (an object, `{name: value}`) already defined, and gives a promise with its value as data. If the previous Julia blocks (those that load the library) are missing, the page runs them first. With `slider(name, {min, max, value, step}, onChange)` and `button(name, onPress)`, the block puts controls over its canvas (with `buttons: true`, the slider has ◀ and ▶ on its sides, which move it one step: to go through a computation step by step): that is how to make a small application in which **JavaScript attends to the reader and draws, and Julia calculates**.
 
 !!!warn: It needs the codex server
     `julia(…)` calculates in the codex server: on the published website there is none. Without it, the attractor is drawn with the saved data, but moving a slider brings up the warning; and the fit is not calculated.
