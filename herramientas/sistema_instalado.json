@@ -1,7 +1,7 @@
 {
  "descripcion": "Los ficheros del SISTEMA tal como los recibió este libro (los escribe nuevo_libro.jl y actualizar_sistema.jl): así se sabe qué ha cambiado el autor y qué el sistema. No editar.",
- "origen_commit": "593e3d6",
- "fecha": "2026-12-23T14:37",
+ "origen_commit": "6de31b2",
+ "fecha": "2026-12-23T14:55",
  "ficheros": {
   ".claude/skills/codice-figuras-y-piezas/SKILL.en.md": "742359d394d0a0d44741",
   ".claude/skills/codice-figuras-y-piezas/SKILL.md": "3ab846bd4d55620651ea",
@@ -229,7 +229,7 @@
   "md/almacen.js": "0da0ba957b8163dbe7dc",
   "md/anotaciones.js": "cb1c4a806dbdb90734a5",
   "md/asistente.css": "197d65ada27db3a7544f",
-  "md/asistente.js": "c9536fb456e532d6ec29",
+  "md/asistente.js": "d991b7da91afb46173e3",
   "md/asistente_instrucciones.js": "69b2639c58a0b38a97bf",
   "md/autoevaluacion.css": "2591a3fcaef8f8fdaa11",
   "md/autoevaluacion.js": "41f98012956177934cdb",
