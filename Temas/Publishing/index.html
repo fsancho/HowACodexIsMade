@@ -84,7 +84,7 @@ The data, on the Settings page of the panel, «How to cite»: the author's **sur
 A DOI is a link that does not expire, and it is what many journals and repositories ask for to cite something. [Zenodo](https://zenodo.org), CERN's archive, gives it for free, and keeps a copy of each published version:
 
 1. Log in to Zenodo with your GitHub account and, in «GitHub», activate the codex's PUBLIC repository (if its sources are private, that of its website, which also carries `CITATION.cff`).
-2. On GitHub, create a **release** of the repository, with its tag (for example, the edition). Zenodo archives it and gives it a DOI.
+2. Create a **release** of the repository, with its tag: on the panel's Publish page, «A version to cite», **Create the version on GitHub** opens it on GitHub already filled in (the tag comes from the edition), and there you press «Publish release». Zenodo archives it and gives it a DOI. It has to be after activating the repository, and what is archived cannot be deleted.
 3. Copy into «DOI of the codex» the one valid for ALL its versions (in Zenodo, «Cite all versions»), apply the settings and publish.
 
 From then on, each new release created on GitHub has its own DOI, and the codex's citation always leads to the latest. Without GitHub, you can upload to Zenodo the `publicar.zip` prepared by «Prepare the codex for publishing (publicar/ folder)» (with `--zip`), and each new version, with «New version».
