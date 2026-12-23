@@ -73,7 +73,7 @@ They come out **as they look on the website**: the task «Prepare the PDF and EP
 
 You ask for them on the Settings page of the panel, «PDF and EPUB of the codex» (`edicion` in `[web]` of `libro.toml`: `["pdf", "epub"]`, one of the two or neither). With that, the codex's front page offers them in «Resources», and the panel's «PDF and EPUB» piece warns when a chapter is newer than they are. There is no need to redo them by hand: preparing the publication redoes them when they are out of date. They need Node and Chrome, like the map's anchors, and a connection: if these are missing, the codex is published without them, with a warning.
 
-For **a single chapter** nothing is needed: at the foot of each chapter, «🖨 Print» prints it, or saves it as PDF, with the print style of the pages.
+For **a single chapter** nothing is needed: at the foot of each chapter, «Print» prints it, or saves it as PDF, with the print style of the pages.
 
 ## In a library of codices
 
@@ -89,7 +89,7 @@ From then on, the card brings itself up to date every time the codex is publishe
 
 A published codex can be cited like any book, and the system makes it easy for whoever reads it and for the services that archive it:
 
-* **At the foot of each page**, «❝ How to cite» gives the citation of the codex and, in a chapter, that of the chapter, as text and as BibTeX, ready to copy.
+* **At the foot of each page**, «How to cite» gives the citation of the codex and, in a chapter, that of the chapter, as text and as BibTeX, ready to copy.
 * **`CITATION.cff`**, at the codex's root, describes it for machines: title, author, edition, website, licenses, keywords and DOI. GitHub reads it («Cite this repository», on the repository's page) and so does Zenodo. It is written by the task «Apply the codex settings» from `libro.toml`: it is not edited by hand, and the panel warns if it is not up to date.
 
 The data, on the Settings page of the panel, «How to cite»: the author's **surnames** (if not, their whole name except the first word), their **ORCID** if they have one and the codex's **DOI**.

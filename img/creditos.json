@@ -444,7 +444,7 @@
    "Temas/Reading_a_Codex/index.html"
   ],
   "contexto": [
-   "* under an error in a code block, the assistant shows **🛟 Why does it fail?** (in [Running the code](../Running_the_Code/index.html)). ![Figure [fig-explicame]: «Explain this to me» on the definition of the mean in [Libraries and exercises](../Libraries_and_Exercises/index.html#a_function_that_uses_another), with a real model: at the top, the selected passage; the explanation cites by their number"
+   "* under an error in a code block, the assistant shows **Why does it fail?** (in [Running the code](../Running_the_Code/index.html)). ![Figure [fig-explicame]: «Explain this to me» on the definition of the mean in [Libraries and exercises](../Libraries_and_Exercises/index.html#a_function_that_uses_another), with a real model: at the top, the selected passage; the explanation cites by their number"
   ],
   "alt": "Figure [fig-explicame]: «Explain this to me» on the definition of the mean in [Libraries and exercises](../Libraries_and_Exercises/index.html#a_function_that_uses_another), with a real model: at the top, the selected passage; the explanation cites by their number the excerpts of the book it relies on (below, in «Sources», with their link) and sets apart what does not come from it; at the end, who wrote it and how long it took, and the buttons to follow up.",
   "existe": true
@@ -482,7 +482,7 @@
   "alt": "Figure [fig-mapa-itinerario]: The path to «Median», on the map: its prerequisites (also the recommended ones) in study order, each one in full or in summary, and the buttons to view it as a course or as a graph, save it or share it.",
   "existe": true,
   "contexto": [
-   "* **🔗 Copy link** shares it, and **💾 Save** keeps it in «My paths» (only in your browser; it does not change the original codex). ![Figure [fig-mapa-itinerario]: The path to «Median», on the map: its prerequisites (also the recommended ones) in study order, each one in full or in summary, and the buttons to view it as a course or as a graph, save it or share it.](img/mapa_itinerario.png) The map's"
+   "* **Copy link** shares it, and **Save** keeps it in «My paths» (only in your browser; it does not change the original codex). ![Figure [fig-mapa-itinerario]: The path to «Median», on the map: its prerequisites (also the recommended ones) in study order, each one in full or in summary, and the buttons to view it as a course or as a graph, save it or share it.](img/mapa_itinerario.png) The map's"
   ]
  },
  "Temas/Reading_a_Codex/img/portada.png": {

@@ -701,9 +701,9 @@
    "nombre": "Spaced review",
    "tipo": "herramienta",
    "unidad": "reading_a_codex",
-   "descripcion": "«🔁 Review»: cards with the map's concepts (the name on the front; definition, prerequisites and links on the back) and the published self-assessment questions of the chapters the reader chooses, a few new ones each day; each comes back later and later if remembered (2, 4, 8… days) and the next day if not. With a course, only its chapters; kept in the reader's notebook.",
+   "descripcion": "«Review»: cards with the map's concepts (the name on the front; definition, prerequisites and links on the back) and the published self-assessment questions of the chapters the reader chooses, a few new ones each day; each comes back later and later if remembered (2, 4, 8… days) and the next day if not. With a course, only its chapters; kept in the reader's notebook.",
    "alias": [
-    "🔁 Review",
+    "Review",
     "review cards"
    ],
    "codigo": [],
@@ -761,12 +761,11 @@
    "nombre": "My notes",
    "tipo": "herramienta",
    "unidad": "reading_a_codex",
-   "descripcion": "The reader's notepad: on selecting a piece of text, «📝 To my notes» saves it with its formulas, its chapter and section and a comment of your own, and highlights it (or «🖍 Highlight», without a comment); highlights are anchored by their text and context, so they stay in place even if the author changes the page, and those no longer found are kept in «📝 My notes», which gathers them by chapter and section and downloads or copies them in Markdown.",
+   "descripcion": "The reader's notepad: on selecting a piece of text, «To my notes» saves it with its formulas, its chapter and section and a comment of your own, and highlights it (or «Highlight», without a comment); highlights are anchored by their text and context, so they stay in place even if the author changes the page, and those no longer found are kept in «My notes», which gathers them by chapter and section and downloads or copies them in Markdown.",
    "alias": [
-    "📝 To my notes",
-    "📝 My notes",
+    "To my notes",
     "highlights",
-    "🖍 Highlight"
+    "Highlight"
    ],
    "codigo": [],
    "definido_en": {
@@ -782,10 +781,10 @@
    "nombre": "Annotations with Hypothesis",
    "tipo": "herramienta",
    "unidad": "reading_a_codex",
-   "descripcion": "Public or group annotations (a subject's group) on the text, with Hypothesis, an open and free external service that follows the W3C standard: the author turns them on in libro.toml and each course's group on its page; the «💬 Annotations» button loads nothing from outside until the reader accepts, and they are different from the reader's notes, which do not leave their computer.",
+   "descripcion": "Public or group annotations (a subject's group) on the text, with Hypothesis, an open and free external service that follows the W3C standard: the author turns them on in libro.toml and each course's group on its page; the «Annotations» button loads nothing from outside until the reader accepts, and they are different from the reader's notes, which do not leave their computer.",
    "alias": [
     "Hypothesis",
-    "💬 Annotations"
+    "Annotations"
    ],
    "codigo": [],
    "definido_en": {
@@ -809,7 +808,6 @@
    "unidad": "reading_a_codex",
    "descripcion": "What the reader does in a codex (what they got right in self-assessment, their notes) kept in their browser, separately for each codex, with copies so as not to lose it when clearing the browser: a file on their computer that saves itself (Chrome, Edge) or a downloaded one, and the copy the codex server leaves and recovers by itself; nothing leaves their computer.",
    "alias": [
-    "📓 My notebook",
     "Restore from a copy"
    ],
    "codigo": [],
@@ -861,7 +859,7 @@
    "nombre": "The «Ask the book» assistant",
    "tipo": "herramienta",
    "unidad": "reading_a_codex",
-   "descripcion": "A search on every page (Ctrl+K) that finds in the codex the concepts, sections, functions and exercises that answer a question, with their links, and a path if it asks for a route; it works without a server or a model, and «📋 Copy for a chat» takes the question with its excerpts to another chat.",
+   "descripcion": "A search on every page (Ctrl+K) that finds in the codex the concepts, sections, functions and exercises that answer a question, with their links, and a path if it asks for a route; it works without a server or a model, and «Copy for a chat» takes the question with its excerpts to another chat.",
    "alias": [
     "Ask the book",
     "Copy for a chat"
@@ -940,8 +938,8 @@
    "unidad": "reading_a_codex",
    "descripcion": "Downloading the text of a chapter or of the whole book, in Markdown, with each section's link and some instructions, to upload it once to a chat (ChatGPT, Claude, Gemini, NotebookLM) and study with it; it needs neither a server nor a model.",
    "alias": [
-    "📥 This chapter",
-    "📥 The whole book"
+    "This chapter",
+    "The whole book"
    ],
    "codigo": [],
    "definido_en": {
@@ -1590,13 +1588,11 @@
   },
   {
    "id": "running_the_code.why_does_it_fail",
-   "nombre": "🛟 Why does it fail?",
+   "nombre": "Why does it fail?",
    "tipo": "herramienta",
    "unidad": "running_the_code",
    "descripcion": "A button that appears under a Julia error if a model is set up: it sends the model the code, the error and the help of the codex functions it uses, and its explanation appears below.",
-   "alias": [
-    "Why does it fail?"
-   ],
+   "alias": [],
    "codigo": [],
    "definido_en": {
     "unidad": "running_the_code",
@@ -7301,7 +7297,7 @@
    "descripcion": "The whole codex in a PDF to print it and in an EPUB for an e-reader, taken from the chapters as they look on the website; they are requested in libro.toml, the front page offers them and publishing redoes them if they are out of date.",
    "alias": [
     "PDF and EPUB of the codex",
-    "🖨 Print"
+    "Print"
    ],
    "codigo": [
     "libro.toml: [web] edicion"
@@ -7446,11 +7442,11 @@
    "nombre": "Citing the codex",
    "tipo": "tecnica",
    "unidad": "publishing",
-   "descripcion": "Each page offers at its foot «❝ How to cite», with the citation of the codex (and of the chapter) as text and as BibTeX; CITATION.cff, written from libro.toml, describes it for GitHub and Zenodo, which gives the codex a DOI valid for all its versions.",
+   "descripcion": "Each page offers at its foot «How to cite», with the citation of the codex (and of the chapter) as text and as BibTeX; CITATION.cff, written from libro.toml, describes it for GitHub and Zenodo, which gives the codex a DOI valid for all its versions.",
    "alias": [
     "CITATION.cff",
     "DOI of the codex",
-    "❝ How to cite"
+    "How to cite"
    ],
    "codigo": [
     "CITATION.cff"
