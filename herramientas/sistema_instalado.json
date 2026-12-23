@@ -1,7 +1,7 @@
 {
  "descripcion": "Los ficheros del SISTEMA tal como los recibió este libro (los escribe nuevo_libro.jl y actualizar_sistema.jl): así se sabe qué ha cambiado el autor y qué el sistema. No editar.",
- "origen_commit": "3088ca8",
- "fecha": "2026-12-23T11:58",
+ "origen_commit": "7d42ce0",
+ "fecha": "2026-12-23T12:30",
  "ficheros": {
   ".claude/skills/codice-figuras-y-piezas/SKILL.en.md": "d1967db90dc64d3d8036",
   ".claude/skills/codice-figuras-y-piezas/SKILL.md": "1178b621e5dcdf8a93f4",
@@ -107,7 +107,7 @@
   "herramientas/importar/migracion.jl": "61cd3f76c7c6d92324dd",
   "herramientas/importar/tikz.mjs": "b5d23b179fa4996a896f",
   "herramientas/indice/capitulos.jl": "b632bfd9560b448367ce",
-  "herramientas/indice/indice.jl": "2d9b1d15de0fa7fb6731",
+  "herramientas/indice/indice.jl": "060c37acc1ca732edaad",
   "herramientas/mapa/README.md": "b807001143c4a8bb40ec",
   "herramientas/mapa/actualizar_mapa.jl": "48ead3bd7b9624dc348f",
   "herramientas/mapa/anclas.mjs": "9399104c2a9c5d37d33c",
@@ -256,7 +256,7 @@
   "md/idiomas/asistente_en.js": "711b56736bb8255981dc",
   "md/idiomas/en.js": "f8b36f6aef35b3503e7e",
   "md/incrustados.js": "b138c61dc54883d3da67",
-  "md/index.css": "8688f0317b88a2e396dc",
+  "md/index.css": "0d4760e48846db36be71",
   "md/julia-1.svg": "a5dd4200029f8cc6b9c5",
   "md/markdeep-plus.js": "d1953c209c3f613b30ee",
   "md/markdeep2.min.js": "3fa4348b2b90cefc8c03",
