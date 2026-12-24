@@ -31,9 +31,9 @@
   ],
   "existe": true,
   "contexto": [
-   "And each library can add its own: the system's has *Codicarium* (for authors) and *De codicibus* (what a codex is). ![Figure [fig-portal]: The portal of the system's library, [codicarium.eu](https://codicarium.eu): its tabs and the cards of the codices, which can be filtered by subject.](img/portal.png) A library is made in two parts, like a codex with its system:"
+   "And each library can add its own: the system's has *De codicibus* (what a codex is) and *Scriptorium* (for authors). ![Figure [fig-portal]: The portal of the system's library, [codicarium.eu](https://codicarium.eu): its tabs, the search box for ideas and «Try it».](img/portal.png) A library is made in two parts, like a codex with its system:"
   ],
-  "alt": "Figure [fig-portal]: The portal of the system's library, [codicarium.eu](https://codicarium.eu): its tabs and the cards of the codices, which can be filtered by subject."
+  "alt": "Figure [fig-portal]: The portal of the system's library, [codicarium.eu](https://codicarium.eu): its tabs, the search box for ideas and «Try it»."
  },
  "Temas/A_Library_of_Codices/img/scriptorium_portal.png": {
   "tipo": "captura",
@@ -139,7 +139,7 @@
   ],
   "existe": true,
   "contexto": [
-   "* **Recommended paths**: paths from the map's catalogue that the course suggests; the course page links them under its path. ![Figure [fig-panel-cursos]: The Courses page of the panel, with the example course: its details and, below, its path in three groups. On the right, the chapters that are not included; in «Reading a codex», the label «without 1 of 21 sections».](img/panel_cursos.png) When yo"
+   "Below the path, **Exercises of the course** counts the exercises in what is part of it, chapter by chapter: how many there are, how many are self-checking (and in which language), how many of these have no solution and how many fall in the removed sections. It is redone when the path changes: so you can see, before saving, which chapters are left without exercises. ![Figure [fig-panel-cursos]: The"
   ],
   "alt": "Figure [fig-panel-cursos]: The Courses page of the panel, with the example course: its details and, below, its path in three groups. On the right, the chapters that are not included; in «Reading a codex», the label «without 1 of 21 sections»."
  },
@@ -176,7 +176,7 @@
   "alt": "Figure [fig-scriptorium]: The Scriptorium, with one codex in the list (the one on Artificial Intelligence): its title, its description, its author, its folder and the links to its website and its repositories; the state of its system; and its buttons. «⋯» unfolds the others: open its folder, open it in VS Code, read it with the code running and remove it from the list. At the top, the Scriptorium's tabs.",
   "existe": true,
   "contexto": [
-   "The **Scriptorium** is the author's application: a page on your computer with your codices, from which they are created, opened and brought up to date. To have it, download the system (as a zip, from the codex portal) and open `scriptorium.bat` (on Windows) or `scriptorium.sh` (on macOS and Linux). The first time it prepares its Julia environment, which takes a few minutes. ![Figure [fig-scriptori"
+   "It can be opened like any other program. Below the list, the button **Create the icon** puts “Scriptorium” on the desktop and in the Start menu (on macOS, in the Applications of your home folder; on Linux, in the applications menu); opened with it, it comes up in its own window (Chrome's, Edge's or Brave's, with no address bar) and without the black window of `scriptorium.bat` (or the terminal of "
   ]
  },
  "Temas/Creating_a_Codex/img/scriptorium_mantenimiento.png": {
@@ -444,9 +444,9 @@
    "Temas/Reading_a_Codex/index.html"
   ],
   "contexto": [
-   "* under an error in a code block, the assistant shows **Why does it fail?** (in [Running the code](../Running_the_Code/index.html)). ![Figure [fig-explicame]: «Explain this to me» on the definition of the mean in [Libraries and exercises](../Libraries_and_Exercises/index.html#a_function_that_uses_another), with a real model: at the top, the selected passage; the explanation cites by their number"
+   "* under an error in a code block, the assistant shows **Why does it fail?** (in [Running the code](../Running_the_Code/index.html)). ![Figure [fig-explicame]: «Explain this to me» on the definition of the mean in [Libraries and exercises](../Libraries_and_Exercises/index.html#function_that_uses_another), with a real model: at the top, the selected passage; the explanation cites by their number the"
   ],
-  "alt": "Figure [fig-explicame]: «Explain this to me» on the definition of the mean in [Libraries and exercises](../Libraries_and_Exercises/index.html#a_function_that_uses_another), with a real model: at the top, the selected passage; the explanation cites by their number the excerpts of the book it relies on (below, in «Sources», with their link) and sets apart what does not come from it; at the end, who wrote it and how long it took, and the buttons to follow up.",
+  "alt": "Figure [fig-explicame]: «Explain this to me» on the definition of the mean in [Libraries and exercises](../Libraries_and_Exercises/index.html#function_that_uses_another), with a real model: at the top, the selected passage; the explanation cites by their number the excerpts of the book it relies on (below, in «Sources», with their link) and sets apart what does not come from it; at the end, who wrote it and how long it took, and the buttons to follow up.",
   "existe": true
  },
  "Temas/Reading_a_Codex/img/mapa.png": {
@@ -482,7 +482,7 @@
   "alt": "Figure [fig-mapa-itinerario]: The path to «Median», on the map: its prerequisites (also the recommended ones) in study order, each one in full or in summary, and the buttons to view it as a course or as a graph, save it or share it.",
   "existe": true,
   "contexto": [
-   "* **Copy link** shares it, and **Save** keeps it in «My paths» (only in your browser; it does not change the original codex). ![Figure [fig-mapa-itinerario]: The path to «Median», on the map: its prerequisites (also the recommended ones) in study order, each one in full or in summary, and the buttons to view it as a course or as a graph, save it or share it.](img/mapa_itinerario.png) The map's"
+   "* **Copy link** shares it, and **Save** keeps it in «My paths» (only in your browser; it does not change the original codex). ![Figure [fig-mapa-itinerario]: The path to «Median», on the map: its prerequisites (also the recommended ones) in study order, each one in full or in summary, and the buttons to view it as a course or as a graph, save it or share it.](img/mapa_itinerario.png) The map's **c"
   ]
  },
  "Temas/Reading_a_Codex/img/portada.png": {
@@ -716,7 +716,7 @@
   "alt": "Figure [fig-contenido]: The panel's Contents page, with the first two parts of a codex. Each row is a chapter: its folder, its title, its line on the front page and, on the right, its buttons (✎ opens it in Write; «⋯», to rename or retire it).",
   "existe": true,
   "contexto": [
-   "Each chapter is a folder in `Temas/` with its `index.html` (and its images in `img/`). It is created on the panel's «Contents» page, with «＋ New chapter», which sets up the folder, the header and its place in the index. Renaming or retiring it is also done from there (the «⋯» menu), never by hand: that way its paths change throughout the codex. ![Figure [fig-contenido]: The panel's Contents page, "
+   "Each chapter is a folder in `Temas/` with its `index.html` (and its images in `img/`). It is created on the panel's «Contents» page, with «＋ New chapter», which sets up the folder, the header and its place in the index. Renaming or retiring it is also done from there (the «⋯» menu), never by hand: that way its paths change throughout the codex. Below the chapters, «Other pages of the codex» lists "
   ]
  },
  "Temas/Writing_a_Chapter/img/panel_escribir.png": {
