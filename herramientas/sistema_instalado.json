@@ -1,7 +1,7 @@
 {
  "descripcion": "Los ficheros del SISTEMA tal como los recibió este libro (los escribe nuevo_libro.jl y actualizar_sistema.jl): así se sabe qué ha cambiado el autor y qué el sistema. No editar.",
- "origen_commit": "eb5ca17",
- "fecha": "2026-12-24T16:05",
+ "origen_commit": "1498bbe",
+ "fecha": "2026-12-24T16:32",
  "ficheros": {
   ".claude/skills/codice-figuras-y-piezas/SKILL.en.md": "742359d394d0a0d44741",
   ".claude/skills/codice-figuras-y-piezas/SKILL.md": "3ab846bd4d55620651ea",
@@ -267,9 +267,9 @@
   "md/incrustados.js": "d3f663236773451d8741",
   "md/index.css": "4a7af2e1a00e781f69a2",
   "md/itinera.css": "60ddc0cfcfa6d5b8c03c",
-  "md/itinera.js": "b8d50c7f0a1f2b268611",
+  "md/itinera.js": "ad4438b44e3608cfaf07",
   "md/julia-1.svg": "a5dd4200029f8cc6b9c5",
-  "md/markdeep-plus.js": "6ab6a61713a0b8c7f351",
+  "md/markdeep-plus.js": "707171d5d185c852e3b2",
   "md/markdeep2.min.js": "3fa4348b2b90cefc8c03",
   "md/movil.js": "94104e46deda880bd139",
   "md/newsmag2.css": "c1ce01efb72c37fd63f5",
@@ -299,7 +299,7 @@
   "md/repaso.js": "512164805cc0a9bf8034",
   "md/servidor.js": "4acda3d450e849e9317c",
   "md/subrayados.js": "595c374d7f285e5c0e7b",
-  "md/tema.js": "96ba52f11a37002984d2",
+  "md/tema.js": "d6577509b96f39a52595",
   "sistema.toml": "666768cb7b1d5801f2b4"
  }
 }
