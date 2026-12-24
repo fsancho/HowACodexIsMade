@@ -87,7 +87,7 @@
   },
   "inside_chapter/formulas_figures_and_embedded_pages": {
    "titulo": "Formulas, figures and embedded pages",
-   "huella": "2589cc284fc9",
+   "huella": "271bd8d6d75f",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -203,7 +203,7 @@
   },
   "my_notes": {
    "titulo": "My notes",
-   "huella": "263882a937b4",
+   "huella": "1ee405224287",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -247,6 +247,18 @@
     "reading_a_codex.ask_the_book",
     "reading_a_codex.assistant_with_model",
     "reading_a_codex.book_to_chat"
+   ],
+   "conceptos": [],
+   "apariciones": []
+  },
+  "paths_and_courses/itineraries_across_codices": {
+   "titulo": "Itineraries across codices",
+   "huella": "3a959e626cdf",
+   "estado": "aceptada",
+   "fecha": "2026-12-24 18:00",
+   "modelo": "claude-opus-5-6",
+   "definidos": [
+    "reading_a_codex.itinerary_across_codices"
    ],
    "conceptos": [],
    "apariciones": []

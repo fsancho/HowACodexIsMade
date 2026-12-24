@@ -13,7 +13,7 @@
   ],
   "existe": true,
   "contexto": [
-   "Codices can be gathered in a LIBRARY: a website that presents them together, with each one's card, and that links the concepts they share. This chapter is for whoever sets it up and looks after it, the **librarian**: what it is, how a codex gets into it, how the shared concepts are decided and how a new library is set up. The system's own, [codicarium.eu](https://codicarium.eu), is just one more: "
+   "Codices can be gathered in a LIBRARY: a website that presents them together, with each one's card, and that links the concepts they share. This chapter is for whoever sets it up and looks after it, the **librarian**: what it is, how a codex gets into it, how the shared concepts are decided, how to write itineraries that go from one codex to another and how a new library is set up. The system's own"
   ],
   "alt": "Figure [fig-biblioteca]: How the codices of a library are connected: each one publishes its card and its concepts with its website; the library's action collects them and publishes its website; the librarian decides which concepts are the same or related, and each codex brings those links into its map."
  },
@@ -448,6 +448,24 @@
   ],
   "alt": "Figure [fig-explicame]: «Explain this to me» on the definition of the mean in [Libraries and exercises](../Libraries_and_Exercises/index.html#function_that_uses_another), with a real model: at the top, the selected passage; the explanation cites by their number the excerpts of the book it relies on (below, in «Sources», with their link) and sets apart what does not come from it; at the end, who wrote it and how long it took, and the buttons to follow up.",
   "existe": true
+ },
+ "Temas/Reading_a_Codex/img/itinera.png": {
+  "tipo": "captura",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "Codicarium: pruebas/navegador.mjs",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Screenshot of the system's portal (codicarium.eu).",
+  "revisado": true,
+  "paginas": [
+   "Temas/Reading_a_Codex/index.html"
+  ],
+  "alt": "Figure [fig-itinera]: An itinerary across codices: its map, with a region for each codex and a town for each stop, and who it is for, what to know beforehand and how long it takes.",
+  "existe": true,
+  "contexto": [
+   "The ones above stay inside the codex. But some ideas are better understood by going from one codex to another, and for that the [libraries of codices](../A_Library_of_Codices/index.html) have the *Itinera* tab (the system's, at [codicarium.eu](https://codicarium.eu/en/itinera.html)): **itineraries across codices**, prepared by a person. Each one is a short list of **stops**, and each stop says wha"
+  ]
  },
  "Temas/Reading_a_Codex/img/mapa.png": {
   "tipo": "captura",

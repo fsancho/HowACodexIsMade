@@ -4,7 +4,7 @@
  "secciones": {
   "_introduccion": {
    "titulo": "A library of codices",
-   "huella": "fcdfaeaa9b45",
+   "huella": "9b20e01bcc00",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -16,7 +16,7 @@
   },
   "what_library_is": {
    "titulo": "What a library is",
-   "huella": "6168d8e025ec",
+   "huella": "6d28db3e2e9a",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -62,7 +62,7 @@
   },
   "setting_up_another_library": {
    "titulo": "Setting up another library",
-   "huella": "e98d05824b06",
+   "huella": "a002ef2a1925",
    "estado": "aceptada",
    "fecha": "2026-12-18 15:23",
    "modelo": "importado (mapa ya existente)",
@@ -113,6 +113,16 @@
    "modelo": "claude-opus-5-6",
    "titulo": "The front page, your way",
    "ya_no_estan": []
+  },
+  "itineraries_across_codices": {
+   "titulo": "Itineraries across codices",
+   "huella": "bff0758721c5",
+   "estado": "aceptada",
+   "fecha": "2026-12-24 18:00",
+   "modelo": "claude-opus-5-6",
+   "definidos": [],
+   "conceptos": [],
+   "apariciones": []
   }
  }
 }

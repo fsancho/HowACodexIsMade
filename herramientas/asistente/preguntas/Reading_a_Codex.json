@@ -773,6 +773,42 @@
     }
    ],
    "titulo": "The assistant"
+  },
+  "paths_and_courses/itineraries_across_codices": {
+   "fecha": "2026-12-24 18:00",
+   "huella": "3a959e626cdf",
+   "juez": "claude-opus-5-6",
+   "modelo": "claude-opus-5-6",
+   "nivel": 3,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "written and checked against the text by claude-opus-5-6",
+     "conceptos": [
+      "reading_a_codex.itinerary_across_codices"
+     ],
+     "correcta": 3,
+     "enunciado": "You want to reach a particular concept of a codex and know what you have to read before it in that same codex. What suits you best?",
+     "errores": [
+      "That one follows an idea through several codices, with stops chosen by a person; it does not work out the prerequisites of a concept.",
+      "A course is a subject's route, not the way to a concept.",
+      "",
+      "The bar goes with someone who is already following an itinerary across codices."
+     ],
+     "explicacion": "The map works out the prerequisites of the goals you choose and puts them in study order, within the codex. Itineraries across codices are prepared by a person, to follow an idea that runs through several.",
+     "id": "0e0258a1c1",
+     "nivel": "analizar",
+     "opciones": [
+      "An itinerary across codices, from the library's *Itinera* tab",
+      "The courses on the front page",
+      "A path on the concept map, with that concept as its goal",
+      "The bar at the foot of the page"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Itineraries across codices"
   }
  }
 }

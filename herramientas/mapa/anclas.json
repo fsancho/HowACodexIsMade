@@ -71,6 +71,11 @@
    "ancla": "paths_and_courses"
   },
   {
+   "nivel": 3,
+   "texto": "Itineraries across codices",
+   "ancla": "paths_and_courses/itineraries_across_codices"
+  },
+  {
    "nivel": 2,
    "texto": "Self-assessment",
    "ancla": "selfassessment"
@@ -790,6 +795,11 @@
    "nivel": 2,
    "texto": "Shared concepts",
    "ancla": "shared_concepts"
+  },
+  {
+   "nivel": 2,
+   "texto": "Itineraries across codices",
+   "ancla": "itineraries_across_codices"
   },
   {
    "nivel": 2,

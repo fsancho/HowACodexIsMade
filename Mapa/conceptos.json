@@ -600,6 +600,44 @@
    ]
   },
   {
+   "id": "reading_a_codex.itinerary_across_codices",
+   "nombre": "Itinerary across codices",
+   "tipo": "definicion",
+   "unidad": "reading_a_codex",
+   "descripcion": "A short list of stops, prepared by a person, that follows an idea through several codices: what to read at each one, in which codex and why. It belongs to a library (its Itinera tab), and while it is followed a bar at the foot of the page leads from one codex to another.",
+   "alias": [
+    "itineraries across codices",
+    "Itinera"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "reading_a_codex",
+    "seccion": "Itineraries across codices",
+    "ancla": "paths_and_courses/itineraries_across_codices"
+   },
+   "aparece_en": [
+    {
+     "unidad": "a_library_of_codices",
+     "seccion": "What a library is",
+     "ancla": "what_library_is",
+     "rol": "usa"
+    },
+    {
+     "unidad": "a_library_of_codices",
+     "seccion": "Itineraries across codices",
+     "ancla": "itineraries_across_codices",
+     "rol": "amplía"
+    }
+   ],
+   "requisitos": [
+    {
+     "id": "reading_a_codex.codex",
+     "fuerza": "necesario",
+     "por_que": "Each stop is read in a codex."
+    }
+   ]
+  },
+  {
    "id": "reading_a_codex.course",
    "nombre": "Course",
    "tipo": "definicion",

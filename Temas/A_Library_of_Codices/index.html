@@ -3,7 +3,7 @@
 
 <!-- NOTA: translation of the Spanish tutorial, Codicarium/Temas/Biblioteca_de_Codices/index.html: keep them in step -->
 
-Codices can be gathered in a LIBRARY: a website that presents them together, with each one's card, and that links the concepts they share. This chapter is for whoever sets it up and looks after it, the **librarian**: what it is, how a codex gets into it, how the shared concepts are decided and how a new library is set up. The system's own, [codicarium.eu](https://codicarium.eu), is just one more: anyone can set up theirs (that of a department, of a subject, of a group of authors), and a codex can be in several at once.
+Codices can be gathered in a LIBRARY: a website that presents them together, with each one's card, and that links the concepts they share. This chapter is for whoever sets it up and looks after it, the **librarian**: what it is, how a codex gets into it, how the shared concepts are decided, how to write itineraries that go from one codex to another and how a new library is set up. The system's own, [codicarium.eu](https://codicarium.eu), is just one more: anyone can set up theirs (that of a department, of a subject, of a group of authors), and a codex can be in several at once.
 
 ![Figure [fig-biblioteca]: How the codices of a library are connected: each one publishes its card and its concepts with its website; the library's action collects them and publishes its website; the librarian decides which concepts are the same or related, and each codex brings those links into its map.](img/biblioteca.svg)
 
@@ -15,6 +15,8 @@ Its website has some **tabs**. Every library has two:
 
 - *Bibliotheca*, the front page, made for someone who arrives without knowing the codices: a search box for ideas, with all those of the codices in view; «Try it», a few pieces to play with before opening any; and the shelf of codices, where each one opens to show its chapters, its courses and where to start.
 - *Index rerum*, the index of the concepts of all its codices: you look one up and see in which codices it is explained, and its neighbourhood in the graph of all of them (what comes before and after, even if it is in another codex).
+
+The third, *Itinera*, appears as soon as the library has an [itinerary across codices](#itineraries_across_codices): a short list of stops, each one in a codex, to follow an idea that runs through several.
 
 And each library can add its own: the system's has *De codicibus* (what a codex is) and *Scriptorium* (for authors).
 
@@ -67,6 +69,46 @@ What is decided is saved in `conceptos_comunes.json`, in the library's folder, w
 
 ![Figure [fig-scriptorium-portal]: The «Portal and references» tab of the Scriptorium: generating and publishing each library, bringing to each codex the links to the others and reviewing the references they share.](img/scriptorium_portal.png)
 
+## Itineraries across codices
+
+An itinerary takes the reader through several codices following an idea (what it looks like and how it is followed, in [Reading a codex](../Reading_a_Codex/index.html)). It does not belong to any codex but to the library, and it is not worked out by the map: the librarian writes it. Each one is a file in its folder, `itinerarios/<id>.toml`:
+
+```none
+titulo      = "Sudokus and queens: three ways to solve them"
+descripcion = "The same puzzle, told in three ways."
+para        = "Anyone who enjoys a sudoku and wants a program to solve it."
+trae        = "Knowing what “and”, “or” and “not” say in a formula."
+orden       = 6
+
+[[parada]]
+codice    = "Lógica Informática"
+titulo    = "Who solves them"
+porque    = "DPLL deduces what it can and, when it cannot, it tries."
+conceptos = ["lp.dpll", "lp.cdcl"]
+recordar  = ["lp.forma_clausal"]
+```
+
+The names of the fields are in Spanish: `titulo` is the title; `descripcion`, what it is about; `para`, who it is for; `trae`, what to know beforehand; `orden`, its place in the list; and each `[[parada]]` is a stop, in a `codice` (by its title).
+
+A stop gives its **concepts** (`conceptos`), with the identifier they have in the map of their codex, and the engine finds the section where each one is explained. What has no concept is asked for by its place, with `secciones` (a chapter, `"Chapter"`, or one of its sections, `"Chapter#anchor"`). The most important field is `porque`, the reason: what that stop adds to the idea being followed.
+
+The rest comes out of the codices by itself: the links, the minutes of reading, the map of the way and the bar that goes with the reader. And when the library is generated, everything is checked against the maps and the shared concepts. You are warned:
+
+- of what **no longer exists** (a concept that was removed, a section with another name): it is taken out, and the rest is published;
+- of what is **directly needed** and has not been read at any earlier stop. On the page it appears under «Taken as known», with its link. If that is fine, put it in `recordar` (to recall) and the warning goes away;
+- of what is **explained later**, at a later stop: it usually calls for another order;
+- of what is **repeated**, because it has already been read in another codex, at an earlier stop. If it is on purpose, put it in `otra_vez` (once more).
+
+To check them without generating the whole website:
+
+```none
+julia --project=Julia/Servidor portal/motor/generar.jl <folder> --itinerarios
+```
+
+While you are writing one, `borrador = true` (draft) has it checked but not published. And if the library has its website in another language, the translated texts go in `en = {titulo = "…", porque = "…"}` (`en`, the code of the language), in the itinerary and in each stop.
+
+The bar only appears in the codices that have that library among theirs (`[portal] bibliotecas` in their `libro.toml`; if they name none, the system's). In the others, the links of the stop work just the same, without the bar.
+
 ## Setting up another library
 
 In the Scriptorium, «Portal and references» page, «**＋ New library**»: its title, its GitHub repository (if it has already been created; empty, on GitHub), its website (if not given, the repository's GitHub Pages one) and its folder. The Scriptorium creates it with everything it needs and adds it to its list, where it can be generated and viewed before publishing it. Without the Scriptorium, the same from the terminal:
@@ -81,9 +123,10 @@ What is in its folder:
 |---|---|
 | `biblioteca.toml` | Its title, its description (what search engines show), its website, its repository and its header |
 | `libros.toml` | The list of its codices |
-| `paginas.toml` and `paginas/` | Its tabs: the engine's (*Bibliotheca*, *Index rerum*) and its own, in HTML (as an example, «About») |
+| `paginas.toml` and `paginas/` | Its tabs: the engine's (*Bibliotheca*, *Index rerum*, *Itinera*) and its own, in HTML (as an example, «About») |
 | `portada.toml` | Optional: the texts and the groups of the front page |
 | `pruebalo.toml` | Optional: its «Try it» collection (without it, the engine's) |
+| `itinerarios/` | Optional: its itineraries across codices, one per file (without any, the *Itinera* tab does not appear) |
 | `estilo.css` | Optional: a style sheet of its own, loaded after the common one |
 | `cabecera/` | Optional: the header image (without it, the title) |
 | `conceptos_comunes.json` | Its shared concepts |

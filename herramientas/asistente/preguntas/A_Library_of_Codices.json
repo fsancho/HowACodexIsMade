@@ -3,7 +3,7 @@
  "secciones": {
   "what_library_is": {
    "fecha": "2026-12-18 22:17",
-   "huella": "07f7095666b3",
+   "huella": "6d28db3e2e9a",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -190,7 +190,7 @@
   },
   "setting_up_another_library": {
    "fecha": "2026-12-18 22:17",
-   "huella": "49ba84e5e7e8",
+   "huella": "a002ef2a1925",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -249,6 +249,68 @@
     }
    ],
    "titulo": "Setting up another library"
+  },
+  "itineraries_across_codices": {
+   "fecha": "2026-12-24 18:00",
+   "huella": "bff0758721c5",
+   "juez": "claude-opus-5-6",
+   "modelo": "claude-opus-5-6",
+   "nivel": 2,
+   "preguntas": [
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "written and checked against the text by claude-opus-5-6",
+     "conceptos": [
+      "reading_a_codex.itinerary_across_codices"
+     ],
+     "correcta": 1,
+     "enunciado": "When an itinerary is checked, there is a warning that a stop needs a concept that has not been read. The librarian thinks it is enough to remind the reader of it. What do they do?",
+     "errores": [
+      "",
+      "`otra_vez` is for what has already been read in another codex and is repeated on purpose.",
+      "A draft is checked just the same, and it is not published either.",
+      "The prerequisite is true: removing it would damage the codex's map just to avoid a warning."
+     ],
+     "explicacion": "The page already shows it under «Taken as known», with its link; writing it in `recordar` says that this is fine, and the warning goes away.",
+     "id": "1c8945fea4",
+     "nivel": "aplicar",
+     "opciones": [
+      "They put the concept in `recordar`",
+      "They put the concept in `otra_vez`",
+      "They set `borrador = true` in the itinerary",
+      "They remove that prerequisite from the codex's map"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    },
+    {
+     "comprobacion_estado": "ok",
+     "comprobacion_nota": "written and checked against the text by claude-opus-5-6",
+     "conceptos": [
+      "reading_a_codex.itinerary_across_codices"
+     ],
+     "correcta": 4,
+     "enunciado": "The author of a codex removes a concept that a stop of an itinerary used. What happens the next time the library is generated?",
+     "errores": [
+      "A change in one codex does not leave the library without a website.",
+      "Only what no longer exists is taken out; the rest of the itinerary stays.",
+      "Itineraries copy nothing: they link to the sections of the codices.",
+      ""
+     ],
+     "explicacion": "Itineraries are checked against the codices' maps every time the library is generated. What no longer exists is taken out with a warning, for the librarian to look into, and the rest is published.",
+     "id": "d9068faf6d",
+     "nivel": "analizar",
+     "opciones": [
+      "The website is not generated until the librarian fixes the itinerary",
+      "The whole itinerary stops being published",
+      "Nothing: the itinerary keeps a copy of what was read",
+      "There is a warning, that concept is taken out and the rest is published"
+     ],
+     "revisado": true,
+     "tipo": "opcion"
+    }
+   ],
+   "titulo": "Itineraries across codices"
   }
  }
 }

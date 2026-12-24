@@ -23,8 +23,8 @@
 # USERPROFILE; the Julia packages, the usual ones) whose register has a single codex: this one. Its port, the first
 # free one between 8090 and 8099. It is only started if one of its screenshots is asked for, and closed at the end.
 #
-# The portal's screenshot (A_Library_of_Codices/img/portal.png) is not taken here: it is codicarium.eu/en/, taken with
-# pruebas/navegador.mjs of the system's repository (1200 × 800).
+# The portal's screenshots (A_Library_of_Codices/img/portal.png, Reading_a_Codex/img/itinera.png) are not taken here: they are
+# codicarium.eu/en/ and its itinera-sudokus-y-reinas.html, taken with pruebas/navegador.mjs of the system's repository (1200 × 800).
 #
 # The screenshots that show an ANSWER OF THE ASSISTANT (address :servidor_modelo) use another server of the codex
 # (8118) whose model is the fake one of the system's pruebas/modelo_falso.jl (18779) with the RECORDED answers of
