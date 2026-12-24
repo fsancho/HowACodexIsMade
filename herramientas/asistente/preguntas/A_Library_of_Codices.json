@@ -3,7 +3,7 @@
  "secciones": {
   "what_library_is": {
    "fecha": "2026-12-18 22:17",
-   "huella": "6168d8e025ec",
+   "huella": "07f7095666b3",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -190,7 +190,7 @@
   },
   "setting_up_another_library": {
    "fecha": "2026-12-18 22:17",
-   "huella": "e98d05824b06",
+   "huella": "49ba84e5e7e8",
    "juez": "claude-opus-5-5",
    "modelo": "claude-opus-5-5",
    "nivel": 2,
@@ -231,7 +231,7 @@
      "enunciado": "A new library's folder has been pushed to its public GitHub repository, but no website appears. What one-time step is most likely missing?",
      "errores": [
       "The folder already has everything it needs; creating it again does not set up GitHub Pages.",
-      "The list of codices says what appears in the catalogue, but it is not what enables publishing.",
+      "The list of codices says which ones appear on the website, but it is not what enables publishing.",
       "",
       "The website is published by the library's action, not from a branch made by hand."
      ],

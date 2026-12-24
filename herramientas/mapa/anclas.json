@@ -797,6 +797,11 @@
    "ancla": "setting_up_another_library"
   },
   {
+   "nivel": 3,
+   "texto": "The front page, your way",
+   "ancla": "setting_up_another_library/front_page_your_way"
+  },
+  {
    "nivel": 2,
    "texto": "References",
    "ancla": "references"

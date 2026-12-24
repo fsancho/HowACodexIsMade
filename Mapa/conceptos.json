@@ -7887,7 +7887,7 @@
    "nombre": "The library's portal",
    "tipo": "herramienta",
    "unidad": "a_library_of_codices",
-   "descripcion": "The static website of a library of codices, made from the cards each codex publishes, keeping nothing of anyone's: the catalogue (Bibliotheca), the index of concepts (Index rerum) and its own tabs. The system's is codicarium.eu; anyone can set up another.",
+   "descripcion": "The static website of a library of codices, made from the cards each codex publishes, keeping nothing of anyone's: the front page (Bibliotheca), the index of concepts (Index rerum) and its own tabs. The system's is codicarium.eu; anyone can set up another.",
    "alias": [
     "codicarium.eu"
    ],
@@ -7999,6 +7999,12 @@
      "seccion": "Setting up another library",
      "ancla": "setting_up_another_library",
      "rol": "usa"
+    },
+    {
+     "unidad": "a_library_of_codices",
+     "seccion": "The front page, your way",
+     "ancla": "setting_up_another_library/front_page_your_way",
+     "rol": "usa"
     }
    ],
    "requisitos": [
@@ -8037,6 +8043,35 @@
      "id": "publishing.library_of_codices",
      "fuerza": "necesario",
      "por_que": "It is joining a library, several times."
+    }
+   ]
+  },
+  {
+   "id": "a_library_of_codices.try_it_collection",
+   "nombre": "The «Try it» collection",
+   "tipo": "herramienta",
+   "unidad": "a_library_of_codices",
+   "descripcion": "The pieces a library's front page offers to play with before opening any codex (figures that move, code to change, paths to an idea): each visit picks a few at random among the active ones, which the librarian chooses in the Scriptorium.",
+   "alias": [
+    "pruebalo.toml"
+   ],
+   "codigo": [],
+   "definido_en": {
+    "unidad": "a_library_of_codices",
+    "seccion": "The front page, your way",
+    "ancla": "setting_up_another_library/front_page_your_way"
+   },
+   "aparece_en": [],
+   "requisitos": [
+    {
+     "fuerza": "necesario",
+     "id": "a_library_of_codices.library_portal",
+     "por_que": "It is a part of that portal's front page."
+    },
+    {
+     "fuerza": "recomendable",
+     "id": "a_library_of_codices.librarian",
+     "por_que": "It is the librarian who decides which pieces may come out."
     }
    ]
   },

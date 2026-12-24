@@ -71,6 +71,48 @@
    ],
    "conceptos": [],
    "apariciones": []
+  },
+  "setting_up_another_library/front_page_your_way": {
+   "apariciones": [
+    {
+     "id": "a_library_of_codices.library_engine",
+     "revisado": true,
+     "rol": "usa"
+    }
+   ],
+   "conceptos": [
+    {
+     "alias": [
+      "pruebalo.toml"
+     ],
+     "avisos": [],
+     "codigo": [],
+     "descripcion": "The pieces a library's front page offers to play with before opening any codex (figures that move, code to change, paths to an idea): each visit picks a few at random among the active ones, which the librarian chooses in the Scriptorium.",
+     "id": "a_library_of_codices.try_it_collection",
+     "nombre": "The «Try it» collection",
+     "requisitos": [
+      {
+       "fuerza": "necesario",
+       "id": "a_library_of_codices.library_portal",
+       "por_que": "It is a part of that portal's front page."
+      },
+      {
+       "fuerza": "recomendable",
+       "id": "a_library_of_codices.librarian",
+       "por_que": "It is the librarian who decides which pieces may come out."
+      }
+     ],
+     "revisado": true,
+     "tipo": "herramienta"
+    }
+   ],
+   "definidos": [],
+   "estado": "aceptada",
+   "fecha": "2026-12-24 12:45",
+   "huella": "dbd1ed159981",
+   "modelo": "claude-opus-5-6",
+   "titulo": "The front page, your way",
+   "ya_no_estan": []
   }
  }
 }

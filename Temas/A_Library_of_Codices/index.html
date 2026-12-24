@@ -13,12 +13,12 @@ A library of codices is a **static website**: some HTML pages that are generated
 
 Its website has some **tabs**. Every library has two:
 
-- *Bibliotheca*, the catalogue: one card per codex (its cover, its data, «Read», «Start here», its concept map, its courses), with a search box and a filter by subject.
+- *Bibliotheca*, the front page, made for someone who arrives without knowing the codices: a search box for ideas, with all those of the codices in view; «Try it», a few pieces to play with before opening any; and the shelf of codices, where each one opens to show its chapters, its courses and where to start.
 - *Index rerum*, the index of the concepts of all its codices: you look one up and see in which codices it is explained, and its neighbourhood in the graph of all of them (what comes before and after, even if it is in another codex).
 
-And each library can add its own: the system's has *Codicarium* (for authors) and *De codicibus* (what a codex is).
+And each library can add its own: the system's has *De codicibus* (what a codex is) and *Scriptorium* (for authors).
 
-![Figure [fig-portal]: The portal of the system's library, [codicarium.eu](https://codicarium.eu): its tabs and the cards of the codices, which can be filtered by subject.](img/portal.png)
+![Figure [fig-portal]: The portal of the system's library, [codicarium.eu](https://codicarium.eu): its tabs, the search box for ideas and «Try it».](img/portal.png)
 
 A library is made in two parts, like a codex with its system:
 
@@ -79,9 +79,11 @@ What is in its folder:
 
 | File | What it is |
 |---|---|
-| `biblioteca.toml` | Its title, its description (the catalogue's entry), its website, its repository and its header |
+| `biblioteca.toml` | Its title, its description (what search engines show), its website, its repository and its header |
 | `libros.toml` | The list of its codices |
 | `paginas.toml` and `paginas/` | Its tabs: the engine's (*Bibliotheca*, *Index rerum*) and its own, in HTML (as an example, «About») |
+| `portada.toml` | Optional: the texts and the groups of the front page |
+| `pruebalo.toml` | Optional: its «Try it» collection (without it, the engine's) |
 | `estilo.css` | Optional: a style sheet of its own, loaded after the common one |
 | `cabecera/` | Optional: the header image (without it, the title) |
 | `conceptos_comunes.json` | Its shared concepts |
@@ -93,6 +95,12 @@ To publish it, once: push the folder to its GitHub repository (public) and, on G
 
 !!!note: The pages of a library
     A tab of its own is a piece of HTML (without `<html>` or `<head>`): the common frame (the header, the tabs, the footer) is put in by the engine. It can use some gaps that the engine fills in: `{{biblioteca}}`, `{{sistema}}`, `{{n_libros}}`, `{{repositorio_biblioteca}}`… (the list, in the header of `portal/motor/plantilla.html`). If one of the engine's tabs is not enough, the library puts its own with the same name in `paginas/`, and its own wins.
+
+### The front page, your way
+
+The front page comes out by itself with whatever codices there are. What you want to say differently goes in `portada.toml`: the opening question, the example ideas under the search box, the groups of the shelf and, for each codex, a short name and a sentence for someone who does not know it.
+
+On each visit, «Try it» picks a few pieces at random from a **collection**: figures that move, code to change and paths to an idea. In the Scriptorium, «Portal and references» page, each library has its list: you tick which pieces may come out, look at each one, and add or remove the ideas the paths lead to. A new piece is written in `pruebalo.toml`, with the existing ones as examples.
 
 ## References
 
