@@ -105,6 +105,8 @@ To check them without generating the whole website:
 julia --project=Julia/Servidor portal/motor/generar.jl <folder> --itinerarios
 ```
 
+Itineraries are written by whoever looks after the library, but anyone can **propose** them, and nobody knows a codex better than its author. At the foot of the *Itinera* tab, a link opens a form in the library's repository: the title, the idea it follows and the stops, each one with its codex, its section and why it is read. The librarian reviews it, turns it into a file like the one above and publishes it.
+
 While you are writing one, `borrador = true` (draft) has it checked but not published. And if the library has its website in another language, the translated texts go in `en = {titulo = "…", porque = "…"}` (`en`, the code of the language), in the itinerary and in each stop.
 
 The bar only appears in the codices that have that library among theirs (`[portal] bibliotecas` in their `libro.toml`; if they name none, the system's). In the others, the links of the stop work just the same, without the bar.
@@ -132,6 +134,7 @@ What is in its folder:
 | `conceptos_comunes.json` | Its shared concepts |
 | `.github/workflows/biblioteca.yml` | The action that makes the website with the engine and publishes it on GitHub Pages |
 | `.github/ISSUE_TEMPLATE/anadir-libro.yml` | The form with which an author asks to get in |
+| `.github/ISSUE_TEMPLATE/proponer-itinerario.yml` | The form with which anyone proposes an itinerary |
 | `LEEME.md` | What follows, step by step |
 
 To publish it, once: push the folder to its GitHub repository (public) and, on GitHub, *Settings → Pages*, choose «GitHub Actions» as the source. From then on, the action runs when a change is pushed, every day (to collect the cards the codices have published again) and by hand: on GitHub, or with «Publish it now» in the Scriptorium. A library that already exists (that of another computer, a clone of its repository) is added to the Scriptorium's list with «Add an existing one».
